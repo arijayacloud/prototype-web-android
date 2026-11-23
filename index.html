@@ -129,6 +129,32 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
       </div>
     </article>
 
+    <!-- TRACKING PENGIRIMAN CARD -->
+    <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-sky-100 transition flex flex-col" data-project="tracking-pengiriman">
+      <div class="relative h-48 overflow-hidden bg-sky-50">
+        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=80" loading="lazy" alt="Tracking pengiriman paket" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sky-600 text-white text-[11px] font-bold tracking-widest">NEW • LOGISTICS</span>
+        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-slate-700 text-[11px] font-bold">MVP</span>
+      </div>
+      <div class="p-6 flex-1 flex flex-col">
+        <div class="text-xs font-bold tracking-widest text-sky-600">TRACKING • RESI • ADMIN</div>
+        <h3 class="font-display font-extrabold text-[18px] leading-tight mt-1">Tracking Pengiriman — Cek Paket Lewat Nomor Resi (Tanpa GPS)</h3>
+        <p class="text-sm text-slate-500 leading-6 mt-2 flex-1">Pelanggan masukkan nomor resi, lihat timeline status paket tertulis. Admin/kurir update status manual tanpa peta GPS.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-700">Cek Resi</span>
+          <span class="px-2.5 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-xs font-semibold text-indigo-700">6 Tahap Status</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-700">Admin Update</span>
+          <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-700">Tanpa GPS</span>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-2">
+          <a href="tracking-pengiriman/index.html" target="_blank" rel="noopener" data-action="preview" data-url="tracking-pengiriman/index.html" data-title="Tracking Pengiriman — Cek Paket Lewat Nomor Resi" class="inline-flex justify-center items-center gap-2 py-2.5 rounded-full bg-sky-600 text-white text-sm font-bold hover:bg-sky-700 transition"><i class="fa-solid fa-eye text-xs"></i> Live Preview</a>
+          <button data-action="detail" data-project="tracking-pengiriman" class="inline-flex justify-center items-center gap-2 py-2.5 rounded-full border border-slate-200 text-sm font-bold hover:bg-slate-50 transition"><i class="fa-solid fa-circle-info text-xs"></i> Detail</button>
+        </div>
+        <a href="tracking-pengiriman/index.html" target="_blank" rel="noopener" class="mt-2 inline-flex justify-center items-center gap-2 py-2.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-sm font-bold hover:bg-sky-100 transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Kunjungi</a>
+        <a href="https://github.com/arijayacloud/prototype-web-android/tree/main/tracking-pengiriman" target="_blank" rel="noopener" class="mt-1 inline-flex justify-center items-center gap-2 py-2 rounded-full text-xs font-semibold text-slate-500 hover:text-slate-900"><i class="fa-brands fa-github"></i> Lihat Kode — tracking-pengiriman</a>
+      </div>
+    </article>
+
     <!-- KILAT-LAUNDRY CARD -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-blue-100 transition flex flex-col" data-project="kilat-laundry">
       <div class="relative h-48 overflow-hidden bg-slate-100">
@@ -1047,6 +1073,20 @@ const PROJECTS = {
     links: [
       { label: 'Live Demo', href: 'po-baju/index.html' },
       { label: 'Source di GitHub', href: 'https://github.com/arijayacloud/prototype-web-android/tree/main/po-baju' }
+    ]
+  },
+  'tracking-pengiriman': {
+    title: 'Tracking Pengiriman — Cek Paket Lewat Nomor Resi (Tanpa GPS)',
+    url: 'tracking-pengiriman/index.html',
+    codeUrl: 'https://github.com/arijayacloud/prototype-web-android/tree/main/tracking-pengiriman',
+    thumbnail: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=700&q=80',
+    background: 'Aplikasi tracking pengiriman yang memungkinkan pelanggan memasukkan nomor resi untuk melihat perkembangan status paket melalui timeline tertulis, tanpa perlu tampilan peta atau GPS.',
+    problem: 'Pelanggan sering bertanya status paket via chat, admin/kurir harus update status manual, dan informasi sering tidak konsisten.',
+    features: ['Masukkan nomor resi untuk cek status paket', '6 tahap status: Diterima → Diproses → Dalam Perjalanan → Tiba di Gudang Tujuan → Diantar Kurir → Diterima Penerima', 'Timeline riwayat status lengkap dengan catatan & timestamp', 'Dashboard admin/kurir: tambah resi, update status manual, batalkan', 'Notifikasi otomatis saat status berubah', 'Tanpa GPS, tanpa peta — hanya teks'],
+    stack: ['HTML', 'Tailwind CDN', 'Font Awesome', 'Vanilla JS (localStorage DB)'],
+    links: [
+      { label: 'Live Demo', href: 'tracking-pengiriman/index.html' },
+      { label: 'Source di GitHub', href: 'https://github.com/arijayacloud/prototype-web-android/tree/main/tracking-pengiriman' }
     ]
   },
   'kilat-laundry': {
