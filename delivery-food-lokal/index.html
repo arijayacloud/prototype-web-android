@@ -51,19 +51,27 @@ function seed(){
   db = {
     users:[
       { id:'u1', name:'Admin', email:'admin@delivery.id', phone:'081200000004', password:'admin123', role:'admin' },
-      { id:'u2', name:'Petugas', email:'petugas@delivery.id', phone:'081200000005', password:'petugas123', role:'staff' }
+      { id:'u2', name:'Petugas', email:'petugas@delivery.id', phone:'081200000005', password:'petugas123', role:'staff' },
+      { id:'u3', name:'Pelanggan', email:'pelanggan@delivery.id', phone:'081300000006', password:'pelanggan123', role:'customer' }
+    ],
+    menuItems:[
+      { id:'m1', name:'Nasi Goreng', price:12000, stock:50, category:'nasi' },
+      { id:'m2', name:'Mie Goreng', price:10000, stock:30, category:'mi' },
+      { id:'m3', name:'Sate Ayam', price:15000, stock:20, category:'masakan' },
+      { id:'m4', name:'Rendang', price:18000, stock:15, category:'masakan' },
+      { id:'m5', name:'Es Teh Manis', price:5000, stock:40, category:'minuman' }
     ],
     orders:[
-      { id:'o1', userId:'u2', menuItems:[{id:'m1', name:'Nasi Goreng', price:12000, qty:1}, {id:'m2', name:'Mie Goreng', price:10000, qty:2}], total:34000, status:'Dipesan', createdAt:new Date(Date.now()-3*864e5).toISOString(), timeline:[{ status:'Dipesan', at:new Date(Date.now()-3*864e5).toISOString(), note:'Pesanan baru', by:db.users[1].email }] },
-      { id:'o2', userId:'u1', menuItems:[{id:'m3', name:'Sate Ayam', price:15000, qty:1}], total:15000, status:'Dikirim', createdAt:new Date(Date.now()-1*864e5).toISOString(), timeline:[{ status:'Dipesan', at:new Date(Date.now()-3*864e5).toISOString(), note:'Pesanan baru', by:db.users[0].email }, { status:'Diproses', at:new Date(Date.now()-2*864e5).toISOString(), note:'Siap pakai', by:db.users[1].email }, { status:'Dikirim', at:new Date(Date.now()-1*864e5).toISOString(), note:'Kurir antre', by:db.users[1].email }, { status:'Selesai', at:new Date(Date.now()).toISOString(), note:'Tiba rumah', by:db.users[1].email }] },
-      { id:'o3', userId:'u1', menuItems:[{id:'m4', name:'Rendang', price:18000, qty:2}], total:36000, status:'Dipesan', createdAt:new Date(Date.now()-5*864e5).toISOString(), timeline:[{ status:'Dipesan', at:new Date(Date.now()-5*864e5).toISOString(), note:'Pesanan baru', by:db.users[0].email }] }
+      { id:'o1', userId:'u2', menuItems:[{id:'m1', qty:1}, {id:'m2', qty:2}], total:34000, status:'Dipesan', createdAt:new Date(Date.now()-3*864e5).toISOString(), timeline:[{ status:'Dipesan', at:new Date(Date.now()-3*864e5).toISOString(), note:'Pesanan baru', by:db.users[1].email }] },
+      { id:'o2', userId:'u3', menuItems:[{id:'m3', qty:1}], total:15000, status:'Dikirim', createdAt:new Date(Date.now()-1*864e5).toISOString(), timeline:[{ status:'Dipesan', at:new Date(Date.now()-3*864e5).toISOString(), note:'Pesanan baru', by:db.users[0].email }, { status:'Diproses', at:new Date(Date.now()-2*864e5).toISOString(), note:'Siap pakai', by:db.users[1].email }, { status:'Dikirim', at:new Date(Date.now()-1*864e5).toISOString(), note:'Kurir antre', by:db.users[1].email }, { status:'Selesai', at:new Date(Date.now()).toISOString(), note:'Tiba rumah', by:db.users[1].email }] },
+      { id:'o3', userId:'u1', menuItems:[{id:'m4', qty:2}], total:36000, status:'Dipesan', createdAt:new Date(Date.now()-5*864e5).toISOString(), timeline:[{ status:'Dipesan', at:new Date(Date.now()-5*864e5).toISOString(), note:'Pesanan baru', by:db.users[0].email }] }
     ],
     session:null
   };
   save();
 }
 function load(){ try { db = JSON.parse(localStorage.getItem(KEY)); } catch(e) { db = null; }
-  if (!db || !db.orders) { seed(); }
+  if (!db || !db.menuItems) { seed(); }
 }
 function save(){ localStorage.setItem(KEY, JSON.stringify(db)); }
 
@@ -118,7 +126,7 @@ function addOrder(e){ e.preventDefault();
   if (!userId || !menuItems) return toast('Isi user ID dan menu items', 'warn');
   const items = menuItems.split(',').map(s => s.trim()).filter(s => s);
   if (items.length === 0) return toast('Tidak ada menu yang dipilih', 'warn');
-  const total = items.reduce((a,i)=>a + parseInt(i.split(':')[1]) * 12000, 0); // harga contoh
+  const total = items.reduce((a,i)=>a + parseInt(i.split(':')[1]) * 12000, 0);
   const o = {
     id:uid(), userId, menuItems, total, status:'Dipesan', createdAt:new Date().toISOString(), timeline:[{ status:'Dipesan', at:new Date().toISOString(), note:'Pesanan baru', by:user().email }]
   };
@@ -149,8 +157,7 @@ function header(){
       <span class="font-display font-extrabold text-brand-900 tracking-tight">Delivery Lokal</span>
     </button>
     <nav class="hidden md:flex items-center gap-1">
-      ${u ? link('my','Pesanan Saya') : ''}
-      ${isAdminOrStaff() ? link('admin','Dashboard') : ''}
+      ${u ? link('my','Pesanan Saya') : ''}${isAdminOrStaff() ? link('admin','Dashboard') : ''}
     </nav>
     <div class="flex items-center gap-2">
       ${u ? `
@@ -176,7 +183,7 @@ function viewHome(){
           <span class="w-2 h-2 rounded-full bg-brand-600"></span> TANPA GPS • TANPA PETA
         </div>
         <h1 class="font-display font-extrabold text-4xl sm:text-5xl leading-[1.05] mt-5">Pemesanan Makanan Lokal<br><span class="text-brand-600">Pilih Menu, Isi Keranjang, Bayar COD/Transfer</span></h1>
-        <p class="mt-4 text-slate-500 max-w-md leading-relaxed">Pesanan makanan dari toko lokal. Katalog menu, keranjang, checkout, dan pembayaran COD atau transfer bank.</p>
+        <p class="mt-4 text-slate-500 max-w-md leading-relaxed">Pesanan makanan dari toko lokal. Katalog menu, keranjang, checkout, dan pembayaran COD atau transfer.</p>
         <div class="mt-7 flex flex-wrap gap-3">
           <button onclick="go('home')" class="px-6 py-3.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-bold">Coba Demo Sekarang <i class="fa-solid fa-arrow-right ml-1 text-xs"></i></button>
           <button onclick="state.authMode='register';go('auth')" class="px-6 py-3.5 rounded-xl border border-brand-300 text-brand-700 font-bold">Daftar Pelanggan</button>
@@ -216,7 +223,7 @@ function viewHome(){
 
   <section class="max-w-6xl mx-auto px-5 pb-16">
     <div class="grid md:grid-cols-4 gap-4">
-      ${[['fa-shopping-cart','Katalog Menu','Pilih makanan dari daftar menu',['fa-shopping-cart']],['fa-shopping-bag','Keranjang Belanja','Ambil menu ke keranjang, ubah jumlah'],['fa-credit-card','Pembayaran COD/Transfer','Bayar setelah pesanan dikirim'],['fa-history','Riwayat Pesanan','Lihat semua pesanan yang pernah Anda pesan']]}
+      ${[['fa-shopping-cart','Katalog Menu','Pilih makanan dari daftar menu',['fa-shopping-cart']],['fa-shopping-bag','Keranjang Belanja','Ambil menu ke keranjang, ubah jumlah'],['fa-credit-card','Pembayaran COD/Transfer','Bayar setelah pesanan dikirim'],['fa-history','Riwayat Pesanan','Lihat semua pesanan yang pernah Anda pesan']]
         .map(([ic,t,d])=>`<div class="bg-white rounded-2xl border border-slate-200 p-5"><div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 grid place-items-center mb-3"><i class="fa-solid ${ic}"></i></div><h3 class="font-bold text-brand-900">${t}</h3><p class="text-sm text-slate-500 mt-1 leading-relaxed">${d}</p></div>`).join('')}
     </div>
   </section>
@@ -233,7 +240,6 @@ function viewHome(){
 function viewDetail(){
   const o = db.orders.find(x => x.id === state.activeOrderId);
   if (!o) return viewHome();
-  const isAdminOrStaff = isAdminOrStaff();
   return `<div class="max-w-3xl mx-auto px-5 py-10">
     <button onclick="go('home')" class="mb-4 text-sm text-brand-600 hover:underline flex items-center gap-1"><i class="fa-solid fa-arrow-left text-xs"></i> Kembali</button>
     <div class="bg-white rounded-2xl border border-slate-200 p-5">
@@ -264,16 +270,6 @@ function viewDetail(){
         </div>`).join('')}
       </div>
     </div>
-
-    ${isAdminOrStaff && o.status !== 'Selesai' && o.status !== 'Dibatalkan' ? `
-    <div class="mt-6 bg-white rounded-2xl border border-slate-200 p-5">
-      <div class="text-xs font-bold tracking-[0.2em] text-brand-600">UPDATE STATUS</div>
-      <h3 class="font-display font-extrabold text-brand-900 mt-2">Maju Status Pesanan</h3>
-      <div class="mt-4 flex flex-wrap gap-2">
-        ${STATUS.filter(st => STATUS.indexOf(st) > STATUS.indexOf(o.status)).map(st => `<button onclick="updateOrderStatus('${o.id}','${st}')" class="px-4 py-2 rounded-xl bg-brand-50 border border-brand-200 text-brand-700 text-sm font-bold hover:bg-brand-100">${st}</button>`).join('')}
-        <button onclick="cancelOrder('${o.id}')" class="ml-1 px-4 py-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold hover:bg-rose-100">Batalkan</button>
-      </div>
-    </div>` : ''}
   </div>`;
 }
 
@@ -355,8 +351,7 @@ function viewAuth(){
       <ul class="mt-6 space-y-3 text-sm">
         ${[['fa-shopping-cart','Katalog Menu','Pilih makanan dari daftar menu'],['fa-shopping-bag','Keranjang Belanja','Ambil menu ke keranjang'],['fa-credit-card','Pembayaran COD/Transfer','Bayar setelah pesanan dikirim'],['fa-history','Riwayat Pesanan','Lihat semua pesanan']]
           .map(([i,t])=>`<li class="flex items-center gap-3"><span class="w-8 h-8 rounded-lg bg-brand-50 text-brand-700 grid place-items-center"><i class="fa-solid ${i} text-xs"></i></span>${t}</li>`).join('')}
-      </ul>
-    </div>
+    </ul>
     <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
       <div class="flex bg-slate-100 p-1 rounded-xl mb-5">
         <button onclick="state.authMode='login';render()" class="grow py-2 rounded-lg text-sm font-bold ${login?'bg-white shadow text-brand-900':'text-slate-500'}">Masuk</button>
