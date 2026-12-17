@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sehat Terang — Layanan Cek HIV & IMS (Prototype)</title>
+<meta name="description" content="Prototype layanan edukasi dan pendaftaran pemeriksaan HIV & IMS: informasi, tanda bahaya, penularan, jenis pemeriksaan, jadwal cek lab, dan pendaftaran.">
+<style>
+:root{--g:#0f9d8a;--gd:#0a6f61;--p:#e85d9a;--bg:#f4faf9;--tx:#16302c;--mu:#5c7571;--bd:#d8ebe8;--w:#fff;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.55}
+header{position:sticky;top:0;z-index:10;background:var(--w);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+.logo{font-weight:800;color:var(--gd);display:flex;gap:8px;align-items:center}
+.logo i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--p));display:inline-block}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:6px 10px;border-radius:99px;font-size:13px;color:var(--mu);text-decoration:none;white-space:nowrap}
+nav a:hover{background:var(--bg);color:var(--gd)}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+.hero{background:linear-gradient(135deg,var(--gd),var(--g));color:#fff;padding:44px 0 56px}
+.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.15;margin-bottom:12px}
+.hero p{opacity:.92;max-width:560px;margin-bottom:22px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;padding:12px 22px;border-radius:99px;text-decoration:none;background:#fff;color:var(--gd)}
+.btn.pri{background:var(--p);color:#fff}
+.btn.sec{background:transparent;border:2px solid rgba(255,255,255,.7);color:#fff;margin-left:8px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;font-size:12px}
+.badges span{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:99px}
+section{padding:34px 0}
+h2{font-size:22px;margin-bottom:6px}
+.sub{color:var(--mu);margin-bottom:18px;font-size:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--w);border:1px solid var(--bd);border-radius:var(--r);padding:16px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p,.card li{font-size:14px;color:var(--mu)}
+.card ul{padding-left:18px}
+.ico{font-size:26px;margin-bottom:6px}
+.warn{border-left:5px solid var(--p)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tab{border:1px solid var(--bd);background:var(--w);padding:8px 14px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer}
+.tab.on{background:var(--g);color:#fff;border-color:var(--g)}
+.price{font-weight:800;color:var(--gd);margin-top:8px}
+.pick{cursor:pointer;transition:.15s}
+.pick:hover{border-color:var(--g)}
+.pick.on{border:2px solid var(--g);background:#ecf9f6}
+.slots{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.slot{border:1px solid var(--bd);background:var(--w);border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.slot.on{background:var(--g);color:#fff;border-color:var(--g)}
+.slot:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+form label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+form input,form select{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;font:inherit;background:#fff}
+.sum{background:#ecf9f6;border:1px dashed var(--g);border-radius:12px;padding:12px;margin-top:14px;font-size:14px}
+.ok{display:none;text-align:center}
+.ok h3{color:var(--gd);font-size:20px}
+.code{font-size:26px;font-weight:800;letter-spacing:3px;background:#ecf9f6;border-radius:12px;padding:10px;margin:12px 0}
+.faq details{background:var(--w);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{margin-top:8px;font-size:14px;color:var(--mu)}
+footer{text-align:center;font-size:12px;color:var(--mu);padding:26px 16px 90px}
+.wa{position:fixed;right:16px;bottom:16px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><i></i> Sehat Terang</div>
+  <nav><a href="#info">Informasi</a><a href="#tanda">Tanda Bahaya</a><a href="#cek">Jenis Cek</a><a href="#daftar">Daftar</a><a href="#faq">FAQ</a></nav>
+</header>
+
+<div class="hero"><div class="wrap">
+  <h1>Cek HIV & IMS yang rahasia, cepat, dan tanpa dihakimi.</h1>
+  <p>Pelajari informasi dasar, kenali tanda bahaya, pilih jenis pemeriksaan, lalu daftar jadwal cek lab dalam beberapa langkah.</p>
+  <a class="btn" href="#daftar">Pilih &amp; Daftar</a><a class="btn sec" href="#info">Pelajari dulu</a>
+  <div class="badges"><span>🔒 Data rahasia</span><span>⏱ Hasil 1–3 hari</span><span>👩‍⚕️ Konseling pra &amp; pasca tes</span></div>
+</div></div>
+
+<section id="info"><div class="wrap">
+  <h2>Informasi tentang HIV &amp; IMS</h2>
+  <p class="sub">IMS = Infeksi Menular Seksual. Banyak IMS tidak bergejala, sehingga pemeriksaan berkala penting.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🧬</div><h3>Apa itu HIV?</h3><p>Virus yang melemahkan sistem imun. Bila ditemukan dini dan diobati rutin (ARV), orang dengan HIV dapat hidup sehat dan panjang umur.</p></div>
+    <div class="card"><div class="ico">🩺</div><h3>Apa itu IMS?</h3><p>Infeksi yang menular lewat kontak seksual, mis. sifilis, gonore, klamidia, herpes genital, HPV. Sebagian besar dapat disembuhkan bila diobati.</p></div>
+    <div class="card"><div class="ico">📅</div><h3>Kapan sebaiknya cek?</h3><p>Setelah perilaku berisiko, saat ganti pasangan, sebelum menikah / hamil, atau rutin tiap 3–6 bulan bila berisiko.</p></div>
+  </div>
+
+  <h2 style="margin-top:28px">Penularan</h2>
+  <div class="tabs" id="tabsPen"></div>
+  <div class="card" id="penBox"></div>
+</div></section>
+
+<section id="tanda" style="background:#fff"><div class="wrap">
+  <h2>Tanda bahaya yang perlu diwaspadai</h2>
+  <p class="sub">Tidak adanya gejala bukan berarti aman. Segera periksa bila mengalami:</p>
+  <div class="grid">
+    <div class="card warn"><h3>Pada area genital</h3><ul><li>Keluar cairan tidak biasa / berbau</li><li>Nyeri atau perih saat BAK</li><li>Luka, lecet, atau benjolan tanpa nyeri</li></ul></div>
+    <div class="card warn"><h3>Pada tubuh</h3><ul><li>Ruam kulit, terutama telapak tangan/kaki</li><li>Demam berulang, keringat malam</li><li>Pembengkakan kelenjar getah bening</li></ul></div>
+    <div class="card warn"><h3>Gejala lanjut</h3><ul><li>Berat badan turun drastis</li><li>Diare &gt; 1 bulan</li><li>Sariawan / jamur mulut berulang</li></ul></div>
+  </div>
+</div></section>
+
+<section id="cek"><div class="wrap">
+  <h2>Jenis pemeriksaan</h2>
+  <p class="sub">Pilih paket sesuai kebutuhan. Harga di bawah adalah contoh (data dummy prototype).</p>
+  <div class="grid" id="paket"></div>
+</div></section>
+
+<section id="daftar" style="background:#fff"><div class="wrap">
+  <h2>Pilih &amp; daftar jadwal cek lab</h2>
+  <p class="sub">Langkah: 1) pilih paket → 2) pilih tanggal &amp; jam → 3) isi data (boleh inisial/nama samaran).</p>
+  <div class="card" id="formCard">
+    <form id="f">
+      <label>1. Paket pemeriksaan</label>
+      <select id="selPaket" required></select>
+      <label>2. Tanggal</label>
+      <input type="date" id="tgl" required>
+      <label>Jam tersedia</label>
+      <div class="slots" id="slots"></div>
+      <label for="nama">3. Nama / inisial</label>
+      <input id="nama" placeholder="mis. D.A. (boleh samaran)" required>
+      <label for="wa">Nomor WhatsApp</label>
+      <input id="wa" inputmode="tel" placeholder="08xx-xxxx-xxxx" required>
+      <label for="cara">Cara pemeriksaan</label>
+      <select id="cara"><option>Datang ke lab</option><option>Home service (ambil sampel di rumah)</option></select>
+      <div class="sum" id="sum">Ringkasan akan muncul di sini.</div>
+      <button class="btn pri" style="width:100%;margin-top:14px" type="submit">Daftar Sekarang</button>
+    </form>
+    <div class="ok" id="ok">
+      <div style="font-size:42px">✅</div>
+      <h3>Pendaftaran berhasil</h3>
+      <div class="code" id="kode"></div>
+      <p id="okTxt" class="sub"></p>
+      <a class="btn pri" id="waLink" target="_blank" rel="noopener">Konfirmasi lewat WhatsApp</a>
+      <button class="btn" style="margin-left:6px;border:1px solid var(--bd)" id="again" type="button">Daftar lagi</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <h2 style="margin-bottom:12px">Pertanyaan umum</h2>
+  <details><summary>Apakah hasil saya rahasia?</summary><p>Ya. Hasil hanya diberikan kepada Anda, disertai konseling pasca tes.</p></details>
+  <details><summary>Berapa lama hasil keluar?</summary><p>Tes cepat HIV: ±30 menit. Panel lab lengkap: 1–3 hari kerja.</p></details>
+  <details><summary>Bagaimana bila hasilnya reaktif?</summary><p>Akan dilakukan tes konfirmasi dan Anda didampingi untuk mulai pengobatan. HIV dapat dikendalikan.</p></details>
+  <details><summary>Perlu puasa?</summary><p>Tidak perlu puasa untuk pemeriksaan HIV &amp; IMS.</p></details>
+</div></section>
+
+<footer>Prototype demo — bukan layanan medis sungguhan. Data harga &amp; jadwal adalah contoh.<br>© Sehat Terang</footer>
+<a class="wa" id="fab" target="_blank" rel="noopener">💬 Tanya Konselor</a>
+
+<script>
+const ADMIN_WA="6281210344455";
+const rp=n=>"Rp "+n.toLocaleString("id-ID");
+const PAKET=[
+ {id:"hiv",n:"Cek HIV",d:"Tes cepat (rapid) HIV, hasil ±30 menit.",p:75000,i:"🩸"},
+ {id:"ims",n:"Panel IMS",d:"Sifilis, gonore, klamidia & HBsAg.",p:285000,i:"🧪"},
+ {id:"full",n:"Paket Lengkap",d:"HIV + panel IMS + konseling dokter.",p:325000,i:"🛡️"},
+ {id:"kons",n:"Konseling saja",d:"Konsultasi privat dengan konselor/dokter.",p:50000,i:"💬"}
+];
+const PEN={
+ "Bisa menular lewat":["Hubungan seksual tanpa kondom (vaginal, anal, oral)","Berbagi jarum suntik","Dari ibu ke bayi (kehamilan, persalinan, menyusui)","Transfusi darah yang tidak tersaring"],
+ "Tidak menular lewat":["Bersalaman, berpelukan, mengobrol","Berbagi alat makan atau toilet","Gigitan nyamuk","Batuk, bersin, dan keringat"],
+ "Pencegahan":["Gunakan kondom konsisten","Setia pada satu pasangan yang sudah dites","PrEP / PEP sesuai anjuran dokter","Cek rutin dan obati IMS sejak dini"]
+};
+const tabs=document.getElementById("tabsPen"),box=document.getElementById("penBox");
+Object.keys(PEN).forEach((k,i)=>{const b=document.createElement("button");b.className="tab"+(i?"":" on");b.textContent=k;b.onclick=()=>{[...tabs.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");show(k)};tabs.append(b)});
+function show(k){box.innerHTML="<ul>"+PEN[k].map(x=>"<li>"+x+"</li>").join("")+"</ul>"}show("Bisa menular lewat");
+
+const pk=document.getElementById("paket"),sel=document.getElementById("selPaket");
+PAKET.forEach(x=>{
+ pk.insertAdjacentHTML("beforeend",`<div class="card pick" data-id="${x.id}"><div class="ico">${x.i}</div><h3>${x.n}</h3><p>${x.d}</p><div class="price">${rp(x.p)}</div></div>`);
+ sel.insertAdjacentHTML("beforeend",`<option value="${x.id}">${x.n} — ${rp(x.p)}</option>`);
+});
+pk.querySelectorAll(".pick").forEach(c=>c.onclick=()=>{sel.value=c.dataset.id;mark();upd();document.getElementById("daftar").scrollIntoView({behavior:"smooth"})});
+function mark(){pk.querySelectorAll(".pick").forEach(c=>c.classList.toggle("on",c.dataset.id===sel.value))}
+
+const tgl=document.getElementById("tgl"),slots=document.getElementById("slots");
+const today=new Date();today.setHours(0,0,0,0);
+const iso=d=>d.toISOString().slice(0,10);
+const min=new Date(today);min.setDate(min.getDate()+1);
+const max=new Date(today);max.setDate(max.getDate()+30);
+tgl.min=iso(min);tgl.max=iso(max);tgl.value=iso(min);
+let jam="";
+const JAM=["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00"];
+function renderSlots(){
+ jam="";slots.innerHTML="";
+ const seed=[...tgl.value].reduce((a,c)=>a+c.charCodeAt(0),0);
+ JAM.forEach((j,i)=>{const b=document.createElement("button");b.type="button";b.className="slot";b.textContent=j;
+  b.disabled=(seed+i*7)%5===0;
+  b.onclick=()=>{jam=j;[...slots.children].forEach(x=>x.classList.remove("on"));b.classList.add("on");upd()};
+  slots.append(b)});
+ upd();
+}
+function tglID(v){return new Date(v+"T00:00").toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function upd(){
+ const p=PAKET.find(x=>x.id===sel.value);mark();
+ document.getElementById("sum").innerHTML=`<b>${p.n}</b> · ${rp(p.p)}<br>${tglID(tgl.value)}${jam?" · "+jam+" WIB":" · <i>pilih jam</i>"}`;
+}
+sel.onchange=upd;tgl.onchange=renderSlots;renderSlots();
+
+document.getElementById("f").onsubmit=e=>{
+ e.preventDefault();
+ if(!jam){alert("Pilih jam pemeriksaan dulu.");return}
+ const p=PAKET.find(x=>x.id===sel.value);
+ const kode="STR-"+Math.random().toString(36).slice(2,6).toUpperCase();
+ const nama=document.getElementById("nama").value,cara=document.getElementById("cara").value;
+ document.getElementById("kode").textContent=kode;
+ document.getElementById("okTxt").textContent=`${p.n} · ${tglID(tgl.value)} pukul ${jam} WIB · ${cara}. Simpan kode ini untuk konfirmasi.`;
+ const msg=`Halo, saya ${nama}. Saya sudah daftar ${p.n} (kode ${kode}) pada ${tglID(tgl.value)} pukul ${jam} WIB, ${cara}.`;
+ document.getElementById("waLink").href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent(msg);
+ document.getElementById("f").style.display="none";document.getElementById("ok").style.display="block";
+};
+document.getElementById("again").onclick=()=>{document.getElementById("f").reset();document.getElementById("f").style.display="";document.getElementById("ok").style.display="none";tgl.value=iso(min);renderSlots()};
+document.getElementById("fab").href="https://wa.me/"+ADMIN_WA+"?text="+encodeURIComponent("Halo, saya ingin bertanya tentang pemeriksaan HIV & IMS.");
+</script>
+</body>
+</html>
