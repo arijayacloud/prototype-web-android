@@ -59,13 +59,11 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold tracking-widest text-blue-600">
           <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span> DIGITAL CREATIVE PORTFOLIO — LIVE
         </div>
-        <h1 class="font-display font-extrabold text-[34px] lg:text-[48px] leading-[0.95] tracking-tight text-slate-900 mt-5">
-          Hasil Kerja Nyata,<br>
-          <span class="bg-gradient-to-r from-blue-600 to-cyan-400 bg-clip-text text-transparent">Siap Dicoba</span>
+        <h1 class="font-display font-extrabold text-[36px] lg:text-[56px] leading-[1.04] tracking-tight text-slate-900 mt-5">
+          Prototype nyata,<br>
+          <span class="bg-gradient-to-r from-blue-600 to-cyan-400 bg-clip-text text-transparent">siap dicoba di browser</span>
         </h1>
-        <p class="mt-4 text-[15px] leading-7 text-slate-500 max-w-xl">
-          Beranda baru <code class="px-1.5 py-0.5 rounded bg-slate-100 text-xs font-bold">index.html</code> — satu pintu untuk semua karya portfolio. Pilih project di bawah, klik <b>Live Preview</b> untuk coba langsung tanpa pindah halaman.
-        </p>
+        <p class="mt-4 text-[16px] leading-7 text-slate-500 max-w-xl">Kasir, laundry, tracking, edukasi, kesehatan — setiap project punya demo langsung tanpa instalasi. Cari, filter kategori, lalu klik <b>Live Preview</b>.</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="#showcase" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">Jelajahi Portfolio <i class="fa-solid fa-arrow-down text-xs"></i></a>
           <a href="web-company/index.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900 text-white font-semibold hover:bg-blue-600 transition">Pilih Template Web Company</a>
@@ -78,12 +76,12 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
         </div>
       </div>
       <div class="relative">
-        <img src="https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=800&q=80" loading="lazy" alt="Showcase preview" class="w-full h-[280px] lg:h-[360px] object-cover rounded-[24px] shadow-xl">
+        <div class="w-full h-[280px] lg:h-[360px] rounded-[28px] shadow-xl bg-gradient-to-br from-blue-900 via-blue-600 to-sky-400 relative overflow-hidden"><div class="absolute inset-6 rounded-2xl bg-white/10 border border-white/30 p-6 pb-14 text-white flex flex-col justify-between"><div class="font-extrabold text-sm opacity-90">Showcase</div><div class="text-6xl font-extrabold tracking-tight">50+<span class="text-lg font-semibold opacity-80"> karya live</span></div></div></div>
         <div class="absolute -bottom-4 -left-4 bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-xl flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid fa-cube"></i></div>
           <div>
             <div class="text-xs tracking-widest font-semibold opacity-60">PORTFOLIO</div>
-            <div class="font-bold">50+ Karya Live</div>
+            <div class="font-bold">Live Preview tanpa install</div>
           </div>
         </div>
       </div>
@@ -101,7 +99,14 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <p class="text-sm text-slate-500 max-w-md leading-6">Klik <b>Live Preview</b> untuk coba inline (modal iframe), atau <b>Detail</b> untuk baca latar belakang & fitur.</p>
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+  <div class="flex flex-col gap-3 mb-6">
+    <label class="sr-only" for="q">Cari project</label>
+    <input id="q" type="search" placeholder="Cari project…" class="w-full md:max-w-sm px-5 py-3 rounded-full border border-slate-200 bg-white text-sm focus:outline-none focus:border-blue-500">
+    <div id="chips" class="flex flex-wrap gap-2" role="group" aria-label="Filter kategori"></div>
+    <div id="emptyMsg" class="hidden text-sm text-slate-500">Tidak ada project yang cocok.</div>
+  </div>
+
+  <div id="cardGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
     <!-- PO BAJU CARD -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-rose-100 transition flex flex-col" data-project="po-baju">
@@ -1054,6 +1059,13 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
 </div>
 
 <!-- CONTACT CTA -->
+<section id="template" class="max-w-[1280px] mx-auto px-6 lg:px-8 pb-10">
+  <div class="rounded-[28px] bg-gradient-to-br from-blue-900 via-blue-700 to-sky-500 p-8 lg:p-10 flex flex-col lg:flex-row justify-between gap-6 items-center text-white">
+    <div class="max-w-xl"><div class="font-display font-extrabold text-[22px] lg:text-[30px] leading-tight">Butuh website company profile?</div><p class="text-white/80 mt-2 text-sm leading-6">Pilih salah satu dari 4 template siap pakai — teknologi, konstruksi, kuliner, atau kesehatan — lalu kami sesuaikan dengan bisnis Anda.</p></div>
+    <a href="web-company/index.html" class="shrink-0 px-7 py-3.5 rounded-full bg-white text-slate-900 font-bold hover:bg-slate-100 transition">Lihat pilihan template</a>
+  </div>
+</section>
+
 <section id="contact" class="max-w-[1280px] mx-auto px-6 lg:px-8 pb-10">
   <div class="rounded-[28px] bg-slate-900 p-8 lg:p-10 flex flex-col lg:flex-row justify-between gap-6 items-center text-white">
     <div>
@@ -1631,6 +1643,22 @@ document.addEventListener('keydown', (e)=>{
     else if(!document.getElementById('detailModal').classList.contains('hidden')) closeDetail();
   }
 });
+</script>
+<script>
+(function(){
+  var grid=document.getElementById('cardGrid');if(!grid)return;
+  var cards=[].slice.call(grid.querySelectorAll('.project-card'));
+  var CATS={'Bisnis & Kasir':/kasir|pos\b|nota|kas kantor|bengkel|katering|laundry|e-commerce|keuangan|retail|showroom|logistik|pengiriman|pulsa|invest/i,'Edukasi':/bimbel|belajar|jepang|tahfidz|penilaian tk|kursus|edukasi|renang|senam|ekg|tumbuh/i,'Kesehatan':/kesehatan|farmasi|apotik|ekg|perilax|jentik|hiv|ims\b|kehamilan/i,'Komunitas':/majelis|hajatan|ramadhan|komunitas|islami|sunmori|desa|kampung/i};
+  cards.forEach(function(c){var t=c.textContent;var k=[];for(var n in CATS){if(CATS[n].test(t))k.push(n)}if(c.dataset.project==='web-company')k.push('Web Company');c.dataset.cats=k.join('|');c.dataset.text=t.toLowerCase().replace(/\s+/g,' ')});
+  var names=['Semua','Bisnis & Kasir','Edukasi','Kesehatan','Komunitas','Web Company'],cur='Semua';
+  var chips=document.getElementById('chips'),q=document.getElementById('q'),empty=document.getElementById('emptyMsg');
+  names.forEach(function(n){var b=document.createElement('button');b.type='button';b.textContent=n;b.className='chip px-4 py-2 rounded-full text-[13px] font-bold border transition';b.onclick=function(){cur=n;apply()};chips.appendChild(b)});
+  function apply(){var s=q.value.trim().toLowerCase(),shown=0;
+    [].forEach.call(chips.children,function(b){var on=b.textContent===cur;b.setAttribute('aria-pressed',on);b.className='chip px-4 py-2 rounded-full text-[13px] font-bold border transition '+(on?'bg-slate-900 text-white border-slate-900':'bg-white text-slate-700 border-slate-200 hover:border-slate-400')});
+    cards.forEach(function(c){var ok=(cur==='Semua'||(c.dataset.cats||'').split('|').indexOf(cur)>-1)&&(!s||c.dataset.text.indexOf(s)>-1);c.style.display=ok?'':'none';if(ok)shown++});
+    empty.classList.toggle('hidden',shown>0)}
+  q.addEventListener('input',apply);apply();
+})();
 </script>
 <script>document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&!i.dataset.fb){i.dataset.fb=1;i.src="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 400\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1E3A8A\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient></defs><rect width=\"700\" height=\"400\" fill=\"url(#g)\"/></svg>");}},true);</script>
 </body>
