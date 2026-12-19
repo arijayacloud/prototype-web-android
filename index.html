@@ -83,7 +83,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
           <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid fa-cube"></i></div>
           <div>
             <div class="text-xs tracking-widest font-semibold opacity-60">PORTFOLIO</div>
-            <div class="font-bold">17 Karya Live</div>
+            <div class="font-bold">50+ Karya Live</div>
           </div>
         </div>
       </div>
@@ -603,6 +603,30 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
         </div>
         <a href="water-tracker/index.html" target="_blank" rel="noopener" class="mt-2 inline-flex justify-center items-center gap-2 py-2.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-sm font-bold hover:bg-sky-100 transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Kunjungi</a>
         <a href="https://github.com/arijayacloud/prototype-web-android/tree/main/water-tracker" target="_blank" rel="noopener" class="mt-1 inline-flex justify-center items-center gap-2 py-2 rounded-full text-xs font-semibold text-slate-500 hover:text-slate-900"><i class="fa-brands fa-github"></i> Lihat Kode — water-tracker/</a>
+      </div>
+    </article>
+<!-- CEK-HIV-IMS CARD -->
+    <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-teal-100 transition flex flex-col" data-project="cek-hiv-ims">
+      <div class="relative h-48 overflow-hidden bg-slate-100">
+        <img src="assets/thumbs/cek-hiv-ims.svg" loading="lazy" alt="Cek HIV dan IMS thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-teal-600 text-white text-[11px] font-bold tracking-widest">NEW • KESEHATAN</span>
+        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-slate-700 text-[11px] font-bold">LIVE</span>
+      </div>
+      <div class="p-6 flex-1 flex flex-col">
+        <div class="text-xs font-bold tracking-widest text-teal-600">CEK-HIV-IMS • HTML • EDUKASI • BOOKING</div>
+        <h3 class="font-display font-extrabold text-[18px] leading-tight mt-1">Sehat Terang — Cek HIV &amp; IMS</h3>
+        <p class="text-sm text-slate-500 leading-6 mt-2 flex-1">Edukasi HIV &amp; IMS, tanda bahaya, penularan, paket pemeriksaan, jadwal cek lab, dan pendaftaran dengan konfirmasi WhatsApp.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <span class="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-xs font-semibold">HTML</span>
+          <span class="px-2.5 py-1 rounded-full bg-teal-50 border border-teal-200 text-xs font-semibold">Kesehatan</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-900 text-white text-xs font-semibold">Booking</span>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-2">
+          <a href="cek-hiv-ims/index.html" target="_blank" rel="noopener" data-action="preview" data-url="cek-hiv-ims/index.html" data-title="Sehat Terang — Cek HIV &amp; IMS" class="inline-flex justify-center items-center gap-2 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold hover:bg-teal-600 transition"><i class="fa-solid fa-eye text-xs"></i> Live Preview</a>
+          <button data-action="detail" data-project="cek-hiv-ims" class="inline-flex justify-center items-center gap-2 py-2.5 rounded-full border border-slate-200 text-sm font-bold hover:bg-slate-50 transition"><i class="fa-solid fa-circle-info text-xs"></i> Detail</button>
+        </div>
+        <a href="cek-hiv-ims/index.html" target="_blank" rel="noopener" class="mt-2 inline-flex justify-center items-center gap-2 py-2.5 rounded-full bg-teal-50 border border-teal-200 text-teal-700 text-sm font-bold hover:bg-teal-100 transition"><i class="fa-solid fa-arrow-up-right-from-square text-xs"></i> Kunjungi</a>
+        <a href="https://github.com/arijayacloud/prototype-web-android/tree/main/cek-hiv-ims" target="_blank" rel="noopener" class="mt-1 inline-flex justify-center items-center gap-2 py-2 rounded-full text-xs font-semibold text-slate-500 hover:text-slate-900"><i class="fa-brands fa-github"></i> Lihat Kode — cek-hiv-ims/</a>
       </div>
     </article>
 <!-- ETHNOPARENTING CARD -->
@@ -1263,6 +1287,17 @@ const PROJECTS = {
     features: ['Target 1.5–3L custom, botol virtual & bar progress live', 'Tambah cepat 120/200/330/500 ml + custom, undo, hitung gelas', 'Streak harian, chart 7 hari, riwayat 14 hari, export CSV — localStorage'],
     stack: ['HTML', 'Tailwind CDN', 'Font Awesome', 'Vanilla JS (no backend)'],
     links: [{ label: 'Live Demo', href: 'water-tracker/index.html' }, { label: 'Source di GitHub', href: 'https://github.com/arijayacloud/prototype-web-android/tree/main/water-tracker' }]
+  },
+  'cek-hiv-ims': {
+    title: 'Sehat Terang — Layanan Cek HIV & IMS',
+    url: 'cek-hiv-ims/index.html',
+    codeUrl: 'https://github.com/arijayacloud/prototype-web-android/tree/main/cek-hiv-ims',
+    thumbnail: 'assets/thumbs/cek-hiv-ims.svg',
+    background: 'Prototype layanan edukasi dan pendaftaran pemeriksaan HIV & IMS: calon pasien belajar dulu, memilih paket, lalu mendaftar jadwal cek lab secara rahasia.',
+    problem: 'Banyak orang ragu memeriksakan diri karena kurang informasi dan takut dihakimi. Butuh alur yang jelas dari informasi, pilihan pemeriksaan, sampai pendaftaran.',
+    features: ['Informasi HIV/IMS, tab penularan, dan tanda bahaya', 'Pilih paket pemeriksaan, tanggal, dan jam tersedia', 'Pendaftaran dengan kode booking + konfirmasi lewat WhatsApp'],
+    stack: ['HTML', 'CSS', 'Vanilla JS (no backend)'],
+    links: [{ label: 'Live Demo', href: 'cek-hiv-ims/index.html' }, { label: 'Source di GitHub', href: 'https://github.com/arijayacloud/prototype-web-android/tree/main/cek-hiv-ims' }]
   },
   'kasir-bengkel': {
     title: 'BengkelKu — Kasir Bengkel & Stok Keluar Masuk',
