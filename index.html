@@ -35,7 +35,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-500">
       <a href="#showcase" class="hover:text-blue-600">Portfolio</a>
       <a href="web-company/index.html" class="hover:text-blue-600">Web Company</a>
-      <a href="web-company/about.html" class="hover:text-blue-600">About</a>
+      <a href="web-company/nusantara/about.html" class="hover:text-blue-600">About</a>
       <a href="https://github.com/arijayacloud/prototype-web-android" target="_blank" rel="noopener" class="hover:text-blue-600"><i class="fa-brands fa-github"></i> GitHub</a>
     </div>
     <a href="#contact" class="hidden md:inline-flex px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-semibold hover:bg-black transition">Hubungi Saya</a>
@@ -43,8 +43,8 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
   </div>
   <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white px-6 py-5 space-y-3">
     <a href="#showcase" class="block font-semibold">Portfolio</a>
-    <a href="web-company/index.html" class="block font-semibold">Web Company — Landing</a>
-    <a href="web-company/about.html" class="block font-semibold">Web Company — About</a>
+    <a href="web-company/index.html" class="block font-semibold">Web Company — Pilih Template</a>
+    <a href="web-company/nusantara/about.html" class="block font-semibold">Nusantara Digital — About</a>
     <a href="https://github.com/arijayacloud/prototype-web-android" target="_blank" rel="noopener" class="block font-semibold">GitHub Repo</a>
     <a href="#contact" class="block text-center py-3 rounded-full bg-slate-900 text-white font-semibold">Hubungi Saya</a>
   </div>
@@ -68,12 +68,13 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href="#showcase" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">Jelajahi Portfolio <i class="fa-solid fa-arrow-down text-xs"></i></a>
+          <a href="web-company/index.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900 text-white font-semibold hover:bg-blue-600 transition">Pilih Template Web Company</a>
           <a href="https://github.com/arijayacloud/prototype-web-android" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-slate-200 bg-white font-semibold hover:bg-slate-50 transition"><i class="fa-brands fa-github"></i> Lihat Source</a>
         </div>
         <div class="mt-6 flex items-center gap-6 text-sm">
           <span class="inline-flex items-center gap-2 font-semibold text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pages Active</span>
           <span class="text-slate-400">•</span>
-          <span class="text-slate-500">18 karya live • HTML statis</span>
+          <span class="text-slate-500">50+ karya live • HTML statis</span>
         </div>
       </div>
       <div class="relative">
@@ -105,7 +106,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <!-- PO BAJU CARD -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-rose-100 transition flex flex-col" data-project="po-baju">
       <div class="relative h-48 overflow-hidden bg-rose-50">
-        <img src="https://images.unsplash.com/photo-1515552970365-119b5c234b2f?w=700&q=80" loading="lazy" alt="PO Baju mockup aplikasi jualan baju" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <img src="assets/thumbs/po-baju.svg" loading="lazy" alt="PO Baju mockup aplikasi jualan baju" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold tracking-widest">NEW • E-COMMERCE</span>
         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-rose-800 text-[11px] font-bold">MVP</span>
       </div>
@@ -333,7 +334,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <!-- LATIHAN-JEPANG CARD (JLPT N5-N1) -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-rose-100 transition flex flex-col" data-project="latihan-jepang">
       <div class="relative h-48 overflow-hidden bg-slate-950">
-        <img src="https://images.unsplash.com/photo-1528164344705-475426879c0d?w=700&q=80" loading="lazy" alt="NihonGo Latihan Bahasa Jepang JLPT thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <img src="assets/thumbs/nihongo.svg" loading="lazy" alt="NihonGo Latihan Bahasa Jepang JLPT thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-bold tracking-widest">NEW • EDUCATION</span>
         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-rose-800 text-[11px] font-bold">JLPT N5 - N1</span>
       </div>
@@ -433,7 +434,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <!-- KASIR-RETAIL CARD (MOKA POS INSPIRATION) -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-emerald-100 transition flex flex-col" data-project="kasir-retail">
       <div class="relative h-48 overflow-hidden bg-emerald-950">
-        <img src="https://images.unsplash.com/photo-1556742049-0a67e557224f?w=700&q=80" loading="lazy" alt="MokaRetail Kasir POS thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <img src="assets/thumbs/moka-retail.svg" loading="lazy" alt="MokaRetail Kasir POS thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold tracking-widest">BARU • POS</span>
         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-emerald-800 text-[11px] font-bold">MOKA RETAIL</span>
       </div>
@@ -607,7 +608,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
 <!-- ETHNOPARENTING CARD -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-blue-100 transition flex flex-col" data-project="ethnoparenting">
       <div class="relative h-48 overflow-hidden bg-slate-100">
-        <img src="https://via.placeholder.com/700x400/6366f1/ffffff?text=Ethno+Parenting" loading="lazy" alt="Ethnoparenting thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <img src="assets/thumbs/ethnoparenting.svg" loading="lazy" alt="Ethnoparenting thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-sky-600 text-white text-[11px] font-bold tracking-widest">NEW</span>
         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-slate-700 text-[11px] font-bold">LIVE</span>
       </div>
@@ -786,7 +787,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <!-- KALENDER-BUKA-PUASA CARD — RAMADAN 1447H -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-blue-100 transition flex flex-col" data-project="kalender-buka-puasa">
       <div class="relative h-48 overflow-hidden bg-slate-100">
-        <img src="https://images.unsplash.com/photo-1519810755548-39de21734300?w=700&q=80" loading="lazy" alt="RamadhanKu Kalender Buka Puasa thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <img src="assets/thumbs/islami.svg" loading="lazy" alt="RamadhanKu Kalender Buka Puasa thumbnail" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold tracking-widest">NEW • RAMADAN 1447H</span>
         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-slate-700 text-[11px] font-bold">LIVE</span>
       </div>
@@ -896,7 +897,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <!-- MAJELIS-MUHYIN CARD — APLIKASI KOMUNITAS ISLAMI -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-emerald-100 transition flex flex-col" data-project="majelis-muhyin">
       <div class="relative h-48 overflow-hidden bg-emerald-950">
-        <img src="https://images.unsplash.com/photo-1519810755548-39de21734300?w=700&q=80" loading="lazy" alt="Majelis Muhyin Nufuus aplikasi komunitas Islami" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <img src="assets/thumbs/islami.svg" loading="lazy" alt="Majelis Muhyin Nufuus aplikasi komunitas Islami" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[11px] font-bold tracking-widest">NEW • KOMUNITAS</span>
         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/90 backdrop-blur text-emerald-800 text-[11px] font-bold">JEMAAH + PENGURUS</span>
       </div>
@@ -920,7 +921,7 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
     <!-- [NEW] APOTIK/FARMASI CARD -->
     <article class="project-card group bg-white rounded-[24px] border border-slate-100 overflow-hidden hover:shadow-xl hover:border-blue-100 transition flex flex-col" data-project="farmasi-apotik">
       <div class="relative h-48 overflow-hidden bg-gradient-to-br from-blue-600 to-cyan-400">
-        <img src="https://images.unsplash.com/photo-1629349329254-445c03b582a3?w=700&q=80" loading="lazy" alt="Apotikku — Aplikasi Manajemen Farmasi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <img src="assets/thumbs/apotikku.svg" loading="lazy" alt="Apotikku — Aplikasi Manajemen Farmasi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
         <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold tracking-widest">NEW • FARMASI</span>
       </div>
       <div class="p-6 flex-1 flex flex-col">
@@ -1065,7 +1066,7 @@ const PROJECTS = {
     title: 'PO Baju — Platform Jualan Baju (Login / Daftar, Pembayaran Online, Ongkir Otomatis, Chat WA, Notifikasi)',
     url: 'po-baju/index.html',
     codeUrl: 'https://github.com/arijayacloud/prototype-web-android/tree/main/po-baju',
-    thumbnail: 'https://images.unsplash.com/photo-1515552970365-119b5c234b2f?w=700&q=80',
+    thumbnail: 'assets/thumbs/po-baju.svg',
     background: 'Aplikasi jualan baju untuk toko online; pelanggan bisa daftar, pesan baju, pilih metode bayar, ongkos kirim dihitung otomatis dari lokasi, admin bisa chatting WA & notifikasi pesanan masuk.',
     problem: 'Toko baju online sering mengandalkan chat manual WA atau panggilan telepon; pelanggan lelah reply berulang kali, admin harus cek pesan manual, ongkir sering ditanyakan ulang.',
     features: ['Form daftar & login (email, HP, password)', 'Katalog baju (model, warna, ukuran, harga, stok)', 'Keranjang & checkout (input alamat, pilih kurir, estimasi ongkir otomatis)', 'Metode pembayaran (COD, transfer bank, QRIS, dompet digital)', 'Chat ke admin WA otomatis dengan data pesanan', 'Notifikasi real-time & catatan pesanan masuk'],
@@ -1163,7 +1164,7 @@ const PROJECTS = {
     title: 'NihonGo! — Latihan Soal Bahasa Jepang JLPT N5 - N1',
     url: 'latihan-jepang/index.html',
     codeUrl: 'https://github.com/arijayacloud/prototype-web-android/tree/main/latihan-jepang',
-    thumbnail: 'https://images.unsplash.com/photo-1528164344705-475426879c0d?w=700&q=80',
+    thumbnail: 'assets/thumbs/nihongo.svg',
     background: 'Aplikasi latihan soal interaktif persiapan ujian kemampuan Bahasa Jepang (JLPT) berjenjang 5 level lengkap dari N5 hingga N1.',
     problem: 'Pembelajar bahasa Jepang memerlukan sarana latihan soal yang terstruktur berdasarkan level kemampuan dan kategori materi spesifik, serta membutuhkan pencatatan histori skor untuk memonitor kemajuan belajar.',
     features: ['5 Tingkat Kesulitan Lengkap: N5 (Dasar), N4 (Pra-Menengah), N3 (Menengah), N2 (Menengah Atas), dan N1 (Mahir)', '4 Kategori Ujian per Level: Latihan Kanji (漢字), Partikel (助詞), Pola Kalimat (文法), dan Dokkai / Soal Cerita (読解)', 'Penjelasan Lengkap Jawaban: Furigana, arti kosakata, dan pembahasan tata bahasa', 'Penyimpanan Histori Siswa: Nilai, skor persentase kelulusan, tanggal latihan, dan durasi pengerjaan via localStorage'],
@@ -1227,7 +1228,7 @@ const PROJECTS = {
     title: 'MokaRetail — POS Kasir, Nota Digital & Booking Retail',
     url: 'kasir-retail/index.html',
     codeUrl: 'https://github.com/arijayacloud/prototype-web-android/tree/main/kasir-retail',
-    thumbnail: 'https://images.unsplash.com/photo-1556742049-0a67e557224f?w=700&q=80',
+    thumbnail: 'assets/thumbs/moka-retail.svg',
     background: 'Aplikasi kasir retail terinspirasi dari Moka POS untuk toko, warung, dan usaha retail. Dilengkapi fitur pembuatan nota struk kasir, cetak printer thermal, kirim nota WA, serta booking/jadwal pre-order barang.',
     problem: 'Pemilik toko butuh aplikasi kasir nota yang praktis dan rapi tanpa ribet, dapat mencetak struk thermal, mengirim nota langsung ke WA pelanggan, serta mengelola antrean barang yang dipesan untuk diambil nanti.',
     features: ['Login cepat multi-role: Owner/Admin dan Kasir/Karyawan + Register staf', 'Kasir POS: katalog barang retail, barcode search, keranjang, diskon, hitung kembalian cepat', 'Nota Struk Thermal (58mm/80mm) siap cetak + tombol kirim nota ke WhatsApp', 'Booking & Jadwal Pengambilan: catat pre-order sembako/grosir, reminder WA, dan konversi ke nota kasir', 'Laporan Omzet: grafik penjualan 7 hari, barang terlaris, riwayat nota, & ekspor CSV'],
@@ -1247,8 +1248,8 @@ const PROJECTS = {
     features: ['Hero dengan CTA dan statistik', 'Section About, Services (6 layanan), Portfolio (3 project)', 'Team + Testimoni + Contact form responsif'],
     stack: ['HTML', 'Tailwind CDN', 'Font Awesome', 'Vanilla JS'],
     links: [
-      { label: 'Live Demo', href: 'web-company/index.html' },
-      { label: 'Halaman About', href: 'web-company/about.html' },
+      { label: 'Pilih Template', href: 'web-company/index.html' },
+      { label: 'Nusantara — About', href: 'web-company/nusantara/about.html' },
       { label: 'Source di GitHub', href: 'https://github.com/arijayacloud/prototype-web-android/tree/main/web-company' }
     ]
   },
@@ -1416,7 +1417,7 @@ const PROJECTS = {
     title: 'RamadhanKu — Kalender Buka Puasa (Ramadan 1447 H)',
     url: 'kalender-buka-puasa/index.html',
     codeUrl: 'https://github.com/arijayacloud/prototype-web-android/tree/main/kalender-buka-puasa',
-    thumbnail: 'https://images.unsplash.com/photo-1519810755548-39de21734300?w=700&q=80',
+    thumbnail: 'assets/thumbs/islami.svg',
     background: 'Kalender buka puasa 30 hari Ramadan 1447 H dengan countdown live, jadwal imsakiyah 5 kota (Jakarta/Bandung/Surabaya/Medan/Makassar), checklist amalan harian, kumpulan doa lengkap Arab-Latin-Arti, dan tasbih digital — statis offline.',
     problem: 'Butuh pengingat buka puasa yang akurat per kota, pencatatan puasa 30 hari yang tidak hilang, serta panduan doa & amalan harian tanpa install APK — semua harus jalan offline di browser.',
     features: ['Beranda: Hijri+Masehi, countdown live HH:MM:SS menuju buka/imsak, day progress, streak & statistik, tandai buka/batal + catatan hari', 'Kalender 30 hari tap-to-edit (Selesai/Batal/Belum + catatan), grid 7 kolom, detail per hari dengan jam imsak/buka', 'Jadwal imsakiyah 5 kota (Jakarta/Bandung/Surabaya/Medan/Makassar) 30 hari + filter kota, sorot hari ini, pengingat imsak/buka', 'Doa: Niat puasa & Doa buka (Arab+Latin+Arti) + salin, checklist amalan 6 item + custom, tasbih 33x dengan zikir Subhanallah/Alhamdulillah/Allahu Akbar', 'Statistik: progress 30 hari, streak terpanjang, rata amalan, chart 7 hari + export CSV & bagikan, beep saat waktu buka — localStorage'],
@@ -1596,5 +1597,6 @@ document.addEventListener('keydown', (e)=>{
   }
 });
 </script>
+<script>document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&!i.dataset.fb){i.dataset.fb=1;i.src="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 400\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1E3A8A\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient></defs><rect width=\"700\" height=\"400\" fill=\"url(#g)\"/></svg>");}},true);</script>
 </body>
 </html>
