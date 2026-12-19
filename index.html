@@ -7,23 +7,81 @@
 <meta name="description" content="Kumpulan karya Digital Creative Portfolio — lihat hasil kerja nyata, coba live preview langsung, dan hubungi untuk kolaborasi. Featured: Nusantara Digital Company Landing.">
 <meta property="og:title" content="Digital Creative Portfolio">
 <meta property="og:description" content="Lihat karya terpilih Digital Creative Portfolio. Coba live preview langsung di browser.">
-<meta property="og:image" content="https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=1200&q=80">
+<meta property="og:image" content="https://arijayacloud.github.io/prototype-web-android/assets/og.png">
 <meta property="og:url" content="https://arijayacloud.github.io/prototype-web-android/">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Digital Creative Portfolio">
 <meta name="twitter:description" content="Kumpulan karya Digital Creative Portfolio — coba live preview langsung.">
-<meta name="twitter:image" content="https://images.unsplash.com/photo-1559028006-448665bd7c7f?w=1200&q=80">
+<meta name="twitter:image" content="https://arijayacloud.github.io/prototype-web-android/assets/og.png">
 <link rel="icon" href="data:;base64,iVBORw0KGgo=">
 <script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <script>
-tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'], display: ['Plus Jakarta Sans','sans-serif'] } } } }
+tailwind.config = { theme: { extend: { fontFamily: { sans: ['IBM Plex Sans','sans-serif'], display: ['Bricolage Grotesque','sans-serif'] } } } }
 </script>
 <style>body.modal-open{overflow:hidden}</style>
+<style id="redesign">
+:root{--paper:#EEF1EA;--card:#FBFCF8;--ink:#17211C;--muted:#4A5A52;--line:#17211C26;--live:#1F3FE0}
+body{background:var(--paper);color:var(--ink)}
+.font-display,h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.015em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--live);outline-offset:2px;border-radius:6px}
+nav.sticky{background:#EEF1EAEE!important;border-color:var(--line)!important}
+nav .rounded-xl.bg-gradient-to-br{background:var(--ink)!important;border-radius:8px!important}
+nav .text-blue-600{color:var(--ink)!important;font-weight:500}
+nav .md\:flex a{color:var(--muted)!important;min-height:44px;display:inline-flex;align-items:center}
+nav .md\:flex a:hover{color:var(--ink)!important;text-decoration:underline;text-underline-offset:6px}
+nav a[href="index.html"]{min-height:44px}
+nav a.bg-slate-900{background:var(--ink)!important;border-radius:8px!important;min-height:44px;align-items:center}
+.hero{max-width:1280px;margin:0 auto;padding:72px 32px 48px;display:grid;gap:56px;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}
+.hero h1{font-weight:800;font-size:clamp(40px,6.2vw,76px);line-height:1.02;max-width:12ch}
+.hero .lead{margin-top:22px;font-size:18px;line-height:1.65;color:var(--muted);max-width:52ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:8px;font-weight:600;font-size:15px;transition:background .15s,color .15s}
+.btn-p{background:var(--ink);color:#fff}.btn-p:hover{background:var(--live)}
+.btn-s{border:1.5px solid var(--ink);color:var(--ink)}.btn-s:hover{background:var(--ink);color:#fff}
+.note{margin-top:22px;font-size:14px;color:var(--muted)}
+.ledger{background:var(--card);border:1.5px solid var(--ink);border-radius:10px;padding:8px 0}
+.ledger h2{font-size:15px;font-weight:700;padding:14px 22px 10px;margin:0}
+.ledger ol{list-style:none;margin:0;padding:0}
+.ledger li a{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 22px;min-height:56px;border-top:1px solid var(--line)}
+.ledger li a:hover{background:#E4E9DF}
+.ledger b{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:17px}
+.ledger span{font-size:13px;color:var(--muted);white-space:nowrap}
+.ledger i{width:8px;height:8px;border-radius:50%;background:var(--live);display:inline-block;margin-right:10px;flex:none}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding:44px 24px 32px;gap:36px}}
+#showcase .text-blue-600.tracking-\[0\.2em\]{display:none}
+#showcase h2{font-size:clamp(28px,3.4vw,40px)!important;line-height:1.1!important}
+#chips .chip{min-height:44px;border-radius:8px!important;font-size:14px!important;padding:0 18px!important;border-color:var(--line)!important;background:transparent!important;color:var(--ink)!important}
+#chips .chip.bg-slate-900{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important}
+#q{min-height:48px;border-radius:8px!important;border-color:var(--ink)!important;background:var(--card)!important}
+.project-card{border-radius:10px!important;border:1px solid var(--line)!important;background:var(--card)!important;box-shadow:none!important;transition:border-color .15s}
+.project-card:hover{border-color:var(--ink)!important}
+.project-card img{transition:none!important;transform:none!important}
+.project-card .h-48{height:176px!important;border-bottom:1px solid var(--line)}
+.project-card .tracking-widest.text-xs{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important;color:var(--muted)!important}
+.project-card h3{font-size:20px!important;line-height:1.15!important}
+.project-card p{color:var(--muted)!important}
+.project-card .rounded-full.text-xs,.project-card span.rounded-full{border-radius:5px!important}
+.project-card .absolute.top-3{border-radius:5px!important}
+.project-card [data-action]{border-radius:8px!important;min-height:44px}
+.project-card [data-action=preview]{background:var(--ink)!important;color:#fff!important}
+.project-card [data-action=preview]:hover{background:var(--live)!important}
+.project-card button[data-action=detail]{border:1.5px solid var(--ink)!important;color:var(--ink)!important;background:transparent!important}
+.project-card a.bg-blue-50,.project-card a[class*="bg-sky-50"],.project-card a[class*="bg-teal-50"],.project-card a[class*="-50 border"]{background:transparent!important;border:0!important;color:var(--ink)!important;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#template>div{background:var(--ink)!important;border-radius:12px!important}
+#template a{background:#fff!important;border-radius:8px!important;min-height:48px;display:inline-flex;align-items:center}
+#contact>div{background:#E4E9DF!important;color:var(--ink)!important;border:1.5px solid var(--ink);border-radius:12px!important}
+#contact .text-white\/60{color:var(--muted)!important}
+#contact a{border-radius:8px!important;min-height:44px;color:var(--ink)!important;background:#fff!important;border:1px solid var(--line)!important}
+footer{background:transparent!important;border-color:var(--line)!important}
+.project-card .flex-wrap span{background:transparent!important;border:1px solid var(--line)!important;color:var(--ink)!important;font-weight:500!important}
+.project-card h3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+
 </head>
-<body class="font-sans bg-[#F8FAFC] text-slate-800 antialiased">
+<body class="font-sans antialiased">
 
 <!-- NAV -->
 <nav class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-100">
@@ -47,41 +105,20 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
 </nav>
 
 <!-- HERO -->
-<header class="max-w-[1280px] mx-auto px-6 lg:px-8 pt-8 pb-6">
-  <div class="rounded-[32px] bg-white border border-slate-100 p-8 lg:p-10 overflow-hidden relative">
-    <div class="absolute -top-20 -right-20 w-[400px] h-[400px] bg-gradient-to-br from-blue-100 to-cyan-100 rounded-full blur-3xl opacity-60"></div>
-    <div class="relative grid lg:grid-cols-[1.1fr_0.9fr] gap-8 items-center">
-      <div>
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-xs font-bold tracking-widest text-blue-600">
-          <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span> DIGITAL CREATIVE PORTFOLIO — LIVE
-        </div>
-        <h1 class="font-display font-extrabold text-[36px] lg:text-[56px] leading-[1.04] tracking-tight text-slate-900 mt-5">
-          Prototype nyata,<br>
-          <span class="bg-gradient-to-r from-blue-600 to-cyan-400 bg-clip-text text-transparent">siap dicoba di browser</span>
-        </h1>
-        <p class="mt-4 text-[16px] leading-7 text-slate-500 max-w-xl">Kasir, laundry, tracking, edukasi, kesehatan — setiap project punya demo langsung tanpa instalasi. Cari, filter kategori, lalu klik <b>Live Preview</b>.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="#showcase" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition">Jelajahi Portfolio <i class="fa-solid fa-arrow-down text-xs"></i></a>
-          <a href="web-company/index.html" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-slate-900 text-white font-semibold hover:bg-blue-600 transition">Pilih Template Web Company</a>
-        </div>
-        <div class="mt-6 flex items-center gap-6 text-sm">
-          <span class="inline-flex items-center gap-2 font-semibold text-slate-600"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Pages Active</span>
-          <span class="text-slate-400">•</span>
-          <span class="text-slate-500">50+ karya live • HTML statis</span>
-        </div>
-      </div>
-      <div class="relative">
-        <div class="w-full h-[280px] lg:h-[360px] rounded-[28px] shadow-xl bg-gradient-to-br from-blue-900 via-blue-600 to-sky-400 relative overflow-hidden"><div class="absolute inset-6 rounded-2xl bg-white/10 border border-white/30 p-6 pb-14 text-white flex flex-col justify-between"><div class="font-extrabold text-sm opacity-90">Showcase</div><div class="text-6xl font-extrabold tracking-tight">50+<span class="text-lg font-semibold opacity-80"> karya live</span></div></div></div>
-        <div class="absolute -bottom-4 -left-4 bg-slate-900 text-white rounded-2xl px-5 py-4 shadow-xl flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center"><i class="fa-solid fa-cube"></i></div>
-          <div>
-            <div class="text-xs tracking-widest font-semibold opacity-60">PORTFOLIO</div>
-            <div class="font-bold">Live Preview tanpa install</div>
-          </div>
-        </div>
-      </div>
+<header class="hero">
+  <div>
+    <h1>Prototype yang bisa langsung Anda coba.</h1>
+    <p class="lead">Kasir, laundry, tracking, edukasi, kesehatan. Setiap project punya demo yang jalan di browser, tanpa instal dan tanpa daftar.</p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a href="#showcase" class="btn btn-p">Lihat semua prototype</a>
+      <a href="web-company/index.html" class="btn btn-s">Pilih template website</a>
     </div>
+    <p class="note">Diperbarui Desember 2026. Semua demo memakai data contoh.</p>
   </div>
+  <aside class="ledger" aria-labelledby="ledgerTitle">
+    <h2 id="ledgerTitle">Baru ditambahkan</h2>
+    <ol id="ledger"></ol>
+  </aside>
 </header>
 
 <!-- SHOWCASE GRID -->
@@ -89,9 +126,9 @@ tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter','sans-serif'
   <div class="flex flex-wrap justify-between items-end gap-4 mb-6">
     <div>
       <div class="text-xs font-bold tracking-[0.2em] text-blue-600">PORTFOLIO</div>
-      <h2 class="font-display font-extrabold text-[26px] lg:text-[34px] leading-none tracking-tight mt-2">Karya terpilih — pilih untuk dilihat</h2>
+      <h2 class="font-display font-extrabold text-[26px] lg:text-[34px] leading-none tracking-tight mt-2">Semua prototype</h2>
     </div>
-    <p class="text-sm text-slate-500 max-w-md leading-6">Klik <b>Live Preview</b> untuk coba inline (modal iframe), atau <b>Detail</b> untuk baca latar belakang & fitur.</p>
+    <p class="text-sm leading-6 max-w-md" style="color:var(--muted)">Live Preview membuka demo di jendela kecil. Detail menjelaskan latar belakang dan fiturnya.</p>
   </div>
 
   <div class="flex flex-col gap-3 mb-6">
@@ -1557,6 +1594,15 @@ document.addEventListener('keydown', (e)=>{
     empty.classList.toggle('hidden',shown>0)}
   q.addEventListener('input',apply);apply();
 })();
+</script>
+<script>
+document.querySelectorAll('.project-card .tracking-widest.text-xs').forEach(function(k){k.textContent=k.textContent.toLowerCase().split('•').map(function(x){return x.trim()}).slice(0,3).join(', ')});
+(function(){var ol=document.getElementById('ledger');if(!ol)return;var cards=[].slice.call(document.querySelectorAll('.project-card'));
+var fresh=cards.filter(function(c){return /NEW/.test(c.textContent)});var pick=(fresh.length>=6?fresh:cards).slice(0,6);
+pick.forEach(function(c){var a=c.querySelector('[data-action=preview]');var t=c.querySelector('h3');var k=c.querySelector('.tracking-widest.text-xs');if(!a||!t)return;
+var cat=(k?k.textContent:'').split('•').pop().trim().toLowerCase();var li=document.createElement('li');var l=document.createElement('a');l.href=a.getAttribute('href');l.target='_blank';l.rel='noopener';
+var b=document.createElement('b');var nm=t.textContent.split('—')[0].trim();if(nm.length>26)nm=nm.slice(0,24).replace(/\s+\S*$/,'')+'…';b.textContent=nm;var i=document.createElement('i');i.setAttribute('aria-hidden','true');var left=document.createElement('div');left.style.display='flex';left.style.alignItems='center';left.appendChild(i);left.appendChild(b);
+var s=document.createElement('span');s.textContent='Buka demo';l.appendChild(left);l.appendChild(s);li.appendChild(l);ol.appendChild(li)})})();
 </script>
 <script>document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&!i.dataset.fb){i.dataset.fb=1;i.src="data:image/svg+xml;utf8,"+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 700 400\"><defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#1E3A8A\"/><stop offset=\"1\" stop-color=\"#38BDF8\"/></linearGradient></defs><rect width=\"700\" height=\"400\" fill=\"url(#g)\"/></svg>");}},true);</script>
 </body>
