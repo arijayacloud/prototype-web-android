@@ -335,10 +335,18 @@ footer a:hover{color:#fff;text-decoration:underline}
 var WA='6281515829443';
 function fit(){[].forEach.call(document.querySelectorAll('.pv'),function(p){if(p.clientWidth)p.querySelector('iframe').style.transform='scale('+(p.clientWidth/1280)+')'})}
 window.addEventListener('resize',fit);fit();
-document.getElementById('f').onclick=function(e){var b=e.target.closest('button');if(!b)return;var k=b.dataset.k;
-  [].forEach.call(this.children,function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
+var SLUG={hotel:'hotel',resto:'restoran',build:'konstruksi',health:'kesehatan',tech:'teknologi',beauty:'kecantikan'};
+var ALIAS={villa:'hotel',restoran:'resto',kafe:'resto',kuliner:'resto',konstruksi:'build',interior:'build',kesehatan:'health',klinik:'health',teknologi:'tech',kecantikan:'beauty',salon:'beauty'};
+for(var s in SLUG)ALIAS[s]=s;
+var T0=document.title;
+function apply(k,scroll,smooth){var f=document.getElementById('f'),b=f.querySelector('[data-k="'+k+'"]');if(!b){k='all';b=f.querySelector('[data-k=all]')}
+  [].forEach.call(f.children,function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});
   [].forEach.call(document.querySelectorAll('.grp'),function(g){g.style.display=(k==='all'||g.dataset.k===k)?'':'none'});
-  fit();var t=document.querySelector('main');window.scrollTo({top:t.getBoundingClientRect().top+scrollY-150,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  var u=new URL(location.href);if(k==='all')u.searchParams.delete('category');else u.searchParams.set('category',SLUG[k]);history.replaceState(null,'',u);
+  document.title=k==='all'?T0:'Template Website '+b.firstChild.textContent+' — '+document.querySelectorAll('.grp[data-k="'+k+'"] .c').length+' Contoh';
+  fit();if(scroll){var t=document.querySelector('main');window.scrollTo({top:t.getBoundingClientRect().top+scrollY-150,behavior:smooth&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'smooth':'auto'})}}
+document.getElementById('f').onclick=function(e){var b=e.target.closest('button');if(b)apply(b.dataset.k,true,true)};
+var q=(new URLSearchParams(location.search).get('category')||'').toLowerCase().trim();if(q)apply(ALIAS[q]||'all',!!ALIAS[q],false);
 [].forEach.call(document.querySelectorAll('[data-wa]'),function(a){
   var t=a.dataset.t;var m=t==='template baru'?'Halo, bidang usaha saya belum ada di daftar template. Usaha saya: ':'Halo, saya tertarik memakai template '+t+' untuk usaha saya: ';
   a.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m);a.target='_blank';a.rel='noopener'});
