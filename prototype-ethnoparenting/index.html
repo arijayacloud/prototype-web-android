@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tunas Aman — Edukasi Pencegahan Kekerasan Seksual Anak untuk Orang Tua</title>
+<meta name="description" content="Panduan untuk orang tua: mengajarkan keamanan tubuh kepada anak lewat obrolan sehari-hari, dongeng, dan nilai budaya Indonesia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F1E6;--sf:#FFFCF6;--ink:#1F2A44;--mut:#5A6073;--in:#22305A;--tc:#B5532E;--sg:#5F7F5B;--line:#1F2A4422;--ok:#2F6B45;--bad:#A23B2A}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1.1}
+h2{font-size:clamp(30px,4vw,50px);max-width:20ch}
+.sub{color:var(--mut);font-size:18px;max-width:60ch;margin-top:14px}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+section{padding:100px 0;scroll-margin-top:72px}
+:focus-visible{outline:3px solid var(--tc);outline-offset:3px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px 'Plus Jakarta Sans',sans-serif;border:1.5px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.pr{background:var(--in);color:#fff}.pr:hover{background:var(--tc)}
+.gh{border-color:var(--ink);background:transparent;color:var(--ink)}.gh:hover{background:var(--ink);color:#fff}
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:#F7F1E6EE;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;font-family:'Fraunces',serif;font-weight:700;font-size:21px;text-decoration:none}
+.logo svg{flex:none}
+.links{display:flex;gap:26px;font-size:15px}
+.links a{text-decoration:none;color:var(--mut);min-height:44px;display:inline-flex;align-items:center}.links a:hover{color:var(--ink)}
+/* hero */
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;opacity:.12;background:radial-gradient(circle at 50% 0,var(--tc) 0 22%,transparent 23%),radial-gradient(circle at 50% 100%,var(--tc) 0 22%,transparent 23%),radial-gradient(circle at 0 50%,var(--in) 0 22%,transparent 23%),radial-gradient(circle at 100% 50%,var(--in) 0 22%,transparent 23%);background-size:104px 104px;border-radius:50%;pointer-events:none}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center;position:relative}
+.hero h1{font-size:clamp(40px,5.6vw,74px);max-width:15ch}
+.hero .lead{font-size:19px;color:var(--mut);margin-top:22px;max-width:48ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero figure{position:relative}
+.hero figure img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:28px}
+.prog{position:absolute;left:-28px;bottom:-28px;background:var(--sf);border-radius:18px;padding:18px 20px;box-shadow:0 20px 50px -24px rgba(31,42,68,.45);width:min(300px,80%)}
+.prog b{font-family:'Fraunces',serif;font-size:26px}
+.prog small{display:block;color:var(--mut);font-size:13px}
+.meter{height:8px;border-radius:99px;background:#E9DFCE;margin-top:10px;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--sg);transition:width .4s}
+.trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;font-size:14px;color:var(--mut)}
+.trust b{display:block;font-family:'Fraunces',serif;font-size:24px;color:var(--ink)}
+/* modules */
+.mod{background:var(--sf)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:40px 0 28px}
+.tabs button{font:600 15px 'Plus Jakarta Sans',sans-serif;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--in);border-color:var(--in);color:#fff}
+.age{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start}
+.age>figure img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px}
+.age>figure figcaption{margin-top:12px;color:var(--mut);font-size:14px}
+.topics{display:grid;gap:14px}
+.tp{background:var(--bg);border-radius:18px;padding:22px 24px;border:1px solid transparent}
+.tp.done{border-color:var(--sg)}
+.tp h3{font-size:22px}
+.tp .why{color:var(--mut);font-size:15px;margin-top:6px}
+.say{margin-top:14px;background:var(--sf);border-left:4px solid var(--tc);border-radius:0 12px 12px 0;padding:12px 16px;font-size:15px}
+.say b{display:block;font-size:12px;color:var(--tc);letter-spacing:.02em}
+.act{margin-top:10px;font-size:15px}.act b{color:var(--sg)}
+.chk{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:14px;font-weight:600;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--sg)}
+/* ethno */
+.eth .g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.ec{background:var(--sf);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px}
+.ec .tag{font-size:13px;color:var(--tc);font-weight:700}
+.ec h3{font-size:23px}.ec p{color:var(--mut);font-size:15px}
+.ec.warn{background:var(--in);color:#fff}.ec.warn p{color:#D5DAEA}.ec.warn .tag{color:#F2B59A}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;background:var(--sf);border-radius:24px;overflow:hidden}
+.story img{width:100%;height:100%;object-fit:cover;min-height:320px}
+.story div{padding:34px 34px 34px 0}
+.story blockquote{font-family:'Fraunces',serif;font-size:19px;line-height:1.55;margin-top:14px}
+.story ol{margin:16px 0 0 20px;color:var(--mut);font-size:15px}
+.song{margin-top:28px;background:var(--tc);color:#fff;border-radius:24px;padding:34px;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center}
+.song p.l{font-family:'Fraunces',serif;font-size:22px;line-height:1.5}
+.song small{opacity:.85;font-size:14px}
+/* quiz */
+.quiz{background:var(--sf)}
+.qwrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;margin-top:44px;align-items:start}
+.qwrap>figure img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:22px}
+.qcard{background:var(--bg);border-radius:22px;padding:30px}
+.qmeta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);font-weight:600}
+.qcard h3{font-size:24px;margin-top:12px}
+.qcard .ctx{color:var(--mut);margin-top:8px}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opts button{text-align:left;font:500 15px 'Plus Jakarta Sans',sans-serif;background:var(--sf);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;color:var(--ink);min-height:52px}
+.opts button:hover:not(:disabled){border-color:var(--in)}
+.opts button.good{border-color:var(--ok);background:#E7F1E8}
+.opts button.wrong{border-color:var(--bad);background:#F7E4DF}
+.opts button:disabled{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:15px;display:none}
+.fb.show{display:block}.fb.ok{background:#E7F1E8;color:#1E4B2E}.fb.no{background:#F7E4DF;color:#6E2418}
+.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+/* signs */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.sc{background:var(--sf);border-radius:22px;padding:30px}
+.sc h3{font-size:24px;margin-bottom:12px}
+.sc ul{list-style:none;display:grid;gap:12px}
+.sc li{padding-left:28px;position:relative;font-size:15px}
+.sc li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:50%;border:3px solid var(--tc)}
+.note{margin-top:18px;font-size:14px;color:var(--mut);background:#EFE6D6;border-radius:14px;padding:14px 16px}
+/* help */
+.help{background:var(--in);color:#fff}
+.help .sub{color:#D5DAEA}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px;counter-reset:s}
+.st{background:#2D3C6B;border-radius:18px;padding:24px}
+.st h3{font-size:20px}.st h3:before{counter-increment:s;content:counter(s);display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--tc);color:#fff;font:700 14px 'Plus Jakarta Sans',sans-serif;align-items:center;justify-content:center;margin-right:10px;vertical-align:3px}
+.st p{color:#D5DAEA;font-size:15px;margin-top:8px}
+.phr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.phr div{border-radius:18px;padding:24px}
+.phr .y{background:#2F5A45}.phr .n{background:#6B2E24}
+.phr h3{font-size:19px;margin-bottom:10px}
+.phr li{margin-left:18px;font-size:15px;margin-top:6px}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.ln{background:var(--sf);color:var(--ink);border-radius:18px;padding:24px}
+.ln small{color:var(--mut);font-size:13px;font-weight:600}
+.ln b{display:block;font-family:'Fraunces',serif;font-size:30px;line-height:1.15;margin:4px 0}
+.ln p{color:var(--mut);font-size:14px}
+.ln a{font-weight:600;color:var(--in)}
+.urgent{margin-top:16px;font-size:14px;color:#F2D0C2}
+/* journal */
+.jr .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+form.jf{background:var(--sf);border-radius:22px;padding:28px;display:grid;gap:14px}
+label{font-size:13px;font-weight:600;color:var(--mut);display:block}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;min-height:48px;padding:10px 14px}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.jlist{display:grid;gap:12px;margin-top:28px}
+.je{background:var(--sf);border-radius:16px;padding:18px 20px;display:flex;justify-content:space-between;gap:16px}
+.je b{font-size:16px}.je small{color:var(--mut);display:block}.je p{font-size:15px;margin-top:6px}
+.je button{background:none;border:0;color:var(--bad);font:600 14px 'Plus Jakarta Sans',sans-serif;cursor:pointer;min-height:44px;align-self:start}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
+footer .w{padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;transition:transform .3s;z-index:60}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){
+section{padding:72px 0}.w{padding:0 20px}.links{display:none}
+.hero .w,.age,.qwrap,.jr .w,.story,.song{grid-template-columns:1fr;gap:36px}
+.prog{left:12px;bottom:-24px}
+.eth .g,.sg,.steps,.phr,.lines{grid-template-columns:1fr}
+.story div{padding:0 24px 28px}.story img{min-height:240px}
+.age>figure img{aspect-ratio:16/10}.qwrap>figure{display:none}
+.two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="w">
+  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="8" r="6" fill="#B5532E"/><circle cx="15" cy="22" r="6" fill="#B5532E"/><circle cx="8" cy="15" r="6" fill="#22305A"/><circle cx="22" cy="15" r="6" fill="#22305A"/><circle cx="15" cy="15" r="2.6" fill="#F7F1E6"/></svg>Tunas Aman</a>
+  <div class="links"><a href="#belajar">Belajar</a><a href="#budaya">Kearifan lokal</a><a href="#latihan">Latihan</a><a href="#waspada">Tanda waspada</a><a href="#bantuan">Bantuan</a></div>
+  <a class="btn pr" href="#belajar">Mulai belajar</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="w">
+  <div>
+    <h1>Menjaga anak lewat obrolan sehari-hari.</h1>
+    <p class="lead">Panduan untuk orang tua mencegah kekerasan seksual pada anak. Materinya dibagi per usia dan dikaitkan dengan dongeng, sopan santun, dan kebiasaan keluarga Indonesia.</p>
+    <div class="acts"><a class="btn pr" href="#belajar">Pilih usia anak</a><a class="btn gh" href="#bantuan">Butuh bantuan sekarang</a></div>
+    <div class="trust"><div><b>12</b>topik per usia</div><div><b>4</b>latihan percakapan</div><div><b>5–10 mnt</b>per topik</div></div>
+  </div>
+  <figure>
+    <img src="https://images.unsplash.com/photo-1476703993599-0035a21b17a9?auto=format&fit=crop&w=1200&q=75" alt="Seorang ibu membaca bersama dua anaknya di sofa" fetchpriority="high">
+    <div class="prog" aria-live="polite"><small>Progres belajar Anda</small><b id="pc">0</b> <span>dari 12 topik dipraktikkan</span><div class="meter"><i id="pm"></i></div></div>
+  </figure>
+</div></header>
+
+<section class="mod" id="belajar"><div class="w">
+  <h2>Apa yang perlu diajarkan, sesuai usia anak</h2>
+  <p class="sub">Setiap topik berisi alasan, contoh kalimat yang bisa langsung dipakai, dan satu kegiatan kecil. Centang jika sudah Anda praktikkan di rumah.</p>
+  <div class="tabs" role="tablist" aria-label="Usia anak">
+    <button role="tab" aria-selected="true" data-a="0">Usia 3–5 tahun</button>
+    <button role="tab" aria-selected="false" data-a="1">Usia 6–9 tahun</button>
+    <button role="tab" aria-selected="false" data-a="2">Usia 10–12 tahun</button>
+  </div>
+  <div id="ageView" class="age" role="tabpanel"></div>
+</div></section>
+
+<section class="eth" id="budaya"><div class="w">
+  <h2>Nilai budaya kita bisa menjadi pelindung</h2>
+  <p class="sub">Ethnoparenting berarti mengasuh dengan memakai kebiasaan dan nilai yang sudah akrab di keluarga. Sebagian nilai sangat membantu, sebagian lain perlu disesuaikan.</p>
+  <div class="g">
+    <article class="ec"><span class="tag">Unggah-ungguh</span><h3>Sopan tidak sama dengan harus menurut</h3><p>Ajarkan cara menolak yang tetap santun: “Maaf, Om, salim saja ya.” Anak boleh menolak dipangku, dicium, atau dipeluk, termasuk oleh kerabat.</p></article>
+    <article class="ec"><span class="tag">Rembug keluarga</span><h3>Ngobrol 15 menit setelah makan malam</h3><p>Seminggu sekali, tanyakan: “Apa yang bikin kamu senang minggu ini? Ada yang bikin tidak nyaman?” Kebiasaan ini membuat anak terbiasa bercerita.</p></article>
+    <article class="ec"><span class="tag">Gotong royong</span><h3>Menjaga anak bersama tetangga</h3><p>Sepakati di lingkungan RT atau kelompok PKK: anak tidak dititipkan tanpa kabar, dan orang dewasa saling mengingatkan bila melihat hal janggal.</p></article>
+    <article class="ec"><span class="tag">Kata sandi keluarga</span><h3>Penjemput harus tahu kata rahasia</h3><p>Pilih satu kata bersama anak, misalnya nama buah. Orang yang menjemput tanpa memberi tahu kata itu tidak boleh diikuti.</p></article>
+    <article class="ec"><span class="tag">Malu yang sehat</span><h3>Menutup aurat, membuka cerita</h3><p>Rasa malu membantu anak menjaga tubuhnya. Tegaskan bahwa bercerita tentang sentuhan yang tidak nyaman tidak memalukan dan tidak akan dimarahi.</p></article>
+    <article class="ec warn"><span class="tag">Perlu diubah</span><h3>“Jangan buka aib keluarga”</h3><p>Banyak kasus terjadi oleh orang yang dikenal anak dan disembunyikan demi nama baik. Keselamatan anak selalu lebih penting daripada menjaga nama keluarga.</p></article>
+  </div>
+
+  <div class="story">
+    <img src="https://images.unsplash.com/photo-1588075592446-265fd1e6e76f?auto=format&fit=crop&w=1000&q=75" alt="Anak-anak duduk berkelompok mendengarkan cerita di kelas" loading="lazy">
+    <div>
+      <span class="tag" style="color:var(--tc);font-weight:700;font-size:13px">Dongeng sebelum tidur</span>
+      <h3 style="font-size:26px;margin-top:6px">Si Kancil dan rahasia yang berat</h3>
+      <blockquote>Seekor buaya berkata kepada Kancil kecil, “Ini rahasia kita berdua, jangan bilang Ibumu.” Malam itu Kancil sulit tidur. Rahasia itu terasa berat sekali. Esok paginya ia bercerita kepada Ibu. Ibu memeluknya dan berkata, “Terima kasih sudah cerita. Rahasia yang bikin takut memang harus dibagi.”</blockquote>
+      <ol><li>Kenapa rahasia itu terasa berat untuk Kancil?</li><li>Apa bedanya rahasia dengan kejutan ulang tahun?</li><li>Kalau kamu jadi Kancil, kamu mau cerita ke siapa?</li></ol>
+    </div>
+  </div>
+
+  <div class="song">
+    <div><span style="font-weight:700;font-size:13px;color:#FBD9C9">Lagu dolanan</span><h3 style="font-size:28px;margin-top:6px">Tubuhku milikku</h3><small>Nyanyikan dengan nada lagu anak yang sudah akrab di rumah Anda. Ulangi saat mandi atau sebelum tidur.</small></div>
+    <p class="l">Tubuhku milikku, kujaga selalu,<br>yang tertutup baju, tak boleh disentuh.<br>Kalau ada yang nakal, aku bilang “tidak!”,<br>lari cari Ibu, cerita semuanya.</p>
+  </div>
+</div></section>
+
+<section class="quiz" id="latihan"><div class="w">
+  <h2>Latihan: apa yang sebaiknya Anda katakan?</h2>
+  <p class="sub">Empat situasi nyata. Pilih jawaban yang menurut Anda paling tepat, lalu baca penjelasannya.</p>
+  <div class="qwrap">
+    <figure><img src="https://images.unsplash.com/photo-1609220136736-443140cffec6?auto=format&fit=crop&w=900&q=75" alt="Seorang ayah tersenyum menggendong dua anaknya di halaman rumah" loading="lazy"></figure>
+    <div class="qcard" id="quiz" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="sig" id="waspada"><div class="w">
+  <h2>Tanda yang perlu diperhatikan</h2>
+  <p class="sub">Sebagian besar pelaku adalah orang yang dikenal anak. Kenali perubahan pada anak dan perilaku orang dewasa di sekitarnya.</p>
+  <div class="sg">
+    <div class="sc"><h3>Pada anak</h3><ul>
+      <li>Perubahan perilaku tiba-tiba: murung, mudah marah, atau menarik diri.</li>
+      <li>Takut atau menolak bertemu orang atau pergi ke tempat tertentu.</li>
+      <li>Mimpi buruk, sulit tidur, atau mengompol lagi setelah lama tidak.</li>
+      <li>Bahasa atau perilaku seksual yang tidak sesuai usianya.</li>
+      <li>Nyeri, gatal, atau luka di area pribadi.</li>
+      <li>Punya hadiah, uang, atau ponsel baru tanpa penjelasan jelas.</li>
+    </ul></div>
+    <div class="sc"><h3>Pada orang dewasa di sekitar anak</h3><ul>
+      <li>Memberi perhatian atau hadiah berlebihan kepada satu anak tertentu.</li>
+      <li>Sering mencari cara untuk berduaan dengan anak.</li>
+      <li>Menguji batas: gelitik berlebihan, candaan seksual, atau masuk saat anak mandi.</li>
+      <li>Meminta anak merahasiakan sesuatu dari orang tua.</li>
+      <li>Mengirim pesan pribadi kepada anak lewat ponsel atau game.</li>
+      <li>Tidak menghormati ketika anak atau orang tua berkata “tidak”.</li>
+    </ul></div>
+  </div>
+  <p class="note">Satu tanda saja belum tentu berarti anak mengalami kekerasan. Gunakan sebagai alasan untuk lebih memperhatikan dan mengajak anak bicara, bukan untuk menuduh.</p>
+</div></section>
+
+<section class="help" id="bantuan"><div class="w">
+  <h2>Jika anak bercerita kepada Anda</h2>
+  <p class="sub">Reaksi pertama orang tua sangat menentukan apakah anak mau bercerita lagi. Ini langkah yang bisa Anda ikuti.</p>
+  <div class="steps">
+    <div class="st"><h3>Tetap tenang</h3><p>Tarik napas. Kemarahan Anda bisa membuat anak merasa dirinya yang salah.</p></div>
+    <div class="st"><h3>Dengarkan dan percaya</h3><p>Biarkan anak bercerita dengan kata-katanya sendiri. Jangan memaksa detail.</p></div>
+    <div class="st"><h3>Katakan ini bukan salahnya</h3><p>“Kamu tidak salah. Ibu bangga kamu berani cerita.”</p></div>
+    <div class="st"><h3>Jangan janji merahasiakan</h3><p>Jelaskan bahwa Anda akan meminta bantuan orang yang bisa menolong.</p></div>
+    <div class="st"><h3>Pastikan anak aman</h3><p>Jauhkan anak dari orang yang diduga pelaku, termasuk bila ia anggota keluarga.</p></div>
+    <div class="st"><h3>Cari bantuan dan laporkan</h3><p>Jika kejadiannya baru, jangan mandikan anak atau mencuci pakaiannya sebelum diperiksa, lalu hubungi layanan di bawah.</p></div>
+  </div>
+  <div class="phr">
+    <div class="y"><h3>Kalimat yang membantu</h3><ul><li>“Terima kasih sudah cerita.”</li><li>“Ibu percaya sama kamu.”</li><li>“Kamu tidak salah.”</li><li>“Kita cari bantuan sama-sama.”</li></ul></div>
+    <div class="n"><h3>Hindari</h3><ul><li>“Kenapa baru bilang sekarang?”</li><li>“Kamu yakin? Jangan bohong.”</li><li>“Jangan cerita ke siapa-siapa.”</li><li>Langsung mendatangi pelaku di depan anak.</li></ul></div>
+  </div>
+  <div class="lines">
+    <div class="ln"><small>Layanan SAPA KemenPPPA</small><b>129</b><p>Telepon, atau WhatsApp <a href="https://wa.me/628111129129" target="_blank" rel="noopener">0811-1129-129</a>. Untuk pengaduan kekerasan terhadap perempuan dan anak.</p></div>
+    <div class="ln"><small>UPTD PPA di kota Anda</small><b>Pendampingan</b><p>Unit Pelayanan Perlindungan Perempuan dan Anak memberi pendampingan hukum dan psikologis tanpa biaya.</p></div>
+    <div class="ln"><small>Keadaan darurat</small><b>110 / 112</b><p>Hubungi polisi atau layanan darurat jika anak sedang dalam bahaya.</p></div>
+  </div>
+  <p class="urgent">Nomor layanan dapat berubah. Periksa nomor terbaru di situs resmi Kementerian PPPA sebelum mencetak atau membagikan halaman ini.</p>
+</div></section>
+
+<section class="jr" id="jurnal"><div class="w">
+  <div>
+    <h2>Jurnal obrolan keluarga</h2>
+    <p class="sub">Catat obrolan Anda dengan anak supaya mudah melihat topik mana yang sudah dan belum dibahas. Catatan hanya tersimpan di perangkat ini.</p>
+    <img src="https://images.unsplash.com/photo-1475503572774-15a45e5d60b9?auto=format&fit=crop&w=1000&q=75" alt="Keluarga berjalan bergandengan tangan di tepi pantai" loading="lazy" style="margin-top:32px;border-radius:22px;aspect-ratio:16/10;object-fit:cover;width:100%">
+  </div>
+  <div>
+    <form class="jf" id="jf">
+      <div class="two"><label for="jd">Tanggal<input type="date" id="jd" required></label><label for="jn">Nama anak<input id="jn" placeholder="Contoh: Dinda" required></label></div>
+      <label for="jt">Topik<select id="jt"></select></label>
+      <label for="jc">Catatan<textarea id="jc" placeholder="Apa yang anak katakan? Apa yang ingin dibahas lagi?"></textarea></label>
+      <button class="btn pr" type="submit">Simpan catatan</button>
+    </form>
+    <div class="jlist" id="jl"></div>
+  </div>
+</div></section>
+
+<footer><div class="w"><span>Tunas Aman · Prototype edukasi ethnoparenting</span><span>Bukan pengganti konsultasi dengan psikolog, dokter, atau tenaga profesional. Foto: Unsplash.</span></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var AGES=[
+ {img:'https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=75',alt:'Anak balita bermain kamera mainan di kamar bermain',cap:'Usia 3–5: belajar lewat mandi, bermain, dan lagu.',t:[
+  ['Nama bagian tubuh yang benar','Anak yang tahu nama yang benar lebih mudah bercerita dan lebih mudah dipahami orang dewasa.','“Ini namanya penis (atau vulva). Sama seperti siku dan lutut, semua bagian tubuh punya nama.”','Saat mandi, sebutkan nama bagian tubuh sambil menyabun.'],
+  ['Aturan pakaian dalam','Area yang tertutup pakaian dalam bersifat pribadi. Aturan sederhana ini mudah diingat anak kecil.','“Yang tertutup celana dalam itu pribadi. Tidak boleh ada yang lihat atau pegang, kecuali Ibu saat membersihkan, atau dokter saat Ibu ada di sana.”','Gambar boneka kertas bersama, lalu warnai bagian yang tertutup pakaian dalam.'],
+  ['Boleh bilang “tidak”','Anak perlu tahu bahwa ia boleh menolak sentuhan yang membuatnya tidak nyaman.','“Kalau ada yang pegang kamu dan kamu tidak suka, bilang ‘Stop!’ dengan keras, lalu lari ke Ibu atau Ayah.”','Main peran: berlatih berkata “Stop! Jangan!” dengan suara keras.'],
+  ['Lima orang di jari tangan','Anak perlu beberapa orang dewasa yang bisa ia datangi saat butuh bantuan.','“Yuk pilih lima orang yang bisa kamu datangi kalau takut atau bingung.”','Jiplak tangan anak di kertas, lalu tulis satu nama orang dewasa tepercaya di tiap jari.']]},
+ {img:'https://images.unsplash.com/photo-1596464716127-f2a82984de30?auto=format&fit=crop&w=900&q=75',alt:'Meja kayu dengan spidol, cat air, dan gambar anak',cap:'Usia 6–9: diskusi lewat cerita, gambar, dan aturan keluarga.',t:[
+  ['Rahasia dan kejutan','Pelaku sering meminta anak merahasiakan sesuatu. Anak perlu tahu bedanya.','“Kejutan itu menyenangkan dan nanti semua orang tahu, seperti kado ulang tahun. Rahasia yang bikin takut harus diceritakan ke Ibu.”','Bacakan dongeng “Si Kancil dan rahasia yang berat”, lalu diskusikan pertanyaannya.'],
+  ['Sopan sambil menolak','Budaya menghormati yang lebih tua kadang membuat anak takut menolak.','“Kamu tetap anak sopan walau tidak mau dipangku. Bilang ‘Maaf, Om, salim saja ya’.”','Latihan saat menjelang Lebaran atau acara keluarga besar.'],
+  ['Tubuhku milikku','Anak berhak menentukan siapa yang boleh memeluk atau menciumnya.','“Kamu boleh pilih mau peluk, salim, atau tos. Ayah tidak akan memaksa.”','Minta izin sebelum memeluk anak supaya ia terbiasa dengan persetujuan.'],
+  ['Kata sandi keluarga','Melindungi anak dari ajakan pergi oleh orang yang tidak dikirim orang tua.','“Kalau ada yang jemput tapi tidak tahu kata sandi kita, jangan ikut, langsung bilang ke guru.”','Pilih kata sandi bersama anak, misalnya nama buah favoritnya.']]},
+ {img:'https://images.unsplash.com/photo-1544776193-352d25ca82cd?auto=format&fit=crop&w=900&q=75',alt:'Dua anak belajar dan membaca buku di meja kelas',cap:'Usia 10–12: obrolan dua arah tentang internet, pubertas, dan teman.',t:[
+  ['Aman di internet','Banyak pelaku mendekati anak lewat game dan media sosial.','“Kalau ada yang minta foto badan atau mengajak bertemu, kamu tidak salah. Kirim tangkapan layarnya ke Ibu, kita blokir sama-sama.”','Atur privasi akun anak bersama-sama dan sepakati aturan memakai ponsel.'],
+  ['Perubahan tubuh','Anak yang paham pubertas dari orang tua tidak mencari jawaban dari sumber yang salah.','“Tubuhmu akan berubah, dan itu wajar. Kamu boleh tanya apa saja ke Ibu.”','Baca buku tentang pubertas bersama, lalu biarkan anak bertanya.'],
+  ['Mengenali bujuk rayu','Anak yang lebih besar bisa belajar mengenali pola yang dipakai pelaku.','“Kalau ada orang dewasa yang sering kasih hadiah, minta berduaan, dan minta merahasiakan, ceritakan ke Ayah.”','Diskusikan contoh dari berita atau film yang sesuai usia.'],
+  ['Kalau teman bercerita','Anak sering bercerita ke teman lebih dulu daripada ke orang dewasa.','“Kalau temanmu cerita hal seperti ini, ajak dia bicara ke guru atau ke Ibu. Itu cara menolong teman.”','Tanyakan: “Kalau temanmu sedih karena hal ini, apa yang akan kamu lakukan?”']]}
+];
+var KEY='tunasAman';var st=JSON.parse(localStorage.getItem(KEY)||'{"done":{},"j":[]}');
+function save(){localStorage.setItem(KEY,JSON.stringify(st))}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2200)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function prog(){var n=Object.keys(st.done).filter(function(k){return st.done[k]}).length;document.getElementById('pc').textContent=n;document.getElementById('pm').style.width=(n/12*100)+'%'}
+var cur=0;
+function renderAge(){var a=AGES[cur],h='<figure><img src="'+a.img+'" alt="'+a.alt+'" loading="lazy"><figcaption>'+a.cap+'</figcaption></figure><div class="topics">';
+ a.t.forEach(function(t,i){var id=cur+'-'+i,d=!!st.done[id];h+='<article class="tp'+(d?' done':'')+'"><h3>'+t[0]+'</h3><p class="why">'+t[1]+'</p><div class="say"><b>Contoh kalimat</b>'+t[2]+'</div><p class="act"><b>Kegiatan:</b> '+t[3]+'</p><label class="chk"><input type="checkbox" data-id="'+id+'"'+(d?' checked':'')+'> Sudah saya praktikkan</label></article>'});
+ document.getElementById('ageView').innerHTML=h+'</div>'}
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.a;[].forEach.call(this.children,function(x){x.setAttribute('aria-selected',x===b)});renderAge()});
+document.getElementById('ageView').addEventListener('change',function(e){if(!e.target.dataset.id)return;st.done[e.target.dataset.id]=e.target.checked;save();prog();e.target.closest('.tp').classList.toggle('done',e.target.checked);if(e.target.checked)toast('Bagus! Topik ditandai sudah dipraktikkan.')});
+var Q=[
+ {s:'Anak Anda (5 tahun) pulang dari rumah saudara',c:'Ia berkata, “Om tadi bilang ada rahasia kita berdua.”',o:[['Rahasia apa? Ayo cerita, Ibu tidak akan marah.',1,'Tepat. Nada tenang dan janji tidak marah membuat anak berani melanjutkan cerita.'],['Jangan ngomong sembarangan soal Om.',0,'Kalimat ini membuat anak merasa salah dan enggan bercerita lagi.'],['Ya sudah, rahasia harus dijaga.',0,'Pelaku sering memakai rahasia. Anak perlu tahu bahwa rahasia yang menyangkut tubuh harus diceritakan.']]},
+ {s:'Saat Lebaran di rumah nenek',c:'Seorang kerabat ingin memangku anak Anda. Anak menolak dan bersembunyi di belakang Anda.',o:[['Ayo, jangan begitu, nanti dibilang tidak sopan.',0,'Memaksa mengajarkan anak bahwa perasaannya tidak penting di depan orang dewasa.'],['Tidak apa-apa. Salim saja ya, tidak harus dipangku.',1,'Tepat. Anak tetap sopan, dan belajar bahwa ia boleh menolak sentuhan.'],['Diam saja dan membiarkan kerabat memangku anak.',0,'Anak belajar bahwa “tidak”-nya tidak dihormati, bahkan oleh orang tuanya.']]},
+ {s:'Anak Anda (11 tahun) menunjukkan pesan di ponselnya',c:'Seorang “teman game” meminta foto dirinya tanpa baju.',o:[['Menyita ponsel dan memarahinya karena main game.',0,'Anak bisa kapok bercerita dan lain kali menyembunyikan pesan seperti ini.'],['Terima kasih sudah cerita. Kita simpan buktinya, blokir, dan laporkan bersama.',1,'Tepat. Anak merasa didukung, bukti tersimpan, dan pelaku dilaporkan.'],['Abaikan saja, nanti juga berhenti.',0,'Pelaku biasanya terus mencoba. Pesan seperti ini perlu dilaporkan.']]},
+ {s:'Anak Anda bercerita dengan suara pelan',c:'Ia mengatakan seseorang yang Anda kenal menyentuh area pribadinya.',o:[['Kamu yakin? Mungkin kamu salah paham.',0,'Keraguan membuat anak merasa tidak dipercaya. Anak jarang mengarang cerita seperti ini.'],['Ibu percaya. Kamu tidak salah. Terima kasih sudah berani cerita.',1,'Tepat. Ini kalimat terpenting. Setelah itu, pastikan anak aman dan cari bantuan.'],['Langsung mendatangi orang itu dengan marah di depan anak.',0,'Anak bisa ketakutan, dan bukti atau proses hukum bisa terganggu. Tenangkan diri dan cari bantuan dulu.']]}
+];
+var qi=0,score=0,answered=[];
+function renderQ(){var el=document.getElementById('quiz');if(qi>=Q.length){el.innerHTML='<div class="qmeta"><span>Selesai</span><span>'+score+' dari '+Q.length+' tepat</span></div><h3>'+(score===Q.length?'Semua jawaban Anda tepat.':'Anda sudah menyelesaikan latihan.')+'</h3><p class="ctx">Kunci dari semua situasi: tetap tenang, percaya pada anak, dan hormati kata “tidak” dari anak.</p><div class="qnav"><button class="btn gh" id="qr">Ulangi latihan</button><a class="btn pr" href="#bantuan">Lihat langkah bantuan</a></div>';document.getElementById('qr').onclick=function(){qi=0;score=0;renderQ()};return}
+ var q=Q[qi];el.innerHTML='<div class="qmeta"><span>Situasi '+(qi+1)+' dari '+Q.length+'</span><span>'+score+' tepat</span></div><h3>'+q.s+'</h3><p class="ctx">'+q.c+'</p><div class="opts">'+q.o.map(function(o,i){return '<button data-i="'+i+'">'+o[0]+'</button>'}).join('')+'</div><div class="fb" id="fb"></div><div class="qnav"><span></span><button class="btn pr" id="qn" disabled>Situasi berikutnya</button></div>';
+ el.querySelector('.opts').onclick=function(e){var b=e.target.closest('button');if(!b||b.disabled)return;var o=q.o[+b.dataset.i];[].forEach.call(this.children,function(x,i){x.disabled=true;if(q.o[i][1])x.classList.add('good')});if(!o[1])b.classList.add('wrong');else score++;var fb=document.getElementById('fb');fb.className='fb show '+(o[1]?'ok':'no');fb.textContent=o[2];var n=document.getElementById('qn');n.disabled=false;n.textContent=qi===Q.length-1?'Lihat hasil':'Situasi berikutnya';n.focus()};
+ document.getElementById('qn').onclick=function(){qi++;renderQ()}}
+var TOP=[];AGES.forEach(function(a,ai){a.t.forEach(function(t){TOP.push(['3–5','6–9','10–12'][ai]+' th · '+t[0])})});
+document.getElementById('jt').innerHTML=TOP.map(function(t){return '<option>'+t+'</option>'}).join('')+'<option>Lainnya</option>';
+document.getElementById('jd').value=new Date().toISOString().slice(0,10);
+if(!st.j.length){st.j=[{d:'2026-12-14',n:'Dinda',t:'3–5 th · Aturan pakaian dalam',c:'Dinda mewarnai boneka kertas dan bisa menyebut bagian yang pribadi. Mau diulang minggu depan sambil mandi.'},{d:'2026-12-07',n:'Raka',t:'6–9 th · Sopan sambil menolak',c:'Raka bilang tidak suka dicubit pipinya oleh Pakde. Kami latihan bilang “salim saja ya”.'}];save()}
+function renderJ(){var l=document.getElementById('jl');l.innerHTML=st.j.length?st.j.map(function(x,i){return '<div class="je"><div><b>'+esc(x.n)+' · '+esc(x.t)+'</b><small>'+new Date(x.d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})+'</small>'+(x.c?'<p>'+esc(x.c)+'</p>':'')+'</div><button data-i="'+i+'" aria-label="Hapus catatan '+esc(x.n)+'">Hapus</button></div>'}).join(''):'<p class="sub" style="margin:0">Belum ada catatan. Simpan obrolan pertama Anda di atas.</p>'}
+document.getElementById('jl').onclick=function(e){var b=e.target.closest('button');if(!b)return;st.j.splice(+b.dataset.i,1);save();renderJ();toast('Catatan dihapus.')};
+document.getElementById('jf').onsubmit=function(e){e.preventDefault();st.j.unshift({d:jd.value,n:jn.value.trim(),t:jt.value,c:jc.value.trim()});save();renderJ();jc.value='';toast('Catatan tersimpan di perangkat ini.')};
+renderAge();renderQ();renderJ();prog();
+</script>
+</body>
+</html>
