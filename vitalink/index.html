@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VITALINK — Pemantauan Pasien Hipertensi</title>
+<style>
+:root{--t:#0B7A75;--td:#075450;--bg:#EEF4F3;--c:#fff;--ink:#14201F;--m:#5C6B69;--line:#DCE7E5;--red:#C4342B;--org:#C96A0C;--yel:#8F7200;--grn:#1F7A45}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px clamp(14px,3vw,32px);background:var(--c);border-bottom:1px solid var(--line)}
+header b{font-size:19px;color:var(--td);letter-spacing:.04em}
+.seg{display:flex;background:var(--bg);border-radius:99px;padding:3px}
+.seg button{padding:8px 16px;border-radius:99px;min-height:40px;font-weight:600;color:var(--m)}
+.seg [aria-pressed=true]{background:var(--t);color:#fff}
+.btn{background:var(--t);color:#fff;border-radius:12px;padding:11px 16px;font-weight:600;min-height:44px}
+.btn.alt{background:var(--bg);color:var(--td)}
+.card{background:var(--c);border:1px solid var(--line);border-radius:16px;padding:14px}
+.m{color:var(--m);font-size:13px}
+h2{font-size:17px}h3{font-size:14px;margin-bottom:8px}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.r{background:var(--red)}.o{background:var(--org)}.y{background:var(--yel)}.g{background:var(--grn)}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-height:44px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+svg{width:100%;height:auto;display:block}
+/* aplikasi pasien */
+#pasien{display:flex;justify-content:center;padding:20px 10px}
+.phone{width:390px;max-width:100%;height:780px;max-height:calc(100dvh - 100px);background:var(--bg);border:9px solid #14201F;border-radius:40px;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.top{background:var(--td);color:#fff;padding:18px 18px 16px}.top .m{color:#BFE0DD}
+.scr{flex:1;overflow:auto;padding:12px;display:grid;gap:10px;align-content:start}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--c);border-top:1px solid var(--line)}
+.tabs button{min-height:56px;font-size:12px;color:var(--m);font-weight:600}
+.tabs [aria-current=page]{color:var(--t);box-shadow:inset 0 3px var(--t)}
+.bp{font-size:38px;font-weight:700;letter-spacing:-.02em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#alarm{position:absolute;inset:0;background:#075450f2;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:28px;text-align:center}
+#alarm .btn{width:100%}#alarm .btn.alt{background:#ffffff26;color:#fff}
+/* dashboard perawat */
+#perawat{padding:18px clamp(12px,3vw,32px);display:grid;gap:14px;max-width:1280px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stats b{display:block;font-size:30px}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+.list button{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;width:100%;text-align:left;padding:12px 8px;border-top:1px solid var(--line)}
+.list button[aria-current=true]{background:var(--bg);border-radius:10px}
+.list .v{font-weight:700;font-variant-numeric:tabular-nums}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:10px 18px;z-index:9;max-width:92vw;text-align:center}
+.note{text-align:center;padding:6px 14px 20px}
+@media(max-width:900px){.cols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){#pasien{padding:0}.phone{border:0;border-radius:0;width:100%;height:calc(100dvh - 118px);max-height:none}}
+</style>
+</head>
+<body>
+<header>
+  <b>VITALINK</b>
+  <div class="seg" role="group" aria-label="Tampilan">
+    <button type="button" data-role="pasien" aria-pressed="true">Aplikasi Pasien</button>
+    <button type="button" data-role="perawat" aria-pressed="false">Dashboard Perawat</button>
+  </div>
+</header>
+
+<main id="pasien">
+  <div class="phone">
+    <div class="top"><h2 id="pTitle">Halo, Pak Budi</h2><div class="m" id="pDate"></div></div>
+    <div class="scr" id="scr"></div>
+    <nav class="tabs" id="tabs">
+      <button type="button" data-tab="home">Beranda</button>
+      <button type="button" data-tab="obat">Obat</button>
+      <button type="button" data-tab="tensi">Tekanan</button>
+      <button type="button" data-tab="pesan">Pesan</button>
+    </nav>
+    <div id="alarm" role="alertdialog" aria-label="Alarm obat" hidden>
+      <div style="font-size:54px">⏰</div><h2>Waktunya minum obat</h2><p id="aText"></p>
+      <button type="button" class="btn" data-act="minum">Sudah diminum</button>
+      <button type="button" class="btn alt" data-act="tunda">Ingatkan 5 menit lagi</button>
+    </div>
+  </div>
+</main>
+
+<main id="perawat" hidden></main>
+<p class="note m">Prototype dengan data contoh. Bukan alat diagnosis; keputusan pengobatan tetap oleh tenaga kesehatan.</p>
+<div id="toast" role="status" hidden></div>
+
+<script>
+var KEY='vitalink_v1',$=function(s){return document.querySelector(s)};
+var today=new Date(),iso=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+function ago(n){var d=new Date(today);d.setDate(d.getDate()-n);return d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}
+function hist(a){return a.map(function(x,i){return{t:ago(a.length-1-i),s:x[0],d:x[1],n:x[2]||72}})}
+function seed(){return{day:iso,sel:'budi',
+ meds:[{id:1,n:'Amlodipine 5 mg',j:'07:00',k:'Sesudah sarapan',ok:false},{id:2,n:'Captopril 12,5 mg',j:'13:00',k:'Sebelum makan',ok:false},{id:3,n:'Captopril 12,5 mg',j:'21:00',k:'Sebelum tidur',ok:false}],
+ p:{
+ budi:{nama:'Budi Santoso',umur:58,patuh:86,log:hist([[148,94],[144,92],[150,96],[141,90],[138,88],[142,91],[136,87]]),chat:[{f:'n',t:'Selamat pagi Pak Budi, jangan lupa cek tekanan darah hari ini ya.'}],gejala:''},
+ siti:{nama:'Siti Aminah',umur:66,patuh:54,log:hist([[162,98],[170,102],[168,100],[175,104],[172,105],[181,108],[186,112]]),chat:[],gejala:'Pusing, pandangan kabur'},
+ agus:{nama:'Agus Wijaya',umur:49,patuh:92,log:hist([[132,86],[128,84],[130,85],[126,82],[124,80],[122,79],[121,78]]),chat:[],gejala:''},
+ rina:{nama:'Rina Kartika',umur:61,patuh:71,log:hist([[150,92],[156,95],[152,94],[160,98],[158,96],[163,101],[161,99]]),chat:[],gejala:''},
+ joko:{nama:'Joko Prasetyo',umur:54,patuh:95,log:hist([[124,82],[122,80],[120,78],[118,76],[119,77],[117,75],[116,74]]),chat:[],gejala:''}}}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.p)S=seed();
+if(S.day!==iso){S.day=iso;S.meds.forEach(function(m){m.ok=false})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* klasifikasi tekanan darah: [label, warna, peringkat] */
+function kelas(s,d){
+ if(s>=180||d>=110)return['Hipertensi derajat 3','r',6];
+ if(s>=160||d>=100)return['Hipertensi derajat 2','r',5];
+ if(s>=140||d>=90)return['Hipertensi derajat 1','o',4];
+ if(s>=130||d>=85)return['Normal tinggi','y',3];
+ if(s<90||d<60)return['Rendah','y',3];
+ return[s<120&&d<80?'Optimal':'Normal','g',1]}
+function tag(l){var k=kelas(l.s,l.d);return'<span class="tag '+k[1]+'">'+k[0]+'</span>'}
+function last(p){return p.log[p.log.length-1]}
+function chart(log){
+ var a=log.slice(-7),all=[];a.forEach(function(l){all.push(l.s,l.d)});
+ var lo=Math.min.apply(0,all.concat(70))-8,hi=Math.max.apply(0,all.concat(150))+8;
+ function x(i){return 30+i*(a.length>1?280/(a.length-1):0)}function y(v){return 118-(v-lo)/(hi-lo)*108}
+ function line(k,c){return'<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+a.map(function(l,i){return x(i)+','+y(l[k])}).join(' ')+'"/>'+a.map(function(l,i){return'<circle cx="'+x(i)+'" cy="'+y(l[k])+'" r="3" fill="'+c+'"/>'}).join('')}
+ return'<svg viewBox="0 0 320 135" role="img" aria-label="Grafik tekanan darah"><path d="M30 '+y(140)+'H310" stroke="#C4342B" stroke-dasharray="4 4" opacity=".6"/><text x="0" y="'+(y(140)+3)+'" font-size="9" fill="#5C6B69">140</text>'+line('s','#0B7A75')+line('d','#C96A0C')+'<text x="30" y="133" font-size="9" fill="#5C6B69">'+a[0].t+'</text><text x="310" y="133" font-size="9" text-anchor="end" fill="#5C6B69">'+a[a.length-1].t+'</text></svg><div class="m">Hijau: sistolik · Oranye: diastolik · Garis merah: batas 140</div>'}
+function chat(p,me){return p.chat.length?p.chat.map(function(c){return'<div class="card" style="margin:'+(c.f===me?'0 0 8px 30px;background:#D9EFEC':'0 30px 8px 0')+'"><div class="m">'+(c.f==='n'?'Perawat':'Pasien')+'</div>'+esc(c.t)+'</div>'}).join(''):'<p class="m">Belum ada pesan.</p>'}
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},2800)}
+
+var tab='home',ringId=null;
+function medRow(m){return'<div class="row"><div><b>'+m.j+' · '+esc(m.n)+'</b><div class="m">'+esc(m.k)+'</div></div>'+(m.ok?'<span class="tag g">Diminum</span>':'<button type="button" class="btn alt" data-act="cek" data-id="'+m.id+'">Tandai</button>')+'</div>'}
+function pasien(){
+ var p=S.p.budi,l=last(p),h='',done=S.meds.filter(function(m){return m.ok}).length;
+ if(tab==='home'){
+  h='<div class="card"><div class="m">Tekanan darah terakhir · '+l.t+'</div><div class="bp">'+l.s+'/'+l.d+'</div>'+tag(l)+' <span class="m">Nadi '+l.n+'</span></div>'+
+  '<div class="two"><button type="button" class="btn" data-go="tensi">Catat tekanan</button><button type="button" class="btn alt" data-act="bunyi">Coba alarm obat</button></div>'+
+  '<div class="card"><h3>Obat hari ini ('+done+'/'+S.meds.length+')</h3>'+S.meds.map(medRow).join('')+'</div>'+
+  '<div class="card"><h3>Ada keluhan hari ini?</h3><select id="gejala" aria-label="Keluhan">'+['','Sakit kepala','Pusing, pandangan kabur','Nyeri dada','Sesak napas'].map(function(g){return'<option value="'+g+'"'+(p.gejala===g?' selected':'')+'>'+(g||'Tidak ada keluhan')+'</option>'}).join('')+'</select></div>'+
+  '<div class="card"><h3>Tips hari ini</h3><p class="m">Batasi garam sekitar 1 sendok teh per hari, jalan kaki 30 menit, dan minum obat walau tidak ada keluhan.</p></div>'}
+ if(tab==='obat'){
+  h='<div class="card"><h3>Jadwal alarm</h3>'+S.meds.map(medRow).join('')+'</div>'+
+  '<form class="card" id="fm" style="display:grid;gap:8px"><h3 style="margin:0">Tambah alarm obat</h3><input name="n" placeholder="Nama dan dosis obat" required maxlength="40" aria-label="Nama obat"><input name="j" type="time" required aria-label="Jam"><select name="k" aria-label="Aturan"><option>Sesudah makan</option><option>Sebelum makan</option><option>Sebelum tidur</option></select><button class="btn">Simpan alarm</button></form>'+
+  '<p class="m">Pada prototype ini alarm berbunyi selama halaman terbuka. Di aplikasi asli, alarm tetap berbunyi saat HP terkunci.</p>'}
+ if(tab==='tensi'){
+  h='<form class="card" id="ft" style="display:grid;gap:8px"><h3 style="margin:0">Catat tekanan darah</h3><div class="two"><label class="m">Sistolik<input name="s" type="number" min="60" max="260" required inputmode="numeric"></label><label class="m">Diastolik<input name="d" type="number" min="30" max="160" required inputmode="numeric"></label></div><label class="m">Nadi<input name="n" type="number" min="30" max="220" value="72" inputmode="numeric"></label><button class="btn">Simpan dan kirim ke perawat</button></form>'+
+  '<div class="card"><h3>Tren 7 catatan</h3>'+chart(p.log)+'</div><div class="card"><h3>Riwayat</h3>'+p.log.slice().reverse().map(function(x){return'<div class="row"><div><b>'+x.s+'/'+x.d+'</b><div class="m">'+x.t+' · nadi '+x.n+'</div></div>'+tag(x)+'</div>'}).join('')+'</div>'}
+ if(tab==='pesan'){h='<div>'+chat(p,'p')+'</div><form class="card" id="fc" data-f="p" style="display:grid;gap:8px"><textarea name="t" required maxlength="200" placeholder="Tulis pesan untuk perawat" aria-label="Pesan"></textarea><button class="btn">Kirim</button></form>'}
+ $('#scr').innerHTML=h;
+ Array.prototype.forEach.call($('#tabs').children,function(b){b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false')})}
+
+function perlu(p){return kelas(last(p).s,last(p).d)[2]>=5||p.patuh<60||/dada|Sesak|kabur/.test(p.gejala)}
+function perawat(){
+ var ids=Object.keys(S.p).sort(function(a,b){return kelas(last(S.p[b]).s,last(S.p[b]).d)[2]-kelas(last(S.p[a]).s,last(S.p[a]).d)[2]});
+ var sel=S.p[S.sel]||S.p.budi,l=last(sel);
+ var avg=Math.round(ids.reduce(function(n,i){return n+S.p[i].patuh},0)/ids.length);
+ $('#perawat').innerHTML='<h2>Pemantauan pasien hipertensi</h2><div class="stats">'+
+ [['Total pasien',ids.length],['Perlu tindakan',ids.filter(function(i){return perlu(S.p[i])}).length],['Terkontrol (<140/90)',ids.filter(function(i){return kelas(last(S.p[i]).s,last(S.p[i]).d)[2]<4}).length],['Rata-rata kepatuhan obat',avg+'%']].map(function(s){return'<div class="card"><span class="m">'+s[0]+'</span><b>'+s[1]+'</b></div>'}).join('')+
+ '</div><div class="cols"><div class="card list"><h3>Daftar pasien (paling berisiko di atas)</h3>'+ids.map(function(i){var p=S.p[i],x=last(p);return'<button type="button" data-p="'+i+'" aria-current="'+(i===S.sel)+'"><span><b>'+esc(p.nama)+'</b><br><span class="m">'+p.umur+' th · patuh '+p.patuh+'%'+(p.gejala?' · '+esc(p.gejala):'')+'</span></span><span class="v">'+x.s+'/'+x.d+'</span>'+tag(x)+'</button>'}).join('')+
+ '</div><div class="card" style="display:grid;gap:10px"><div><h2>'+esc(sel.nama)+'</h2><span class="m">'+sel.umur+' tahun · kepatuhan obat '+sel.patuh+'%</span></div><div><span class="bp">'+l.s+'/'+l.d+'</span> '+tag(l)+'</div>'+(sel.gejala?'<p><b>Keluhan:</b> '+esc(sel.gejala)+'</p>':'')+chart(sel.log)+'<div>'+chat(sel,'n')+'</div><form id="fc" data-f="n" style="display:grid;gap:8px"><textarea name="t" required maxlength="200" placeholder="Tulis pesan atau arahan untuk pasien" aria-label="Pesan"></textarea><button class="btn">Kirim ke pasien</button></form></div></div>'}
+
+function render(){pasien();perawat();save()}
+function alarm(m){ringId=m.id;$('#aText').textContent=m.j+' · '+m.n+' ('+m.k.toLowerCase()+')';$('#alarm').hidden=false;
+ try{var c=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(function(t){var o=c.createOscillator();o.frequency.value=880;o.connect(c.destination);o.start(c.currentTime+t);o.stop(c.currentTime+t+.2)});setTimeout(function(){c.close()},1500)}catch(e){}
+ if(navigator.vibrate)navigator.vibrate([200,100,200])}
+function med(id){return S.meds.filter(function(m){return m.id==id})[0]}
+function minum(m){m.ok=true;S.p.budi.patuh=Math.min(100,S.p.budi.patuh+2);toast(m.n+' dicatat sudah diminum')}
+
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;var d=b.dataset;
+ if(d.role){['pasien','perawat'].forEach(function(r){$('#'+r).hidden=r!==d.role});Array.prototype.forEach.call(b.parentNode.children,function(x){x.setAttribute('aria-pressed',x===b)});scrollTo(0,0)}
+ else if(d.tab||d.go){tab=d.tab||d.go;pasien();$('#scr').scrollTop=0}
+ else if(d.p){S.sel=d.p;render()}
+ else if(d.act==='cek'){minum(med(d.id));render()}
+ else if(d.act==='bunyi'){alarm(S.meds.filter(function(m){return!m.ok})[0]||S.meds[0])}
+ else if(d.act==='minum'){minum(med(ringId));$('#alarm').hidden=true;render()}
+ else if(d.act==='tunda'){$('#alarm').hidden=true;var m=med(ringId);setTimeout(function(){if(!m.ok)alarm(m)},300000);toast('Diingatkan lagi 5 menit')}});
+document.addEventListener('change',function(e){if(e.target.id==='gejala'){S.p.budi.gejala=e.target.value;render();if(/dada|Sesak|kabur/.test(e.target.value))toast('Segera hubungi perawat atau ke fasilitas kesehatan')}});
+document.addEventListener('submit',function(e){
+ e.preventDefault();var f=e.target,v=f.elements;
+ if(f.id==='ft'){var s=+v.s.value,d=+v.d.value;if(d>=s){toast('Diastolik harus lebih kecil dari sistolik');return}
+  S.p.budi.log.push({t:ago(0),s:s,d:d,n:+v.n.value||72});render();toast(s>=180||d>=110?'Tekanan sangat tinggi. Segera hubungi tenaga kesehatan.':'Tersimpan dan terkirim ke perawat')}
+ if(f.id==='fm'){S.meds.push({id:Date.now(),n:v.n.value.trim()||'Obat',j:v.j.value,k:v.k.value,ok:false});S.meds.sort(function(a,b){return a.j<b.j?-1:1});render();toast('Alarm disimpan')}
+ if(f.id==='fc'){var t=v.t.value.trim();if(!t)return;S.p[f.dataset.f==='p'?'budi':S.sel].chat.push({f:f.dataset.f,t:t});render();toast('Pesan terkirim')}});
+var rang={};
+setInterval(function(){var n=new Date(),hm=('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);
+ S.meds.forEach(function(m){if(m.j===hm&&!m.ok&&!rang[m.id+hm]){rang[m.id+hm]=1;alarm(m)}})},15000);
+$('#pDate').textContent=today.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'});
+render();
+</script>
+</body>
+</html>
