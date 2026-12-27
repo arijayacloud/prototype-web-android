@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Creative Portfolio | Prototype Web & Android</title>
-<meta name="description" content="38 prototype aplikasi dan website yang bisa langsung dicoba di browser, dari kasir dan laundry sampai edukasi dan kesehatan.">
+<meta name="description" content="39 prototype aplikasi dan website yang bisa langsung dicoba di browser, dari kasir dan laundry sampai edukasi dan kesehatan.">
 <meta property="og:title" content="Digital Creative Portfolio">
 <meta property="og:description" content="Lihat karya terpilih Digital Creative Portfolio. Coba live preview langsung di browser.">
 <meta property="og:image" content="https://arijayacloud.github.io/prototype-web-android/assets/og.png">
@@ -30,7 +30,7 @@
 <header class="hero in">
   <h1>Coba dulu aplikasinya. <span>Baru putuskan.</span></h1>
   <div class="intro">
-    <p>38 prototype untuk usaha, sekolah, klinik, dan komunitas. Semuanya jalan di browser, tanpa instal.</p>
+    <p>39 prototype untuk usaha, sekolah, klinik, dan komunitas. Semuanya jalan di browser, tanpa instal.</p>
     <div class="acts"><a class="btn" href="#showcase">Lihat semua prototype</a><a class="btn alt" href="web-company/index.html">Pilih template website</a></div>
   </div>
 </header>
@@ -75,6 +75,10 @@
   <!-- Menambah project: salin satu <article class="work">, ganti data-project, link, gambar (assets/shots/ID.jpg, 960x600),
        lalu tambahkan data detailnya di PROJECTS dengan kunci yang sama. -->
   <div class="grid" id="cardGrid">
+    <article class="work" data-project="siberkas" data-cats="Bisnis" data-text="siberkas unggah rekaman sunting transkrip potong suara langganan kupon voucher">
+      <a class="shot" href="siberkas/index.html" target="_blank" rel="noopener" data-preview data-title="Siberkas" aria-label="Coba demo Siberkas"><img src="assets/shots/siberkas.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Tampilan penyunting transkrip Siberkas"><span class="try" aria-hidden="true">Coba demo</span></a>
+      <div class="cap"><h3>Siberkas</h3><button type="button" data-detail="siberkas" aria-label="Detail Siberkas">Detail</button><p>Sunting transkrip rekaman</p></div>
+    </article>
     <article class="work" data-project="jurnal-hebat" data-cats="Edukasi" data-text="jurnal hebat 7 kebiasaan anak indonesia hebat foto siswa poin pelanggaran guru dashboard sekolah">
       <a class="shot" href="jurnal-hebat/index.html" target="_blank" rel="noopener" data-preview data-title="Jurnal Hebat" aria-label="Coba demo Jurnal Hebat"><img src="assets/shots/jurnal-hebat.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Tampilan dashboard sekolah Jurnal Hebat"><span class="try" aria-hidden="true">Coba demo</span></a>
       <div class="cap"><h3>Jurnal Hebat</h3><button type="button" data-detail="jurnal-hebat" aria-label="Detail Jurnal Hebat">Detail</button><p>7 kebiasaan dan poin siswa</p></div>
@@ -259,6 +263,7 @@
 
 <script>
 const PROJECTS = {
+  'siberkas': {title:'Siberkas — Unggah Rekaman, Sunting Transkrip',url:'siberkas/index.html',thumbnail:'assets/shots/siberkas.jpg',background:'Aplikasi web untuk mengunggah rekaman dan menyunting hasil transkripnya.',features:['Login dan daftar','Unggah rekaman','Edit, tambah, dan hapus transkrip','Potong suara per bagian','Langganan, kupon, dan voucher (simulasi)','Notifikasi dan chat admin via WhatsApp'],stack:['HTML','CSS','JavaScript','Web Audio API']},
   'jurnal-hebat': {title:'Jurnal Hebat — 7 Kebiasaan & Poin Siswa',url:'jurnal-hebat/index.html',thumbnail:'assets/shots/jurnal-hebat.jpg',background:'Aplikasi sekolah untuk memantau 7 Kebiasaan Anak Indonesia Hebat di rumah dan poin pelanggaran siswa.',features:['Siswa mengisi jurnal 7 kebiasaan dengan foto','Guru memeriksa jurnal','Guru input poin pelanggaran','Dashboard akumulasi poin per siswa dan kelas'],stack:['HTML','CSS','JavaScript','localStorage']},
   'vitalink': {title:'VITALINK — Pemantauan Pasien Hipertensi',url:'vitalink/index.html',thumbnail:'assets/shots/vitalink.jpg',background:'Aplikasi pasien hipertensi dan dashboard web untuk perawat.',features:['Alarm minum obat','Catatan tekanan darah dengan grafik dan klasifikasi','Dashboard perawat: pasien berisiko di urutan atas','Pesan pasien dan perawat'],stack:['HTML','CSS','JavaScript','localStorage']},
   'po-baju': {

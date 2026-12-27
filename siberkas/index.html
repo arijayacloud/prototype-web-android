@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siberkas — Unggah Rekaman, Sunting Transkrip</title>
+<style>
+:root{--p:#5B3FD6;--pd:#3C2894;--bg:#F5F3FB;--c:#fff;--ink:#1A1630;--m:#625D78;--line:#E3DFF2;--red:#B93227;--grn:#1D7A46}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--c);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px clamp(14px,3vw,32px)}
+header b{font-size:20px;color:var(--pd)}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{padding:8px 12px;border-radius:99px;font-weight:600;color:var(--m);min-height:40px}
+nav [aria-current=page]{background:var(--p);color:#fff}
+main{max-width:980px;margin:auto;padding:18px 14px 90px;display:grid;gap:14px}
+.card{background:var(--c);border:1px solid var(--line);border-radius:16px;padding:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--p);color:#fff;border-radius:12px;padding:9px 16px;font-weight:600;min-height:44px;text-decoration:none}
+.btn.alt{background:var(--bg);color:var(--pd)}.btn.del{background:#FBEBEA;color:var(--red)}
+.m{color:var(--m);font-size:13px}h1{font-size:24px;line-height:1.25}h2{font-size:18px}h3{font-size:15px}
+input,textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;min-height:44px}
+textarea{resize:vertical;min-height:70px}
+form{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.seg{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:8px}
+.seg.play{background:#EFEBFD;margin:0 -16px;padding:12px 16px}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pd)}
+canvas{width:100%;height:80px;background:var(--bg);border-radius:10px;display:block;cursor:pointer}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.plans .card.on{border:2px solid var(--p)}.price{font-size:24px;font-weight:800}
+.drop{border:2px dashed #B9ADEA;text-align:center;display:grid;gap:8px;justify-items:center}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop label:focus-within{outline:3px solid var(--ink)}
+.wa{position:fixed;right:14px;bottom:14px;background:var(--grn);color:#fff;border-radius:99px;padding:12px 18px;font-weight:700;text-decoration:none;box-shadow:0 6px 20px #0003}
+.tag{border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;background:#E7E2FB;color:var(--pd)}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:14px;padding:10px 18px;z-index:9;width:max-content;max-width:92vw;text-align:center}
+.login{max-width:400px;margin:5vh auto;width:100%}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="head" hidden>
+  <b>Siberkas</b>
+  <nav id="nav">
+    <button type="button" data-v="berkas">Berkas</button>
+    <button type="button" data-v="paket">Langganan</button>
+    <button type="button" data-v="notif">Notifikasi <span id="nn"></span></button>
+    <button type="button" data-act="keluar">Keluar</button>
+  </nav>
+</header>
+<main id="app"></main>
+<a class="wa" target="_blank" rel="noopener" href="https://wa.me/6281515829443?text=Halo%20admin%20Siberkas%2C%20saya%20mau%20tanya.">Chat Admin</a>
+<div id="toast" role="status" hidden></div>
+
+<script>
+var KEY='siberkas_v1',$=function(s){return document.querySelector(s)};
+var PAKET=[{id:'gratis',n:'Gratis',h:0,menit:30},{id:'pro',n:'Pro',h:49000,menit:600},{id:'bisnis',n:'Bisnis',h:149000,menit:3000}];
+var CONTOH=['Selamat pagi semuanya, kita mulai rapat hari ini.','Agenda pertama adalah laporan penjualan bulan lalu.','Secara umum angkanya naik dibandingkan bulan sebelumnya.','Untuk agenda kedua, kita bahas jadwal peluncuran produk.','Baik, ada pertanyaan sebelum kita lanjutkan?','Terima kasih, rapat kita tutup.'];
+function seed(){return{user:null,paket:'gratis',pakai:4,vouchers:[],diskon:0,notif:[{t:'Selamat datang di Siberkas. Coba kode HEMAT50 atau PRO30HARI.',b:true}],files:[{id:1,n:'Contoh rapat mingguan.wav',demo:true,seg:CONTOH.map(function(t,i){return{a:i*3,b:i*3+3,t:t}})}]}}
+var S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.files)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3200)}
+function notif(t){S.notif.unshift({t:t,b:true});save();toast(t)}
+function rp(n){return'Rp'+n.toLocaleString('id-ID')}
+function jam(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function paket(){return PAKET.filter(function(p){return p.id===S.paket})[0]}
+
+/* audio: disimpan di memori, hilang saat halaman dimuat ulang */
+var AC,BUF={},src,view='berkas',buka=null,bayar=null,playing=-1;
+function ac(){return AC||(AC=new(window.AudioContext||window.webkitAudioContext)())}
+function demoBuf(){var r=ac().sampleRate,b=ac().createBuffer(1,r*18,r),d=b.getChannelData(0);for(var i=0;i<d.length;i++){var t=i/r,k=Math.floor(t/3),env=Math.max(0,Math.sin(t*9))*Math.min(1,(3-t%3)*2);d[i]=Math.sin(2*Math.PI*(180+k*35)*t)*env*.22}return b}
+function file(){return S.files.filter(function(f){return f.id===buka})[0]}
+function buf(f){if(!BUF[f.id]&&f.demo){BUF[f.id]=demoBuf();hapusDari(BUF,f)}return BUF[f.id]}
+/* terapkan potongan yang pernah dilakukan pada audio contoh */
+function hapusDari(B,f){(f.potong||[]).forEach(function(c){B[f.id]=potong(B[f.id],c[0],c[1])})}
+function potong(b,a,z){var r=b.sampleRate,i=Math.floor(a*r),j=Math.min(b.length,Math.floor(z*r)),n=ac().createBuffer(b.numberOfChannels,Math.max(1,b.length-(j-i)),r);for(var c=0;c<b.numberOfChannels;c++){var d=b.getChannelData(c),o=n.getChannelData(c);o.set(d.subarray(0,i));o.set(d.subarray(j),i)}return n}
+function stop(){if(src){src.onended=null;try{src.stop()}catch(e){}src=null}playing=-1;mark()}
+function play(a,z,i){var f=file(),b=buf(f);if(!b){toast('Audio perlu diunggah ulang');return}stop();ac().resume();src=ac().createBufferSource();src.buffer=b;src.connect(ac().destination);src.start(0,a,z-a);src.onended=function(){playing=-1;mark()};playing=i;mark()}
+function mark(){Array.prototype.forEach.call(document.querySelectorAll('.seg'),function(e,i){e.classList.toggle('play',i===playing)})}
+function wave(){var c=$('#wave');if(!c)return;var b=buf(file()),x=c.getContext('2d');c.width=900;c.height=80;if(!b)return;var d=b.getChannelData(0),step=Math.floor(d.length/900);x.fillStyle='#5B3FD6';for(var i=0;i<900;i++){var m=0;for(var j=0;j<step;j+=20)m=Math.max(m,Math.abs(d[i*step+j]));var h=Math.max(1,Math.min(1,m*3)*76);x.fillRect(i,40-h/2,1,h)}}
+function wav(b){var n=b.length,ch=b.numberOfChannels,v=new DataView(new ArrayBuffer(44+n*ch*2)),p=0;function s(t){for(var i=0;i<t.length;i++)v.setUint8(p++,t.charCodeAt(i))}function u(x,l){l===4?v.setUint32(p,x,true):v.setUint16(p,x,true);p+=l}
+ s('RIFF');u(36+n*ch*2,4);s('WAVEfmt ');u(16,4);u(1,2);u(ch,2);u(b.sampleRate,4);u(b.sampleRate*ch*2,4);u(ch*2,2);u(16,2);s('data');u(n*ch*2,4);
+ var d=[];for(var c=0;c<ch;c++)d.push(b.getChannelData(c));for(var i=0;i<n;i++)for(c=0;c<ch;c++){v.setInt16(p,Math.max(-1,Math.min(1,d[c][i]))*32767,true);p+=2}return new Blob([v],{type:'audio/wav'})}
+function unduh(blob,nama){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nama;a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}
+
+function render(){
+ var h='';$('#head').hidden=!S.user;
+ Array.prototype.forEach.call($('#nav').children,function(b){if(b.dataset.v)b.setAttribute('aria-current',b.dataset.v===view?'page':'false')});
+ var baru=S.notif.filter(function(n){return n.b}).length;$('#nn').textContent=baru?'('+baru+')':'';
+ if(!S.user){h='<div class="card login"><h1>Rekaman jadi teks, tinggal rapikan.</h1><p class="m" style="margin:8px 0 14px">Masuk atau daftar untuk mulai. Di prototype ini, email dan sandi apa saja bisa dipakai.</p><form id="fl"><input name="nama" placeholder="Nama (untuk daftar)" maxlength="40" aria-label="Nama"><input name="email" type="email" required placeholder="Email" aria-label="Email"><input name="pw" type="password" required minlength="4" placeholder="Kata sandi, minimal 4 huruf" aria-label="Kata sandi" autocomplete="off"><button class="btn">Masuk / Daftar</button></form></div>'}
+ else if(view==='berkas'&&!file()){var p=paket();
+  h='<div class="row between"><h1>Halo, '+esc(S.user)+'</h1><span class="tag">Paket '+p.n+' · '+Math.max(0,p.menit-S.pakai)+' menit tersisa</span></div>'+
+  '<div class="card drop"><h3>Unggah rekaman</h3><span class="m">MP3, WAV, atau M4A</span><label class="btn">Pilih file<input type="file" id="up" accept="audio/*"></label></div>'+
+  '<div class="card"><h2>Berkas saya</h2>'+(S.files.length?S.files.map(function(f){return'<div class="seg"><div class="row between"><div><b>'+esc(f.n)+'</b><div class="m">'+f.seg.length+' bagian transkrip</div></div><div class="row"><button type="button" class="btn alt" data-buka="'+f.id+'">Sunting</button><button type="button" class="btn del" data-buang="'+f.id+'">Hapus</button></div></div></div>'}).join(''):'<p class="m">Belum ada berkas.</p>')+'</div>'}
+ else if(view==='berkas'){var f=file(),ada=!!buf(f);
+  h='<div class="row between"><button type="button" class="btn alt" data-act="kembali">← Berkas</button><div class="row"><button type="button" class="btn alt" data-act="txt">Unduh teks</button><button type="button" class="btn alt" data-act="wav">Unduh audio</button></div></div>'+
+  '<div class="card"><h2>'+esc(f.n)+'</h2><p class="m">Transkrip di prototype ini adalah teks contoh. Versi asli memakai layanan pengenal suara.</p>'+(ada?'<canvas id="wave" aria-label="Gelombang suara"></canvas><div class="row" style="margin-top:8px"><button type="button" class="btn" data-act="semua">▶ Putar semua</button><button type="button" class="btn alt" data-act="stop">■ Berhenti</button></div>':'<p>Audio tidak tersimpan setelah halaman dimuat ulang. Teks tetap bisa disunting.</p>')+
+  f.seg.map(function(s,i){return'<div class="seg"><div class="row between"><span class="time">'+jam(s.a)+' – '+jam(s.b)+'</span><div class="row"><button type="button" class="btn alt" data-play="'+i+'" aria-label="Putar bagian '+(i+1)+'">▶</button><button type="button" class="btn alt" data-tambah="'+i+'">+ Teks</button><button type="button" class="btn del" data-hapus="'+i+'">Hapus teks</button><button type="button" class="btn del" data-potong="'+i+'">Potong suara</button></div></div><textarea data-t="'+i+'" aria-label="Teks bagian '+(i+1)+'">'+esc(s.t)+'</textarea></div>'}).join('')+
+  (f.seg.length?'':'<button type="button" class="btn" data-tambah="-1">+ Tambah teks</button>')+'</div>'}
+ else if(view==='paket'){
+  h='<h1>Langganan</h1><div class="plans">'+PAKET.map(function(p){var on=p.id===S.paket;return'<div class="card'+(on?' on':'')+'"><h3>'+p.n+'</h3><div class="price">'+rp(p.h)+'</div><p class="m">'+(p.h?'per bulan · ':'')+p.menit+' menit transkrip</p>'+(on?'<span class="tag">Paket aktif</span>':p.h?'<button type="button" class="btn" data-beli="'+p.id+'">Pilih</button>':'')+'</div>'}).join('')+'</div>';
+  if(bayar){var b=PAKET.filter(function(p){return p.id===bayar})[0],pot=Math.round(b.h*S.diskon/100);
+   h+='<div class="card"><h2>Pembayaran paket '+b.n+'</h2><p>Harga '+rp(b.h)+(pot?' · diskon −'+rp(pot):'')+'</p><p class="price">'+rp(b.h-pot)+'</p><p class="m">Simulasi. Tidak ada uang yang dipotong.</p><div class="row"><button type="button" class="btn" data-bayar="QRIS">Bayar QRIS</button><button type="button" class="btn alt" data-bayar="Transfer bank">Transfer bank</button><button type="button" class="btn alt" data-bayar="E-wallet">E-wallet</button></div></div>'}
+  h+='<form class="card" id="fk"><h3>Punya kode kupon atau voucher?</h3><input name="k" required placeholder="HEMAT50 atau PRO30HARI" aria-label="Kode" maxlength="20"><button class="btn alt">Pakai kode</button></form>'}
+ else{h='<h1>Notifikasi</h1><div class="card">'+S.notif.map(function(n){return'<div class="seg">'+esc(n.t)+'</div>'}).join('')+'</div>';S.notif.forEach(function(n){n.b=false});$('#nn').textContent=''}
+ $('#app').innerHTML=h;save();wave();mark()}
+
+document.addEventListener('click',function(e){
+ if(e.target.id==='wave'){var f0=file(),t=e.offsetX/e.target.clientWidth*buf(f0).duration;play(t,buf(f0).duration,f0.seg.map(function(s){return t>=s.a&&t<s.b}).indexOf(true));return}
+ var el=e.target.closest('button');if(!el)return;var d=el.dataset,f=file();
+ if(d.v){stop();view=d.v;buka=null;bayar=null}
+ else if(d.act==='keluar'){stop();S.user=null;buka=null;view='berkas'}
+ else if(d.act==='kembali'){stop();buka=null}
+ else if(d.buka)buka=+d.buka;
+ else if(d.buang){if(!confirm('Hapus berkas ini beserta transkripnya?'))return;S.files=S.files.filter(function(x){return x.id!==+d.buang});delete BUF[d.buang]}
+ else if(d.play){var s=f.seg[+d.play];play(s.a,s.b,+d.play);return}
+ else if(d.act==='semua'){play(0,buf(f).duration,-1);return}
+ else if(d.act==='stop'){stop();return}
+ else if(d.tambah){var i=+d.tambah,prev=f.seg[i];f.seg.splice(i+1,0,{a:prev?prev.b:0,b:prev?prev.b:0,t:''});stop()}
+ else if(d.hapus){f.seg.splice(+d.hapus,1);stop()}
+ else if(d.potong){var x=f.seg[+d.potong],len=x.b-x.a;if(!buf(f)){toast('Audio perlu diunggah ulang');return}if(!len){toast('Bagian ini tidak punya suara');return}
+  if(!confirm('Potong suara '+jam(x.a)+' – '+jam(x.b)+' beserta teksnya?'))return;stop();BUF[f.id]=potong(BUF[f.id],x.a,x.b);if(f.demo)(f.potong=f.potong||[]).push([x.a,x.b]);f.seg.splice(+d.potong,1);f.seg.forEach(function(s){if(s.a>=x.b-.001){s.a-=len;s.b-=len}});toast('Suara dipotong')}
+ else if(d.act==='txt'){unduh(new Blob([f.seg.map(function(s){return'['+jam(s.a)+'] '+s.t}).join('\n')],{type:'text/plain'}),'transkrip.txt');return}
+ else if(d.act==='wav'){if(!buf(f)){toast('Audio perlu diunggah ulang');return}unduh(wav(buf(f)),'rekaman-sunting.wav');return}
+ else if(d.beli)bayar=d.beli;
+ else if(d.bayar){S.paket=bayar;S.pakai=0;S.diskon=0;bayar=null;notif('Pembayaran '+d.bayar+' berhasil (simulasi). Paket '+paket().n+' aktif.')}
+ else return;
+ render()});
+document.addEventListener('input',function(e){if(e.target.dataset.t!==undefined){file().seg[+e.target.dataset.t].t=e.target.value;save()}});
+document.addEventListener('submit',function(e){e.preventDefault();var v=e.target.elements;
+ if(e.target.id==='fl'){S.user=v.nama.value.trim()||v.email.value.split('@')[0]}
+ else{var k=v.k.value.trim().toUpperCase();
+  if(S.vouchers.indexOf(k)>-1){toast('Kode sudah pernah dipakai');return}
+  if(k==='HEMAT50'){S.diskon=50;S.vouchers.push(k);notif('Kupon HEMAT50 dipakai: diskon 50% untuk pembayaran berikutnya.')}
+  else if(k==='PRO30HARI'){S.paket='pro';S.pakai=0;S.vouchers.push(k);notif('Voucher berhasil. Paket Pro aktif 30 hari.')}
+  else{toast('Kode tidak dikenal');return}}
+ render()});
+document.addEventListener('change',function(e){
+ if(e.target.id!=='up'||!e.target.files[0])return;var fl=e.target.files[0];toast('Memproses rekaman…');
+ fl.arrayBuffer().then(function(a){return ac().decodeAudioData(a)}).then(function(b){
+  var menit=Math.ceil(b.duration/60);if(menit>paket().menit-S.pakai){notif('Sisa menit tidak cukup. Silakan tambah langganan.');view='paket';render();return}
+  var n=Math.max(1,Math.min(40,Math.ceil(b.duration/10))),id=Date.now(),seg=[];
+  for(var i=0;i<n;i++)seg.push({a:b.duration/n*i,b:b.duration/n*(i+1),t:CONTOH[i%CONTOH.length]});
+  BUF[id]=b;S.files.unshift({id:id,n:fl.name,seg:seg});S.pakai+=menit;buka=id;notif('Transkrip "'+fl.name+'" siap disunting.');render()
+ }).catch(function(){toast('File ini tidak bisa dibaca sebagai audio')})});
+render();
+</script>
+</body>
+</html>
