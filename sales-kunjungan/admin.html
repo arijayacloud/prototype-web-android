@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuteSales — Aplikasi Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:#f4f7fb}
+header{background:var(--b);color:#fff;padding:14px clamp(14px,3vw,32px);display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+header a{color:#fff;font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px clamp(14px,3vw,32px);background:#fff;border-bottom:1px solid #dfe7ef}
+nav button{white-space:nowrap}nav [aria-current=true]{background:var(--b);color:#fff}
+main{padding:18px clamp(14px,3vw,32px) 60px;display:grid;gap:14px;max-width:1100px;margin:0 auto}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:560px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e3e9f0}th{font-size:13px;color:var(--mut)}
+.n{text-align:right;white-space:nowrap}
+.inline{display:flex;flex-wrap:wrap;gap:8px}.inline>*{width:auto;flex:1 1 150px}
+</style>
+</head>
+<body>
+<header><b style="font-size:19px">RuteSales · Admin</b><a href="index.html">Buka aplikasi Sales →</a></header>
+<nav id="nav"></nav>
+<main id="view"></main>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+var page='lap',tgl=today();
+var NAV=[['lap','Laporan Kunjungan'],['rute','Kirim Rute'],['pel','Pelanggan'],['jual','Penjualan'],['sales','Sales']];
+$('#nav').innerHTML=NAV.map(function(n){return'<button class="btn alt mini" data-p="'+n[0]+'">'+n[1]+'</button>'}).join('');
+$$('#nav button').forEach(function(b){b.onclick=function(){page=b.dataset.p;render()}});
+var salesOpt=function(){return db.sales.map(function(s){return'<option value="'+s.id+'">'+esc(s.n)+'</option>'}).join('')};
+var custOpt=function(){return db.cust.map(function(c){return'<option value="'+c.id+'">'+esc(c.n)+'</option>'}).join('')};
+var table=function(h,rows){return'<div class="card tw"><table><thead><tr>'+h.map(function(x){return'<th>'+x+'</th>'}).join('')+'</tr></thead><tbody>'+(rows.join('')||'<tr><td colspan="'+h.length+'" class="empty">Belum ada data.</td></tr>')+'</tbody></table></div>'};
+var stat=function(r){return'<span class="tag '+r.st+'">'+(r.st==='belum'?'Belum':r.st==='batal'?'Batal: '+esc(r.alasan):'Terkunjungi')+'</span>'};
+function render(){reload();$$('#nav button').forEach(function(b){b.setAttribute('aria-current',b.dataset.p===page)});var v=$('#view');
+ var R=db.rute.filter(function(r){return r.tgl===tgl}),bar='<div class="inline"><input type="date" id="tgl" value="'+tgl+'" style="max-width:200px"></div>';
+ if(page==='lap'){v.innerHTML=bar+table(['Sales','Rute','Terkunjungi','Batal','Penjualan'],db.sales.map(function(s){var r=R.filter(function(x){return x.sales===s.id}),om=db.jual.filter(function(j){return j.sales===s.id&&j.up&&new Date(j.t).toDateString()===new Date(tgl+'T00:00').toDateString()}).reduce(function(a,j){return a+j.total},0);
+   return'<tr><td><b>'+esc(s.n)+'</b></td><td>'+r.length+'</td><td>'+r.filter(function(x){return x.st==='dikunjungi'}).length+'</td><td>'+r.filter(function(x){return x.st==='batal'}).length+'</td><td>'+rp(om)+'</td></tr>'}))
+  +table(['Pelanggan','Sales','Status'],R.map(function(r){return'<tr><td>'+esc(by('cust',r.cust).n)+'</td><td>'+esc(by('sales',r.sales).n)+'</td><td>'+stat(r)+'</td></tr>'}))
+  +'<b>Upload masuk dari sales</b>'+table(['Waktu','Sales','Kunjungan','Penjualan','Total'],db.kirim.slice().reverse().map(function(k){return'<tr><td>'+new Date(k.t).toLocaleString('id-ID')+'</td><td>'+esc(by('sales',k.sales).n)+'</td><td>'+k.kunjung+' dari '+k.rute+' (batal '+k.batal+')</td><td>'+k.jual+' nota</td><td>'+rp(k.total)+'</td></tr>'}))+'<div class="map" id="map"></div>';
+  peta($('#map'),R.map(function(r){return Object.assign({st:r.st},by('cust',r.cust))}))}
+ else if(page==='rute'){v.innerHTML=bar+'<form class="card" id="fr"><b>Masukkan jadwal kunjungan ke sales</b><div class="inline"><select name="s" aria-label="Sales">'+salesOpt()+'</select><select name="c" aria-label="Pelanggan">'+custOpt()+'</select><button class="btn">Tambah ke rute</button></div></form>'+table(['Sales','Pelanggan','Status',''],R.map(function(r){return'<tr><td>'+esc(by('sales',r.sales).n)+'</td><td>'+esc(by('cust',r.cust).n)+'</td><td>'+stat(r)+'</td><td class="n"><button class="btn red mini" data-delr="'+r.id+'">Hapus</button></td></tr>'}));
+  $('#fr').onsubmit=function(e){e.preventDefault();var s=+this.s.value,c=+this.c.value;if(R.some(function(r){return r.sales===s&&r.cust===c}))return alert('Pelanggan itu sudah ada di rute sales ini.');db.rute.push({id:nextId('rute'),tgl:tgl,sales:s,cust:c,st:'belum',alasan:''});save();render()};
+  $$('[data-delr]').forEach(function(b){b.onclick=function(){db.rute=db.rute.filter(function(r){return r.id!=b.dataset.delr});save();render()}})}
+ else if(page==='pel'){v.innerHTML='<p>Admin bisa mengubah data yang diinput sales. Ubah isi kolom, lalu tekan Simpan.</p>'+table(['Nama','Alamat','Latitude','Longitude','Titipan',''],db.cust.map(function(c){return'<tr data-c="'+c.id+'">'+['n','al','lat','lng'].map(function(k){return'<td><input data-f="'+k+'" aria-label="'+k+'" value="'+esc(c[k])+'"></td>'}).join('')+'<td>'+(c.titip.map(function(t){return esc(by('prod',t.p).n)+' ×'+t.q}).join('<br>')||'—')+'</td><td><button class="btn mini" data-s="'+c.id+'">Simpan</button></td></tr>'}))+'<div class="map" id="map"></div>';
+  $$('[data-s]').forEach(function(b){b.onclick=function(){var c=by('cust',b.dataset.s),d={};$$('tr[data-c="'+c.id+'"] [data-f]').forEach(function(i){d[i.dataset.f]=i.value.trim()});d.lat=parseFloat(d.lat);d.lng=parseFloat(d.lng);if(!d.n||!(Math.abs(d.lat)<=90&&Math.abs(d.lng)<=180))return alert('Nama atau titik GPS tidak valid.');Object.assign(c,d);save();render()}});
+  peta($('#map'),db.cust)}
+ else if(page==='jual'){v.innerHTML=table(['Nota','Sales','Pelanggan','Barang','Total',''],db.jual.filter(function(j){return j.up}).reverse().map(function(j){return'<tr><td>'+j.no+'</td><td>'+esc(by('sales',j.sales).n)+'</td><td>'+esc(by('cust',j.cust).n)+'</td><td>'+j.items.map(function(i){return esc(i.n)+' ×'+i.q}).join('<br>')+'</td><td>'+rp(j.total)+'</td><td><button class="btn alt mini" data-ed="'+j.no+'">Ubah jumlah</button></td></tr>'}))+'<p><small>Hanya penjualan yang sudah diupload sales yang tampil.</small></p>';
+  $$('[data-ed]').forEach(function(b){b.onclick=function(){var j=db.jual.filter(function(x){return x.no===b.dataset.ed})[0],ok=true;var q=j.items.map(function(i){var a=ok&&prompt('Jumlah '+i.n,i.q);if(a===null)ok=false;return num(a)});if(!ok)return;j.items.forEach(function(i,k){i.q=q[k]});j.total=j.items.reduce(function(a,i){return a+i.q*i.h},0);save();render()}})}
+ else{v.innerHTML='<form class="card" id="fs"><b>Tambah sales</b><div class="inline"><input name="n" required placeholder="Nama sales"><button class="btn">Simpan</button></div></form>'+table(['Nama','Total penjualan diupload'],db.sales.map(function(s){return'<tr><td>'+esc(s.n)+'</td><td>'+rp(db.jual.filter(function(j){return j.sales===s.id&&j.up}).reduce(function(a,j){return a+j.total},0))+'</td></tr>'}));
+  $('#fs').onsubmit=function(e){e.preventDefault();db.sales.push({id:nextId('sales'),n:this.n.value.trim()});save();render()}}
+ if($('#tgl'))$('#tgl').onchange=function(){tgl=this.value||today();render()}}
+addEventListener('storage',render);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawKasir — Kasir Petshop Retail & Grosir</title>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#134e0b;--g2:#2f6d27;--soft:#e4efe2;--bg:#f7f5fc;--ink:#17210f;--mut:#6b7466;--or:#e0911f;--red:#b3261e}
+*{box-sizing:border-box;margin:0}
+body{font:500 15px/1.45 Quicksand,system-ui,sans-serif;background:#dfe6dc;color:var(--ink)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:150px}
+header{background:var(--g);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px;position:sticky;top:0;z-index:3}
+header h1{font-size:19px;flex:1;text-align:center}header button{background:none;border:0;color:#fff;font:700 22px Quicksand;min-width:34px;cursor:pointer}
+main{padding:14px;display:grid;gap:12px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+input,select{width:100%;border:1px solid #d7ddd4;border-radius:12px;padding:11px 12px;background:#fff;min-height:46px}
+.card{background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 2px 8px #1b3a1214}
+.total{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border-radius:16px;padding:16px}
+.total b{display:block;font-size:30px}.total div{display:flex;justify-content:space-between}
+h2{font-size:16px;display:flex;align-items:center;gap:8px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ch{border:0;background:#fff;border-radius:12px;min-height:48px;box-shadow:0 2px 8px #1b3a1214;font-weight:700}
+.ch[aria-pressed=true]{background:var(--g);color:#fff}
+.quick .ch{border:1px solid #f1d6ac}.quick .ch[aria-pressed=true]{border-color:var(--g)}
+.btn{border:0;background:var(--g);color:#fff;font-weight:700;border-radius:12px;min-height:52px;padding:0 18px;width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:var(--soft);color:var(--g)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:480px;bottom:62px;padding:10px 14px;background:#fff;box-shadow:0 -4px 14px #0001;z-index:3}
+nav{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:480px;bottom:0;height:62px;background:#fff;border-top:1px solid #e3e7e1;display:grid;grid-template-columns:repeat(4,1fr);z-index:3}
+nav button{border:0;background:none;font-weight:700;font-size:12.5px;color:var(--mut)}nav button i{display:block;font-style:normal;font-size:20px}nav button[aria-current=true]{color:var(--g)}
+.prod{display:grid;grid-template-columns:46px 1fr auto;gap:10px;align-items:center}
+.prod i{font-style:normal;font-size:28px;background:var(--soft);border-radius:12px;height:46px;display:grid;place-items:center}
+small{color:var(--mut);display:block}.gro{color:var(--or);font-weight:700}
+.qty{display:flex;align-items:center;gap:6px}.qty button{border:0;background:var(--soft);color:var(--g);border-radius:9px;width:34px;height:34px;font-weight:700;font-size:18px}
+.qty input{width:52px;text-align:center;padding:4px;min-height:34px}
+.add{border:0;background:var(--g);color:#fff;border-radius:10px;min-height:38px;padding:0 14px;font-weight:700}
+.row{display:flex;justify-content:space-between;gap:10px}
+.empty{color:var(--mut);text-align:center;padding:24px 10px}
+form{display:grid;gap:8px}
+dialog{border:0;border-radius:16px;padding:18px;width:min(340px,92vw)}dialog::backdrop{background:#0008}
+#struk{font:13px/1.5 monospace;white-space:pre-wrap;margin-bottom:12px}
+@media print{#app,nav,.bar{display:none!important}dialog{position:static;box-shadow:none}dialog button{display:none}}
+</style>
+</head>
+<body>
+<div id="app"><header><button id="back" aria-label="Kembali">‹</button><h1 id="title"></h1><span style="min-width:34px"></span></header><main id="view"></main></div>
+<div id="bar"></div>
+<nav id="nav"></nav>
+<dialog id="dlg"><div id="struk"></div><div class="grid2"><button class="btn alt" onclick="this.closest('dialog').close()">Tutup</button><button class="btn" onclick="print()">Cetak struk</button></div></dialog>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var rp=function(n){return'Rp '+Math.round(n).toLocaleString('id-ID')};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var num=function(s){return +String(s).replace(/\D/g,'')||0};
+var KEY='pawkasir-v1',db;
+try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!db||!db.prod){db={prod:[
+ ['🐱','Makanan Kucing 1 kg',38000,34000,10,60],['🐶','Makanan Anjing 1,5 kg',72000,66000,6,30],['🥫','Makanan Basah Kaleng',14000,12000,24,144],['🏖️','Pasir Kucing 10 L',45000,40000,5,48],['🦴','Snack Gigit Anjing',18000,15000,12,80],['🧴','Sampo Hewan 250 ml',32000,28000,6,40],['💊','Vitamin Bulu',27000,23000,10,35],['🧶','Mainan Bola',9000,7000,20,100],['🎀','Kalung Lonceng',12000,9000,12,75],['🐟','Pakan Ikan 100 g',8000,6500,24,120]
+].map(function(p,i){return{id:i+1,ic:p[0],n:p[1],ec:p[2],gr:p[3],min:p[4],stok:p[5]}}),cust:['Umum','Toko Satwa Jaya','Klinik Hewan Sehat'],sales:[]}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+var cart={},page='jual',pay={m:'Tunai',cash:0,order:'Ambil di Toko',nama:''},cari='';
+var P=function(id){return db.prod.filter(function(p){return p.id==id})[0]};
+var price=function(p,q){return q>=p.min?p.gr:p.ec};
+var items=function(){return Object.keys(cart).map(function(id){var p=P(id),q=cart[id];return{p:p,q:q,h:price(p,q),sub:price(p,q)*q}})};
+var total=function(){return items().reduce(function(a,i){return a+i.sub},0)};
+var count=function(){return items().reduce(function(a,i){return a+i.q},0)};
+function setQty(id,q){var p=P(id);q=Math.max(0,Math.min(p.stok,q));if(q)cart[id]=q;else delete cart[id];render()}
+var NAV=[['jual','🛒','Kasir'],['stok','📦','Produk'],['pel','👤','Pelanggan'],['lap','📊','Laporan']];
+$('#nav').innerHTML=NAV.map(function(n){return'<button data-p="'+n[0]+'"><i>'+n[1]+'</i>'+n[2]+'</button>'}).join('');
+$$('#nav button').forEach(function(b){b.onclick=function(){page=b.dataset.p;render();scrollTo(0,0)}});
+$('#back').onclick=function(){page=page==='bayar'?'keranjang':'jual';render()};
+
+function prodRows(){var l=db.prod.filter(function(p){return p.n.toLowerCase().indexOf(cari)>-1});
+ return l.map(function(p){var q=cart[p.id]||0;return'<div class="card prod"><i>'+p.ic+'</i><div><b>'+esc(p.n)+'</b><small>'+rp(p.ec)+' · <span class="gro">grosir '+rp(p.gr)+' (≥'+p.min+')</span></small><small>Stok '+p.stok+'</small></div>'+(q?'<div class="qty"><button data-min="'+p.id+'" aria-label="Kurangi">−</button><input inputmode="numeric" data-q="'+p.id+'" value="'+q+'" aria-label="Jumlah"><button data-plus="'+p.id+'" aria-label="Tambah">+</button></div>':'<button class="add" data-plus="'+p.id+'"'+(p.stok?'':' disabled')+'>+ Tambah</button>')+'</div>'}).join('')||'<p class="empty">Produk tidak ditemukan.</p>'}
+function bindQty(){$$('[data-plus]').forEach(function(b){b.onclick=function(){setQty(b.dataset.plus,(cart[b.dataset.plus]||0)+1)}});$$('[data-min]').forEach(function(b){b.onclick=function(){setQty(b.dataset.min,cart[b.dataset.min]-1)}});$$('[data-q]').forEach(function(i){i.onchange=function(){setQty(i.dataset.q,num(i.value))}})}
+function chips(list,key,cls){return'<div class="'+cls+'">'+list.map(function(v){return'<button class="ch" data-k="'+key+'" data-v="'+v+'" aria-pressed="'+(pay[key]===v)+'">'+(pay[key]===v?'✓ ':'')+v+'</button>'}).join('')+'</div>'}
+
+function render(){
+ var v=$('#view'),bar='';
+ $('#title').textContent={jual:'PawKasir',keranjang:'Keranjang',bayar:'Pembayaran',stok:'Produk & Stok',pel:'Pelanggan',lap:'Laporan Penjualan'}[page];
+ $('#back').style.visibility=page==='jual'?'hidden':'visible';
+ $$('#nav button').forEach(function(b){b.setAttribute('aria-current',b.dataset.p===page)});
+ if(page==='jual'){v.innerHTML='<input id="cari" placeholder="Cari produk…" value="'+esc(cari)+'"><div id="list" style="display:grid;gap:10px">'+prodRows()+'</div>';
+  $('#cari').oninput=function(){cari=this.value.toLowerCase();$('#list').innerHTML=prodRows();bindQty()};
+  if(count())bar='<button class="btn" id="go">Keranjang · '+count()+' item · '+rp(total())+'</button>'}
+ else if(page==='keranjang'){v.innerHTML=items().map(function(i){return'<div class="card prod"><i>'+i.p.ic+'</i><div><b>'+esc(i.p.n)+'</b><small>'+i.q+' × '+rp(i.h)+(i.q>=i.p.min?' <span class="gro">harga grosir</span>':'')+'</small><b>'+rp(i.sub)+'</b></div><div class="qty"><button data-min="'+i.p.id+'">−</button><input inputmode="numeric" data-q="'+i.p.id+'" value="'+i.q+'"><button data-plus="'+i.p.id+'">+</button></div></div>'}).join('')||'<p class="empty">Keranjang kosong. Pilih produk di menu Kasir.</p>';
+  if(count())bar='<button class="btn" id="go">Lanjut bayar · '+rp(total())+'</button>'}
+ else if(page==='bayar'){var t=total(),quick=[t,Math.ceil((t+1)/50000)*50000,Math.ceil((t+1)/100000)*100000+ (Math.ceil((t+1)/100000)*100000===Math.ceil((t+1)/50000)*50000?100000:0)];
+  v.innerHTML='<div class="total"><div><span>Total Pembayaran</span><span>'+count()+' item</span></div><b>'+rp(t)+'</b></div><h2>💳 Metode Pembayaran</h2>'+chips(['Tunai','QRIS','Transfer','Online','Tempo'],'m','grid2')
+  +(pay.m==='Tunai'?'<h2>💵 Nominal Pembayaran</h2><input id="cash" inputmode="numeric" aria-label="Nominal" value="'+(pay.cash?rp(pay.cash):'')+'" placeholder="Rp 0"><div class="grid3 quick">'+quick.map(function(q,i){return'<button class="ch" data-c="'+q+'" aria-pressed="'+(pay.cash===q)+'">'+(i?rp(q):'Uang Pas')+'</button>'}).join('')+'</div><p class="row"><span>Kembalian</span><b id="kem"></b></p>':'')
+  +'<h2>🚚 Tipe Order</h2>'+chips(['Ambil di Toko','Diantar','Marketplace'],'order','grid3')
+  +'<h2>👤 Nama Pelanggan <small style="display:inline">(opsional, wajib untuk Tempo)</small></h2><input id="nama" list="dl" value="'+esc(pay.nama)+'" placeholder="Ketik nama pelanggan…"><datalist id="dl">'+db.cust.map(function(c){return'<option value="'+esc(c)+'">'}).join('')+'</datalist>';
+  bar='<button class="btn" id="go">✓ Bayar</button>'}
+ else if(page==='stok'){v.innerHTML='<form class="card" id="fp"><b>Tambah produk</b><input name="n" placeholder="Nama produk" required><div class="grid2"><input name="ec" inputmode="numeric" placeholder="Harga eceran" required><input name="gr" inputmode="numeric" placeholder="Harga grosir" required><input name="min" inputmode="numeric" placeholder="Min. grosir" required><input name="stok" inputmode="numeric" placeholder="Stok" required></div><button class="btn">Simpan produk</button></form>'
+  +db.prod.map(function(p){return'<div class="card prod"><i>'+p.ic+'</i><div><b>'+esc(p.n)+'</b><small>Eceran '+rp(p.ec)+' · Grosir '+rp(p.gr)+' (≥'+p.min+')</small><small'+(p.stok<=p.min?' style="color:var(--red)"':'')+'>Stok '+p.stok+(p.stok<=p.min?' · menipis':'')+'</small></div><button class="add" data-in="'+p.id+'">+ Stok</button></div>'}).join('');
+  $('#fp').onsubmit=function(e){e.preventDefault();var f=this;db.prod.unshift({id:Math.max.apply(0,db.prod.map(function(p){return p.id}))+1,ic:'🐾',n:f.n.value.trim(),ec:num(f.ec.value),gr:num(f.gr.value),min:num(f.min.value)||1,stok:num(f.stok.value)});save();render()};
+  $$('[data-in]').forEach(function(b){b.onclick=function(){var q=num(prompt('Tambah stok berapa?','10'));if(q){P(b.dataset.in).stok+=q;save();render()}}})}
+ else if(page==='pel'){v.innerHTML='<form class="card" id="fc"><b>Tambah pelanggan</b><input name="n" placeholder="Nama pelanggan atau toko" required><button class="btn">Simpan</button></form>'+db.cust.map(function(c){var s=db.sales.filter(function(x){return x.nama===c}),u=s.filter(function(x){return x.m==='Tempo'&&!x.lunas}).reduce(function(a,x){return a+x.total},0);return'<div class="card row"><div><b>'+esc(c)+'</b><small>'+s.length+' transaksi</small></div>'+(u?'<button class="add" data-lunas="'+esc(c)+'">Piutang '+rp(u)+' · Lunasi</button>':'')+'</div>'}).join('');
+  $('#fc').onsubmit=function(e){e.preventDefault();var n=this.n.value.trim();if(n&&db.cust.indexOf(n)<0){db.cust.push(n);save()}render()};
+  $$('[data-lunas]').forEach(function(b){b.onclick=function(){if(confirm('Tandai piutang '+b.dataset.lunas+' lunas?')){db.sales.forEach(function(x){if(x.nama===b.dataset.lunas&&x.m==='Tempo')x.lunas=true});save();render()}}})}
+ else{var today=new Date().toDateString(),s=db.sales.filter(function(x){return new Date(x.t).toDateString()===today}),omzet=s.reduce(function(a,x){return a+x.total},0),by={};s.forEach(function(x){by[x.m]=(by[x.m]||0)+x.total});
+  v.innerHTML='<div class="total"><div><span>Penjualan hari ini</span><span>'+s.length+' transaksi</span></div><b>'+rp(omzet)+'</b></div>'+(Object.keys(by).length?'<div class="card">'+Object.keys(by).map(function(k){return'<p class="row"><span>'+k+'</span><b>'+rp(by[k])+'</b></p>'}).join('')+'</div>':'')+(db.sales.slice().reverse().map(function(x){return'<button class="card row" data-s="'+x.no+'" style="border:0;text-align:left;width:100%"><div><b>'+x.no+'</b><small>'+new Date(x.t).toLocaleString('id-ID')+' · '+esc(x.nama||'Umum')+' · '+x.m+'</small></div><b>'+rp(x.total)+'</b></button>'}).join('')||'<p class="empty">Belum ada transaksi. Coba jual dari menu Kasir.</p>');
+  $$('[data-s]').forEach(function(b){b.onclick=function(){struk(db.sales.filter(function(x){return x.no===b.dataset.s})[0])}})}
+ $('#bar').innerHTML=bar?'<div class="bar">'+bar+'</div>':'';
+ bindQty();
+ $$('[data-k]').forEach(function(b){b.onclick=function(){pay[b.dataset.k]=b.dataset.v;render()}});
+ $$('[data-c]').forEach(function(b){b.onclick=function(){pay.cash=+b.dataset.c;render()}});
+ if($('#nama'))$('#nama').oninput=function(){pay.nama=this.value};
+ if($('#cash')){var kem=function(){$('#kem').textContent=pay.cash>=total()?rp(pay.cash-total()):'Uang kurang'};$('#cash').oninput=function(){pay.cash=num(this.value);this.value=pay.cash?rp(pay.cash):'';kem()};kem()}
+ if($('#go'))$('#go').onclick=function(){if(page==='jual')page='keranjang';else if(page==='keranjang'){page='bayar';pay.cash=0}else return bayar();render();scrollTo(0,0)}}
+function bayar(){var t=total(),nama=pay.nama.trim();
+ if(pay.m==='Tunai'&&pay.cash<t)return alert('Nominal pembayaran masih kurang.');
+ if(pay.m==='Tempo'&&!nama)return alert('Isi nama pelanggan untuk pembayaran tempo.');
+ var s={no:'TRX-'+String(db.sales.length+1).padStart(4,'0'),t:Date.now(),m:pay.m,order:pay.order,nama:nama,total:t,cash:pay.m==='Tunai'?pay.cash:t,items:items().map(function(i){return{n:i.p.n,q:i.q,h:i.h}})};
+ items().forEach(function(i){i.p.stok-=i.q});db.sales.push(s);if(nama&&db.cust.indexOf(nama)<0)db.cust.push(nama);save();
+ cart={};pay={m:'Tunai',cash:0,order:'Ambil di Toko',nama:''};page='jual';render();struk(s)}
+function struk(s){$('#struk').textContent='      PAWKASIR PETSHOP\n'+s.no+'  '+new Date(s.t).toLocaleString('id-ID')+'\nPelanggan: '+(s.nama||'Umum')+'\n'+s.order+'\n------------------------------\n'+s.items.map(function(i){return i.n+'\n  '+i.q+' x '+rp(i.h)+' = '+rp(i.q*i.h)}).join('\n')+'\n------------------------------\nTOTAL      '+rp(s.total)+'\n'+s.m+(s.m==='Tunai'?'      '+rp(s.cash)+'\nKembali    '+rp(s.cash-s.total):'')+'\n\n  Terima kasih 🐾';$('#dlg').showModal()}
+render();
+</script>
+</body>
+</html>

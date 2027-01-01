@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuteSales — Aplikasi Sales</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<style>
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#f4f7fb;padding-bottom:76px}
+header{background:var(--b);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+header h1{font-size:18px}header a{color:#fff;font-size:13px;white-space:nowrap}header select{color:var(--ink);width:auto;min-height:34px;padding:4px 8px}
+main{padding:14px;display:grid;gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tiles button{border:0;background:#fff;border-radius:14px;padding:16px 10px;font-weight:700;box-shadow:0 2px 8px #0d4f8b14}.tiles i{display:block;font-style:normal;font-size:28px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:62px;background:#fff;border-top:1px solid #e0e7ef;display:grid;grid-template-columns:repeat(4,1fr);z-index:1000}
+nav button{border:0;background:none;font-size:12.5px;font-weight:700;color:var(--mut)}nav i{display:block;font-style:normal;font-size:19px}nav [aria-current=true]{color:var(--b2)}
+.hero{background:linear-gradient(135deg,var(--b),var(--b2));color:#fff;border-radius:16px;padding:16px}.hero b{font-size:26px;display:block}
+</style>
+</head>
+<body>
+<div id="app"><header><h1 id="title"></h1><select id="who" aria-label="Sales"></select></header><main id="view"></main></div>
+<nav id="nav"></nav>
+<dialog id="dlg"><div id="dlgB"></div></dialog>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script>
+var me=1,page='beranda',arg=null;
+var TITLE={beranda:'Beranda',rute:'Rute Kunjungan',detail:'Kunjungan',jual:'Penjualan',peta:'Peta Pelanggan',produk:'Produk',pel:'Pelanggan',upload:'Upload',atur:'Pengaturan'};
+var NAV=[['beranda','🏠','Beranda'],['rute','🧭','Rute'],['jual','🧾','Penjualan'],['peta','🗺️','Peta']];
+$('#nav').innerHTML=NAV.map(function(n){return'<button data-go="'+n[0]+'"><i>'+n[1]+'</i>'+n[2]+'</button>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){go(b.dataset.go,b.dataset.arg)}});
+function go(p,a){page=p;arg=a||null;render();scrollTo(0,0)}
+var rute=function(){return db.rute.filter(function(r){return r.sales===me&&r.tgl===today()})};
+var myJual=function(){return db.jual.filter(function(j){return j.sales===me})};
+function modal(h){$('#dlgB').innerHTML=h;$('#dlg').showModal()}
+function nota(j){var c=by('cust',j.cust);modal('<div id="nota">'+esc('   NOTA PENJUALAN\n'+j.no+'  '+new Date(j.t).toLocaleString('id-ID')+'\nSales: '+by('sales',j.sales).n+'\nPelanggan: '+c.n+'\n----------------------------\n'+j.items.map(function(i){return i.n+(i.titip?' (titip)':'')+'\n  '+i.q+' x '+rp(i.h)+' = '+rp(i.q*i.h)}).join('\n')+'\n----------------------------\nTOTAL DIBAYAR  '+rp(j.total)+'\n\n      Terima kasih')+'</div><div class="two"><button class="btn alt" onclick="this.closest(\'dialog\').close()">Tutup</button><button class="btn" onclick="print()">Cetak nota</button></div>')}
+
+function render(){reload();
+ $('#who').innerHTML=db.sales.map(function(s){return'<option value="'+s.id+'"'+(s.id===me?' selected':'')+'>'+esc(s.n)+'</option>'}).join('');
+ $('#title').textContent=TITLE[page];
+ $$('#nav button').forEach(function(b){b.setAttribute('aria-current',b.dataset.go===page)});
+ var v=$('#view'),R=rute();
+ if(page==='beranda'){var done=R.filter(function(r){return r.st!=='belum'}).length,om=myJual().filter(function(j){return new Date(j.t).toDateString()===new Date().toDateString()}).reduce(function(a,j){return a+j.total},0);
+  v.innerHTML='<div class="hero">Kunjungan hari ini<b>'+done+' / '+R.length+'</b>Penjualan hari ini: '+rp(om)+'</div><div class="tiles">'+[['rute','🧭','Rute Kunjungan'],['produk','📦','Produk'],['pel','👥','Pelanggan'],['jual','🧾','Penjualan'],['upload','⬆️','Upload'],['atur','⚙️','Pengaturan']].map(function(t){return'<button data-go="'+t[0]+'"><i>'+t[1]+'</i>'+t[2]+'</button>'}).join('')+'</div><a class="card" href="admin.html" style="text-align:center;font-weight:700;color:var(--b2)">Buka aplikasi Admin →</a>'}
+ else if(page==='rute'){v.innerHTML=R.map(function(r,i){var c=by('cust',r.cust);return'<button class="card row" data-go="detail" data-arg="'+r.id+'" style="border:0;text-align:left;width:100%"><div><b>'+(i+1)+'. '+esc(c.n)+'</b><small>'+esc(c.al)+(r.alasan?' · '+esc(r.alasan):'')+'</small></div><span class="tag '+r.st+'">'+(r.st==='belum'?'Belum':r.st==='batal'?'Tidak dikunjungi':'Terkunjungi')+'</span></button>'}).join('')||'<p class="empty">Belum ada rute hari ini. Admin yang mengirim daftar kunjungan.</p>'}
+ else if(page==='detail'){var r=by('rute',arg),c=by('cust',r.cust);
+  v.innerHTML='<div class="card"><b>'+esc(c.n)+'</b><small>'+esc(c.al)+'</small><small>GPS '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+'</small><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+c.lat+','+c.lng+'">Arahkan dengan Google Maps</a></div><div class="card"><b>Barang titip jual di sini</b>'+(c.titip.map(function(t){return'<p class="row"><span>'+esc(by('prod',t.p).n)+'</span><b>'+t.q+' pcs</b></p>'}).join('')||'<small>Belum ada barang titipan.</small>')+'</div>'
+  +(r.st==='belum'?'<button class="btn ok" id="visit">✓ Terkunjungi, lanjut penjualan</button><form class="card" id="cancel"><b>Tidak terkunjungi</b><select name="a"><option>Toko tutup</option><option>Pemilik tidak ada</option><option>Waktu tidak cukup</option><option>Lainnya</option></select><button class="btn red">Batalkan dengan alasan</button></form>':'<p class="card">Status: <span class="tag '+r.st+'">'+(r.st==='batal'?'Tidak dikunjungi: '+esc(r.alasan):'Terkunjungi')+'</span></p><button class="btn" data-go="jual" data-arg="'+c.id+'">Buat penjualan</button>');
+  if($('#visit'))$('#visit').onclick=function(){r.st='dikunjungi';save();go('jual',c.id)};
+  if($('#cancel'))$('#cancel').onsubmit=function(e){e.preventDefault();r.st='batal';r.alasan=this.a.value;save();go('rute')}}
+ else if(page==='jual'){var cid=+arg||0,c2=cid?by('cust',cid):null;
+  v.innerHTML='<form class="card" id="fj"><b>Penjualan baru</b><select name="c" id="pc"><option value="">Pilih pelanggan…</option>'+db.cust.map(function(x){return'<option value="'+x.id+'"'+(x.id===cid?' selected':'')+'>'+esc(x.n)+'</option>'}).join('')+'</select>'
+  +(c2?(c2.titip.length?'<small>Barang titipan: isi jumlah yang sudah laku.</small>'+c2.titip.map(function(t){var p=by('prod',t.p);return'<div class="row"><span>'+esc(p.n)+' <small>sisa titip '+t.q+'</small></span><input style="width:90px" type="number" min="0" max="'+t.q+'" data-laku="'+p.id+'" placeholder="laku"></div>'}).join(''):'')
+   +'<small>Jual langsung atau titip baru:</small>'+db.prod.map(function(p){return'<div class="row"><span style="flex:1">'+esc(p.n)+'<small>'+rp(p.h)+'</small></span><input style="width:74px" type="number" min="0" data-jual="'+p.id+'" placeholder="jual"><input style="width:74px" type="number" min="0" data-titip="'+p.id+'" placeholder="titip"></div>'}).join('')+'<button class="btn">Simpan dan buat nota</button>':'')+'</form>'
+  +myJual().slice().reverse().map(function(j){return'<button class="card row" data-nota="'+j.no+'" style="border:0;width:100%;text-align:left"><div><b>'+esc(by('cust',j.cust).n)+'</b><small>'+j.no+' · '+(j.up?'sudah diupload':'belum diupload')+'</small></div><b>'+rp(j.total)+'</b></button>'}).join('');
+  $('#pc').onchange=function(){go('jual',this.value)};
+  $$('[data-nota]').forEach(function(b){b.onclick=function(){nota(db.jual.filter(function(j){return j.no===b.dataset.nota})[0])}});
+  $('#fj').onsubmit=function(e){e.preventDefault();var items=[],titip=[];
+   $$('[data-laku]').forEach(function(i){var t=c2.titip.filter(function(x){return x.p==i.dataset.laku})[0],q=Math.min(t.q,num(i.value));if(q){var p=by('prod',t.p);items.push({n:p.n,q:q,h:p.h,titip:1});t.q-=q}});
+   $$('[data-jual]').forEach(function(i){var q=num(i.value);if(q){var p=by('prod',i.dataset.jual);items.push({n:p.n,q:q,h:p.h})}});
+   $$('[data-titip]').forEach(function(i){var q=num(i.value);if(q){var ex=c2.titip.filter(function(x){return x.p==i.dataset.titip})[0];if(ex)ex.q+=q;else c2.titip.push({p:+i.dataset.titip,q:q});titip.push(q)}});
+   if(!items.length&&!titip.length)return alert('Isi jumlah jual, laku, atau titip.');
+   c2.titip=c2.titip.filter(function(t){return t.q>0});
+   var j={no:'NT-'+String(db.jual.length+1).padStart(4,'0'),t:Date.now(),sales:me,cust:c2.id,items:items,total:items.reduce(function(a,i){return a+i.q*i.h},0),up:false};
+   if(items.length)db.jual.push(j);R.forEach(function(r){if(r.cust===c2.id&&r.st==='belum')r.st='dikunjungi'});save();go('jual');if(items.length)nota(j);else alert('Barang titipan disimpan.')}}
+ else if(page==='peta'){v.innerHTML='<div class="map" id="map" style="height:62vh"></div><small>Biru: belum · Hijau: terkunjungi · Merah: batal</small>';peta($('#map'),R.map(function(r){return Object.assign({st:r.st},by('cust',r.cust))}))}
+ else if(page==='produk'){var e=arg?by('prod',arg):null;v.innerHTML='<form class="card" id="fp"><b>'+(e?'Edit produk':'Tambah produk baru')+'</b><input name="n" required placeholder="Nama produk" value="'+(e?esc(e.n):'')+'"><input name="h" required inputmode="numeric" placeholder="Harga" value="'+(e?e.h:'')+'"><button class="btn">Simpan</button></form>'+db.prod.map(function(p){return'<div class="card row"><div><b>'+esc(p.n)+'</b><small>'+rp(p.h)+'</small></div><button class="btn alt mini" data-go="produk" data-arg="'+p.id+'">Edit</button></div>'}).join('');
+  $('#fp').onsubmit=function(ev){ev.preventDefault();var n=this.n.value.trim(),h=num(this.h.value);if(e){e.n=n;e.h=h}else db.prod.push({id:nextId('prod'),n:n,h:h});save();go('produk')}}
+ else if(page==='pel'){var c3=arg?by('cust',arg):null;v.innerHTML='<form class="card" id="fc"><b>'+(c3?'Edit pelanggan':'Tambah pelanggan baru')+'</b><input name="n" required placeholder="Nama toko" value="'+(c3?esc(c3.n):'')+'"><input name="al" placeholder="Alamat" value="'+(c3?esc(c3.al):'')+'"><div class="two"><input name="lat" required placeholder="Latitude" value="'+(c3?c3.lat:'')+'"><input name="lng" required placeholder="Longitude" value="'+(c3?c3.lng:'')+'"></div><button type="button" class="btn alt" id="gps">📍 Ambil titik GPS saya</button><button class="btn">Simpan</button></form>'+db.cust.map(function(c){return'<div class="card row"><div style="flex:1"><b>'+esc(c.n)+'</b><small>'+esc(c.al)+'</small></div><button class="btn alt mini" data-go="pel" data-arg="'+c.id+'">Edit</button><button class="btn red mini" data-del="'+c.id+'">Hapus</button></div>'}).join('');
+  $('#gps').onclick=function(){var f=$('#fc');if(!navigator.geolocation)return alert('Perangkat ini tidak mendukung GPS.');navigator.geolocation.getCurrentPosition(function(p){f.lat.value=p.coords.latitude.toFixed(6);f.lng.value=p.coords.longitude.toFixed(6)},function(){alert('Lokasi tidak bisa diambil. Izinkan akses lokasi.')},{enableHighAccuracy:true,timeout:10000})};
+  $('#fc').onsubmit=function(ev){ev.preventDefault();var d={n:this.n.value.trim(),al:this.al.value.trim(),lat:parseFloat(this.lat.value),lng:parseFloat(this.lng.value)};if(!(Math.abs(d.lat)<=90&&Math.abs(d.lng)<=180))return alert('Titik GPS tidak valid.');if(c3)Object.assign(c3,d);else db.cust.push(Object.assign({id:nextId('cust'),titip:[]},d));save();go('pel')};
+  $$('[data-del]').forEach(function(b){b.onclick=function(){var id=+b.dataset.del;if(db.jual.some(function(j){return j.cust===id}))return alert('Pelanggan ini sudah punya penjualan, jadi tidak bisa dihapus.');if(confirm('Hapus pelanggan ini?')){db.cust=db.cust.filter(function(c){return c.id!==id});db.rute=db.rute.filter(function(r){return r.cust!==id});save();go('pel')}}})}
+ else if(page==='upload'){var pend=myJual().filter(function(j){return!j.up});v.innerHTML='<div class="card"><b>Kirim data ke Admin</b><small>'+pend.length+' penjualan belum diupload</small><small>'+R.filter(function(r){return r.st!=='belum'}).length+' kunjungan sudah diisi</small></div><button class="btn" id="up">⬆️ Upload sekarang</button>';
+  $('#up').onclick=function(){pend.forEach(function(j){j.up=true});db.kirim.push({t:Date.now(),sales:me,tgl:today(),jual:pend.length,total:pend.reduce(function(a,j){return a+j.total},0),kunjung:R.filter(function(r){return r.st==='dikunjungi'}).length,batal:R.filter(function(r){return r.st==='batal'}).length,rute:R.length});save();go('upload');alert('Data terkirim ke Admin.')}}
+ else{v.innerHTML='<form class="card"><b>Pengaturan printer</b><select><option>Printer thermal 58 mm</option><option>Printer thermal 80 mm</option></select><small>Di demo ini nota dicetak lewat menu cetak browser. Sambungan Bluetooth dikerjakan di versi Android.</small><button type="button" class="btn alt" onclick="print()">Tes cetak</button></form><button class="btn red" id="rs">Reset data contoh</button>';
+  $('#rs').onclick=function(){if(confirm('Kembalikan semua data contoh?')){db=seed();save();go('beranda')}}}}
+$('#who').onchange=function(){me=+this.value;go('beranda')};
+render();
+</script>
+</body>
+</html>
