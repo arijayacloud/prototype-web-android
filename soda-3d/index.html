@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CESS! — Soda Buah Dingin</title>
+<meta name="description" content="CESS!, soda buah dengan enam rasa. Pilih rasa, lihat kalengnya berputar, pesan lewat WhatsApp.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--c:#E8431F;--d:#8E1F0A;--pop:#E4FF3D;--ink:#17120F;--paper:#FFF8EC}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:500 16px/1.55 'Bricolage Grotesque',system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+nav{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .25s}
+nav.solid{background:var(--c)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:800;font-size:28px;letter-spacing:-.04em}
+.links{display:flex;gap:28px;align-items:center}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--pop);color:var(--ink);font-weight:800;white-space:nowrap;transition:transform .15s}
+.pill:hover{transform:translateY(-2px)}
+.pill.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.bg{background:var(--c);transition:background .5s;color:#fff}
+#hero{position:relative;min-height:100svh;padding-top:90px;display:flex;flex-direction:column;justify-content:space-between;touch-action:pan-y;cursor:grab;overflow:hidden}
+#hero h1{font-size:clamp(54px,13.5vw,190px);text-align:center;margin-top:1vh;user-select:none}
+.sticker{position:absolute;right:6%;top:18%;z-index:4;background:var(--pop);color:var(--ink);font-weight:800;padding:10px 18px;border-radius:99px;transform:rotate(-9deg);border:3px solid var(--ink)}
+.hfoot{width:100%;margin:auto auto 0;display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:92px;position:relative;z-index:4}
+.hfoot p{max-width:34ch;font-size:17px}.hfoot .row{margin-top:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.swatches button{width:46px;height:46px;border-radius:50%;border:3px solid #fff;transition:transform .15s}
+.swatches [aria-pressed=true]{transform:scale(1.22);border-color:var(--pop)}
+#stage{position:fixed;inset:0;z-index:3;pointer-events:none;transition:opacity .3s}
+#stage canvas{display:block}
+.tape{position:relative;z-index:5;background:var(--pop);color:var(--ink);transform:rotate(-2.5deg) scale(1.04);margin-block:-28px;overflow:hidden;white-space:nowrap;border-block:3px solid var(--ink)}
+.tape div{display:inline-block;animation:run 24s linear infinite;font-weight:800;text-transform:uppercase;padding:10px 0;font-size:20px}
+@keyframes run{to{transform:translateX(-50%)}}
+#cerita{min-height:90svh;display:flex;align-items:center;padding-block:110px}
+#cerita .txt{margin-left:auto;max-width:520px;position:relative;z-index:4}
+h2{font-size:clamp(40px,6.5vw,88px)}
+#cerita p{margin-top:18px;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.facts b{display:block;font-size:34px;font-weight:800;line-height:1}
+section.pad{padding-block:clamp(72px,10vw,130px)}
+#menu,#toko{position:relative;z-index:6;background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.card{border-radius:24px;padding:18px;color:#fff;text-align:left;display:flex;flex-direction:column;gap:8px;transition:transform .2s;border:3px solid var(--ink)}
+.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.card img{width:100%;height:260px;object-fit:contain;transition:transform .3s}.card:hover img{transform:scale(1.07) rotate(4deg)}
+.card h3{font-size:28px}
+.price{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.price span{background:#fff;color:var(--ink);border-radius:99px;padding:6px 14px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.box{border:3px solid var(--ink);border-radius:20px;padding:22px;background:#fff}
+.box h3{font-size:20px;margin-bottom:10px}
+footer{position:relative;z-index:6;padding-block:56px 100px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+.float{position:fixed;right:16px;bottom:16px;z-index:25;box-shadow:0 8px 24px #0004;border:3px solid var(--ink)}
+dialog{border:3px solid var(--ink);border-radius:24px;padding:0;width:min(760px,calc(100vw - 24px));margin:auto;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#000a}
+.dl{display:grid;grid-template-columns:1fr 1.2fr}
+.dl .pic{display:grid;place-items:center;padding:16px}.dl img{width:100%;max-height:380px;object-fit:contain}
+.dl .info{padding:26px;display:grid;gap:14px;align-content:start}
+.opt{display:flex;gap:8px;flex-wrap:wrap}
+.opt button{min-height:42px;padding:0 16px;border-radius:99px;border:2px solid var(--ink)}
+.opt [aria-pressed=true]{background:var(--ink);color:#fff}
+.qty{display:flex;align-items:center;gap:14px}.qty button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);font-size:22px}
+.fallback{position:absolute;left:50%;top:50%;width:150px;height:290px;margin:-145px 0 0 -75px;border-radius:24px;background:linear-gradient(90deg,#0004,#fff5 35%,#0003),var(--d);display:grid;place-items:center;font-size:44px;font-weight:800}
+@media(max-width:860px){.grid,.cols{grid-template-columns:1fr 1fr}.links a:not(.pill){display:none}
+.hfoot{flex-direction:column;align-items:stretch;text-align:center}.hfoot .row,.swatches{justify-content:center}.hfoot p{margin:auto}
+#hero h1{margin-top:44px}.sticker{top:76px!important;right:12px}.swatches button{width:40px;height:40px}.hfoot{padding-bottom:84px;gap:16px}#cerita{align-items:flex-end}#cerita .txt{margin:38svh 0 0;max-width:none}.sticker{top:13%;font-size:13px}}
+@media(max-width:560px){.grid,.cols,.dl{grid-template-columns:1fr}.card img{height:230px}.dl img{max-height:200px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tape div{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"><div class="wrap"><a class="logo" href="#hero">CESS!</a><div class="links"><a href="#cerita">Cerita</a><a href="#menu">Rasa</a><a href="#toko">Beli di mana</a><a class="pill" href="#menu">Pesan sekarang</a></div></div></nav>
+<div id="stage" aria-hidden="true"></div>
+
+<header id="hero" class="bg">
+  <h1>Haus?<br>Cess dulu!</h1>
+  <div class="sticker">Dingin paling enak</div>
+  <div class="wrap hfoot">
+    <div><p id="desc"></p><div class="row"><a class="pill" href="#menu">Lihat semua rasa</a><button type="button" class="pill line" id="next">Ganti rasa</button></div></div>
+    <div class="swatches" id="sw" role="group" aria-label="Pilih rasa"></div>
+  </div>
+</header>
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
+<section id="cerita" class="bg"><div class="wrap" style="width:100%"><div class="txt">
+  <h2>Buka,<br>bunyinya<br>cess.</h2>
+  <p>Soda buah yang ringan, gelembungnya rapat, dan paling enak diminum saat kalengnya masih berembun.</p>
+  <div class="facts"><div><b>6</b>rasa buah</div><div><b>330</b>ml per kaleng</div><div><b>4°C</b>suhu saji</div></div>
+</div></div></section>
+
+<main id="menu" class="pad"><div class="wrap"><h2>Pilih rasamu</h2><div class="grid" id="grid"></div></div></main>
+
+<section id="toko" class="pad" style="padding-top:0"><div class="wrap"><h2>Beli di mana</h2>
+  <div class="cols">
+    <div class="box"><h3>Antar ke rumah</h3><p>Pesan lewat WhatsApp, minimal 6 kaleng. Rasa boleh dicampur.</p></div>
+    <div class="box"><h3>Warung &amp; kafe</h3><p>Ingin menjual CESS!? Tanyakan harga grosir per karton isi 24.</p></div>
+    <div class="box"><h3>Acara</h3><p>Booth soda dingin untuk bazar, ulang tahun, dan acara kantor.</p></div>
+  </div></div></section>
+
+<footer class="bg"><div class="wrap"><div><h2>Haus?</h2><p style="margin-top:10px">Contoh desain website. Merek, harga, dan rasa bersifat fiktif.</p></div><a class="pill" target="_blank" rel="noopener" href="https://wa.me/6281515829443?text=Halo%2C%20saya%20mau%20tanya%20soda%20CESS!">Chat WhatsApp</a></div></footer>
+<a class="pill float" href="#menu">Pesan</a>
+
+<dialog id="dlg" aria-labelledby="dn"><div class="dl"><div class="pic bg" id="dp"><img id="di" alt=""></div><div class="info">
+  <h2 id="dn" style="font-size:40px"></h2><p id="dd"></p>
+  <div class="opt" id="size" role="group" aria-label="Ukuran paket"></div>
+  <div class="qty"><button type="button" data-q="-1" aria-label="Kurangi">−</button><b id="q">1</b><button type="button" data-q="1" aria-label="Tambah">+</button></div>
+  <h3 id="total" style="font-size:30px"></h3>
+  <div class="row"><a class="pill" id="order" target="_blank" rel="noopener">Pesan lewat WhatsApp</a><button type="button" class="pill line" id="close">Tutup</button></div>
+</div></div></dialog>
+
+<script>
+var F=[
+ {n:'Jeruk Peras',s:'JERUK',c:'#E8431F',d:'#8E1F0A',f:'#FFB020',h:8000,t:'Manis asam jeruk, segar sejak tegukan pertama.'},
+ {n:'Melon Hijau',s:'MELON',c:'#0E8A55',d:'#064A2E',f:'#B7F05A',h:8000,t:'Wangi melon yang lembut dengan soda yang ringan.'},
+ {n:'Anggur Ungu',s:'ANGGUR',c:'#6A2FC4',d:'#37146E',f:'#C99BFF',h:8000,t:'Anggur pekat, rasa favorit untuk teman nonton.'},
+ {n:'Stroberi Susu',s:'STROBERI',c:'#E0356E',d:'#861239',f:'#FFC2D4',h:9000,t:'Stroberi dengan sentuhan susu, creamy tapi tetap menggigit.'},
+ {n:'Biru Laut',s:'BLUE',c:'#1668D8',d:'#0A3575',f:'#8FE3FF',h:9000,t:'Rasa buah tropis warna biru yang bikin penasaran.'},
+ {n:'Kola Klasik',s:'KOLA',c:'#7A1712',d:'#33100C',f:'#E8B06A',h:8000,t:'Kola yang tegas, paling pas dengan es batu.'}];
+var SIZE=[['1 kaleng',1,1],['Paket 6',6,.92],['Karton 24',24,.85]],cur=0,sel=0,size=1,qty=1,thumbs=[];
+var $=function(s){return document.querySelector(s)};
+function rp(n){return'Rp'+Math.round(n).toLocaleString('id-ID')}
+function setFlavor(i){cur=i;var f=F[i];document.documentElement.style.setProperty('--c',f.c);document.documentElement.style.setProperty('--d',f.d);
+ $('#desc').innerHTML='<b style="font-size:24px">'+f.n+'</b><br>'+f.t;Array.prototype.forEach.call($('#sw').children,function(b,j){b.setAttribute('aria-pressed',i===j)});window.onFlavor&&window.onFlavor(i)}
+F.forEach(function(f,i){var b=document.createElement('button');b.type='button';b.style.background=f.f;b.setAttribute('aria-label',f.n);b.onclick=function(){setFlavor(i)};$('#sw').appendChild(b)});
+$('#next').onclick=function(){setFlavor((cur+1)%F.length)};
+var t=F.map(function(f){return f.n}).join(' ✦ ')+' ✦ ';$('#tape').textContent=t+t+t+t;
+function cards(){$('#grid').innerHTML=F.map(function(f,i){return'<button type="button" class="card" data-i="'+i+'" style="background:'+f.c+'">'+(thumbs[i]?'<img src="'+thumbs[i]+'" alt="Kaleng rasa '+f.n+'">':'')+'<h3>'+f.n+'</h3><p>'+f.t+'</p><div class="price"><span>'+rp(f.h)+'</span>Detail →</div></button>'}).join('')}
+function total(){var f=F[sel],s=SIZE[size],n=f.h*s[1]*s[2]*qty;$('#q').textContent=qty;$('#total').textContent=rp(n);
+ Array.prototype.forEach.call($('#size').children,function(b,j){b.setAttribute('aria-pressed',size===j)});
+ $('#order').href='https://wa.me/6281515829443?text='+encodeURIComponent('Halo, saya mau pesan CESS! '+f.n+', '+qty+' x '+s[0]+' (total '+rp(n)+').')}
+SIZE.forEach(function(s,j){var b=document.createElement('button');b.type='button';b.textContent=s[0];b.onclick=function(){size=j;total()};$('#size').appendChild(b)});
+$('#grid').onclick=function(e){var c=e.target.closest('.card');if(!c)return;sel=+c.dataset.i;size=0;qty=1;var f=F[sel];
+ $('#dn').textContent=f.n;$('#dd').textContent=f.t;$('#dp').style.background=f.c;$('#di').src=thumbs[sel]||'';$('#di').alt='Kaleng rasa '+f.n;total();$('#dlg').showModal()};
+$('#dlg').onclick=function(e){if(e.target===$('#dlg')||e.target.id==='close')$('#dlg').close();var q=e.target.dataset.q;if(q){qty=Math.max(1,Math.min(99,qty+ +q));total()}};
+addEventListener('scroll',function(){$('#nav').classList.toggle('solid',scrollY>40)},{passive:true});
+cards();setFlavor(0);
+</script>
+
+<script type="module">
+const stage=document.getElementById('stage');
+function fallback(){if(!document.querySelector('.fallback')){const d=document.createElement('div');d.className='fallback';d.textContent='CESS!';document.getElementById('hero').appendChild(d)}}
+try{
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const {RoomEnvironment}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm');
+await document.fonts.load("800 100px 'Bricolage Grotesque'").catch(()=>{});
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.toneMapping=THREE.ACESFilmicToneMapping;stage.appendChild(R.domElement);
+const env=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;
+const scene=new THREE.Scene();scene.environment=env;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.z=11;
+const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(3,4,5);scene.add(key);
+
+/* label kaleng digambar di canvas, satu per rasa */
+function label(f){const c=document.createElement('canvas');c.width=1024;c.height=640;const x=c.getContext('2d');
+ x.fillStyle=f.c;x.fillRect(0,0,1024,640);
+ for(let i=0;i<70;i++){x.fillStyle=i%3?f.d:f.f;x.globalAlpha=.35;x.beginPath();x.arc((i*211)%1024,(i*137)%640,6+(i*29)%26,0,7);x.fill()}
+ x.globalAlpha=1;x.textAlign='center';
+ for(const o of [0,512]){const m=256+o;
+  x.fillStyle=f.f;x.beginPath();x.arc(m,400,112,0,7);x.fill();x.strokeStyle='#fff';x.lineWidth=10;x.stroke();
+  x.beginPath();for(let a=0;a<8;a++){x.moveTo(m,400);x.lineTo(m+Math.cos(a*.785)*100,400+Math.sin(a*.785)*100)}x.lineWidth=5;x.stroke();
+  x.fillStyle='#fff';x.font="800 132px 'Bricolage Grotesque',sans-serif";x.fillText('CESS!',m,210,350);
+  x.fillStyle='#E4FF3D';x.font="800 60px 'Bricolage Grotesque',sans-serif";x.fillText(f.s,m,590,320)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+const labels=F.map(label);
+const can=new THREE.Group();
+const body=new THREE.MeshStandardMaterial({map:labels[0],metalness:.45,roughness:.32});
+can.add(new THREE.Mesh(new THREE.CylinderGeometry(1,1,2.9,96,1,true),body));
+const alu=new THREE.MeshStandardMaterial({color:0xd9dde2,metalness:1,roughness:.22});
+const lathe=p=>new THREE.Mesh(new THREE.LatheGeometry(p.map(a=>new THREE.Vector2(a[0],a[1])),96),alu);
+can.add(lathe([[1,1.45],[.97,1.54],[.86,1.68],[.84,1.74],[.87,1.76],[.83,1.79],[.78,1.73],[0,1.72]]));
+can.add(lathe([[0,-1.55],[.55,-1.6],[.78,-1.72],[.88,-1.68],[1,-1.45]]));
+const tab=new THREE.Mesh(new THREE.TorusGeometry(.17,.05,12,32),alu);tab.rotation.x=-Math.PI/2;tab.scale.y=1.5;tab.position.set(0,1.75,.2);can.add(tab);
+/* embun */
+const drop=new THREE.InstancedMesh(new THREE.SphereGeometry(1,10,10),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.45,roughness:.02,metalness:0,clearcoat:1}),260);
+const o=new THREE.Object3D();let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<260;i++){const a=rnd()*6.283,s=.008+rnd()*rnd()*.045;o.position.set(Math.sin(a)*1.004,rnd()*2.8-1.4,Math.cos(a)*1.004);o.rotation.y=a;o.scale.set(s,s*1.25,s*.5);o.updateMatrix();drop.setMatrixAt(i,o.matrix)}
+can.add(drop);scene.add(can);
+/* gelembung */
+const N=90,bub=new THREE.InstancedMesh(new THREE.SphereGeometry(1,12,12),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.28,roughness:.05,clearcoat:1}),N);
+const B=[...Array(N)].map(()=>({x:rnd()*14-7,y:rnd()*10-5,z:rnd()*5-3.5,s:.03+rnd()*rnd()*.2,v:.3+rnd()*.9}));scene.add(bub);
+
+/* gambar kartu menu dari kaleng yang sama */
+function shots(){R.setPixelRatio(1);R.setSize(420,560);cam.aspect=.75;cam.updateProjectionMatrix();bub.visible=false;
+ can.position.set(0,0,0);can.scale.setScalar(1.35);can.rotation.set(.08,-1.57,-.12);
+ labels.forEach((l,i)=>{body.map=l;R.render(scene,cam);thumbs[i]=R.domElement.toDataURL('image/png')});bub.visible=true;body.map=labels[cur];cards()}
+shots();
+let W,H,drag=0,vel=0,px=null,spin=0,kick=0;
+function size(){W=innerWidth;H=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+window.onFlavor=i=>{body.map=labels[i];kick=6.283};
+const hero=document.getElementById('hero'),story=document.getElementById('cerita'),menu=document.getElementById('menu');
+hero.addEventListener('pointerdown',e=>{if(!e.target.closest('a,button'))px=e.clientX});
+addEventListener('pointermove',e=>{if(px!==null){vel=(e.clientX-px)*.012;drag+=vel;px=e.clientX}});
+addEventListener('pointerup',()=>px=null);addEventListener('pointercancel',()=>px=null);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+let last=performance.now();
+R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+ const end=menu.getBoundingClientRect().top;stage.style.opacity=end<H*.25?0:1;if(end<0)return;
+ const p=ease(Math.max(0,Math.min(1,scrollY/Math.max(1,story.offsetTop)))),m=W<860;
+ const half=Math.tan(15*Math.PI/180)*cam.position.z,wide=half*cam.aspect;
+ if(!calm){spin+=dt*.5}if(px===null){drag+=vel;vel*=.94}kick*=Math.pow(.02,dt);
+ const out=Math.max(0,scrollY-story.offsetTop)/H*half*2;
+ can.position.set(mix(0,m?0:-wide*.45,p),mix(m?.4:-.25,m?1.05:0,p)+out+(calm?0:Math.sin(now/900)*.08),0);
+ can.scale.setScalar(m?Math.min(mix(.55,.9,p),wide/2.1):mix(.74,1.15,p));
+ can.rotation.set(.08,-1.57+spin+drag-kick+p*6.283,mix(-.2,.22,p));
+ B.forEach((b,i)=>{if(!calm){b.y+=b.v*dt;if(b.y>5)b.y=-5}o.position.set(b.x+Math.sin(now/700+i)*.08,b.y,b.z);o.rotation.set(0,0,0);o.scale.setScalar(b.s);o.updateMatrix();bub.setMatrixAt(i,o.matrix)});bub.instanceMatrix.needsUpdate=true;
+ R.render(scene,cam)});
+document.body.dataset.ready='3d';
+}catch(e){console.error(e);fallback()}
+</script>
+</body>
+</html>
