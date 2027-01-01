@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jago Semar — Jagoan Generasi Sehat Melawan Cacar</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1266d6;--deep:#0b3a8c;--sky:#aee0ff;--green:#16a34a;--red:#dc2f2f;--gold:#ffc928}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{font:600 16px/1.35 'Baloo 2',system-ui,sans-serif;color:var(--deep);background:linear-gradient(#8fd0ff,#dff3ff 60%,#bfe58a);min-height:100vh;padding:12px}
+#app{max-width:560px;margin:0 auto;display:grid;gap:12px}
+img{max-width:100%;display:block}
+.card{background:#fff;border:3px solid #9bd0ff;border-radius:18px;overflow:hidden;box-shadow:0 8px 20px #0b3a8c22}
+.head{display:flex;align-items:center;gap:10px;background:linear-gradient(#2b8cf5,#0f5cc4);color:#fff;padding:8px 10px}
+.head h1,.head h2{font-size:21px;font-weight:800;flex:1;line-height:1.2}
+.body{padding:12px;display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.btn{background:linear-gradient(#2f92fa,#0d58c2);color:#fff;border-radius:99px;min-height:48px;padding:0 18px;font-weight:800;font-size:17px;box-shadow:0 3px 0 #093f8c}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn.gold{background:linear-gradient(#ffd54a,#f5a900);color:#5a3500;box-shadow:0 3px 0 #b27900}
+.back{background:#fff;color:var(--blue);border-radius:99px;min-height:38px;padding:0 14px;font-weight:800}
+.hot{position:relative}.hot>button{position:absolute;border-radius:99px}.hot>button:hover{background:#ffffff30}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b3a8c;color:#fff;border-radius:12px;padding:6px 12px;font-weight:800;white-space:nowrap}
+.hearts{color:#ff5a6e;font-size:20px;letter-spacing:2px}
+.say{background:#eef7ff;border:2px solid #9bd0ff;border-radius:14px;padding:10px 12px;text-align:center;min-height:62px;display:grid;place-items:center}
+.pad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.round{aspect-ratio:1;max-height:72px;justify-self:center;width:72px;border-radius:50%;background:linear-gradient(#3a9bff,#0d58c2);color:#fff;font-size:30px;border:3px solid #fff;box-shadow:0 4px 10px #0b3a8c55;touch-action:none;user-select:none;position:relative}
+.round small{position:absolute;right:-4px;top:-4px;background:var(--gold);color:#5a3500;border-radius:99px;font-size:13px;min-width:22px;line-height:22px}
+canvas{display:block;width:100%;border-radius:12px;touch-action:none}
+.levels{display:grid;gap:10px}
+.lv{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:#eef7ff;border:2px solid #9bd0ff;border-radius:14px;padding:10px 12px}
+.lv b{background:var(--blue);color:#fff;border-radius:10px;padding:6px 10px;white-space:nowrap}.lv span{font-size:13px;display:block;color:#456}
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;font-size:12px}.chars img{height:84px;width:100%;object-fit:contain}.chars b{display:block;font-size:14px}
+details{background:#eef7ff;border:2px solid #9bd0ff;border-radius:12px;padding:10px 12px}summary{font-weight:800;cursor:pointer}
+details ul{padding-left:20px;margin-top:6px;font-weight:600;font-size:15px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid #9bd0ff;border-radius:99px;padding:10px 16px}
+.opt.ok{background:var(--green);border-color:var(--green);color:#fff}.opt.no{background:var(--red);border-color:var(--red);color:#fff}
+.bubble{display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:center}
+.food{height:130px;margin:0 auto;object-fit:contain}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.yes{background:var(--green);box-shadow:0 3px 0 #0d6b30}.nope{background:var(--red);box-shadow:0 3px 0 #8f1c1c}
+.prize{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;font-size:18px;font-weight:800}
+.prize div{border:2px solid #9bd0ff;border-radius:14px;padding:12px}.prize i{display:block;font-style:normal;font-size:44px;line-height:1.2}
+.center{text-align:center}
+footer{text-align:center;font-size:13px;color:#14532d;padding-bottom:8px}
+label.sw{display:flex;justify-content:space-between;align-items:center;background:#eef7ff;border-radius:12px;padding:10px 12px}label.sw input{width:24px;height:24px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+var IMG='img/',app=document.getElementById('app'),KEY='jago-semar-v1';
+var S={poin:0,done:{},suara:true,narasi:true};
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var timers=[],raf=0,keyHandler=null;
+function stop(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);keyHandler=null;if(window.speechSynthesis)speechSynthesis.cancel()}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function say(t){if(S.narasi&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u)}}
+var ac;function beep(ok){if(!S.suara)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain();o.frequency.value=ok?880:180;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();if(ok)o.frequency.setValueAtTime(1320,ac.currentTime+.08);o.stop(ac.currentTime+.18)}catch(e){}}
+var $=function(s){return app.querySelector(s)},all=function(s){return[].slice.call(app.querySelectorAll(s))};
+var hearts=function(n){return'♥'.repeat(Math.max(0,n))+'<span style="opacity:.25">'+'♥'.repeat(3-Math.max(0,n))+'</span>'};
+var shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t}return a};
+function card(title,body,back){return'<section class="card"><div class="head">'+(back===false?'':'<button class="back" data-go="'+(back||'home')+'">‹ Kembali</button>')+'<h2>'+title+'</h2></div><div class="body">'+body+'</div></section>'}
+function go(name){stop();location.hash=name==='home'?'':name;app.innerHTML='';(SCREEN[name]||SCREEN.home)();scrollTo(0,0)}
+app.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){beep(true);go(b.dataset.go)}});
+document.addEventListener('keydown',function(e){if(keyHandler)keyHandler(e,true)});
+document.addEventListener('keyup',function(e){if(keyHandler)keyHandler(e,false)});
+
+function finish(id,title,next){stop();var first=!S.done[id];if(first){S.done[id]=true;S.poin+=50;save()}
+ app.innerHTML=card('Reward & Poin','<img src="'+IMG+'reward.jpg" alt="Jago Semar bersorak" style="width:100%;border-radius:12px"><h1 class="center">'+title+'</h1><p class="center">'+(first?'Kamu mendapatkan':'Poin level ini sudah kamu dapat sebelumnya')+'</p><div class="prize"><div><i>⭐</i>+50 Poin</div><div><i>🛡️</i>Lencana Sehat</div></div><p class="center">Total poinmu: <b>'+S.poin+'</b></p>'+(next?'<button class="btn gold" data-go="'+next[0]+'">'+next[1]+'</button>':'')+'<button class="btn" data-go="home">Menu utama</button>');
+ beep(true);say(title+' Hebat!')}
+function fail(msg,again){stop();app.innerHTML=card('Coba lagi ya','<img src="'+IMG+'semar.png" alt="" style="height:150px;margin:auto"><p class="say">'+msg+'</p><button class="btn gold" data-go="'+again+'">Main lagi</button>');say(msg)}
+
+var SCREEN={};
+SCREEN.home=function(){
+ var B=[['Mulai','l1',13.3,14.5],['Pilih Level','pilih',29.5,12.7],['Materi Edukasi','materi',43.7,12.7],['Kuis','kuis',58.4,13.9],['Pengaturan','atur',74.1,13.9]];
+ app.innerHTML='<div class="card"><img src="'+IMG+'banner.jpg" alt="Jago Semar, Jagoan Generasi Sehat Melawan Cacar"></div><div class="card hot"><img src="'+IMG+'menu.jpg" alt="Menu utama Jago Semar">'+B.map(function(b){return'<button data-go="'+b[1]+'" aria-label="'+b[0]+'" style="left:54.5%;width:43%;top:'+b[2]+'%;height:'+b[3]+'%"></button>'}).join('')+'</div><div class="two"><button class="btn gold" data-go="makan">Mini Game Makan Sehat</button><button class="btn" data-go="karakter">Karakter</button></div><div class="hud"><span>⭐ '+S.poin+' Poin</span><span>🛡️ '+Object.keys(S.done).length+' Lencana</span></div><div class="card"><img src="'+IMG+'tamat.jpg" alt="Kulit sehat, aktif bermain, bebas dari cacar" style="margin:auto;width:62%"></div>'};
+SCREEN.pilih=function(){var L=[['l1','Level 1','Kenali Cacar Air!','Fase Penularan'],['l2','Level 2','Jangan Disebarkan!','Fase Gejala & Perawatan'],['l3','Level 3','Bentengi Diri!','Fase Pencegahan']];
+ app.innerHTML=card('Pilih Level','<div class="levels">'+L.map(function(l){return'<button class="lv" data-go="'+l[0]+'"><b>'+l[1]+'</b><div>'+l[2]+'<span>'+l[3]+'</span></div><div>'+(S.done[l[0]]?'⭐':'▶')+'</div></button>'}).join('')+'</div>')};
+SCREEN.karakter=function(){var C=[['semar','Jago Semar','Pahlawan cilik yang cerdas, berani, dan peduli kesehatan.'],['rian','Rian','Sahabat Jago Semar, rajin, aktif, dan selalu menjaga kebersihan.'],['rara','Rara','Sahabat Jago Semar, cerdas, ceria, dan peduli teman.'],['virus','Virus Varicella','Penyebab cacar air yang harus dikalahkan!']];
+ app.innerHTML=card('Karakter Utama','<div class="chars">'+C.map(function(c){return'<div><img src="'+IMG+c[0]+'.png" alt=""><b>'+c[1]+'</b>'+c[2]+'</div>'}).join('')+'</div>')};
+SCREEN.materi=function(){var M=[['Apa itu cacar air?',['Penyakit menular yang disebabkan virus Varicella-zoster.','Paling sering menyerang anak-anak.']],
+ ['Bagaimana menular?',['Lewat percikan batuk, bersin, dan udara.','Lewat sentuhan pada cairan lenting.','Sudah bisa menular 1–2 hari sebelum ruam muncul sampai semua lenting mengering.']],
+ ['Gejalanya',['Demam, lesu, dan nafsu makan turun.','Bintik merah gatal yang berubah menjadi lenting berisi air.']],
+ ['Perawatan di rumah',['Istirahat di rumah, jangan sekolah dulu.','Jangan menggaruk, potong kuku tetap pendek.','Mandi air sejuk dan jaga kulit tetap bersih.','Banyak minum dan makan bergizi.','Obat demam sesuai anjuran dokter. Anak tidak boleh diberi aspirin.']],
+ ['Kapan ke dokter?',['Demam tinggi atau tidak turun.','Sesak napas, sangat lemas, atau kejang.','Lenting bernanah, bengkak, atau sangat nyeri.']],
+ ['Pencegahan',['Vaksinasi varicella.','Cuci tangan dengan sabun.','Tidak berbagi handuk dan alat makan.','Terapkan Perilaku Hidup Bersih dan Sehat (PHBS).']]];
+ app.innerHTML=card('Materi Edukasi',M.map(function(m,i){return'<details'+(i?'':' open')+'><summary>'+m[0]+'</summary><ul>'+m[1].map(function(x){return'<li>'+x+'</li>'}).join('')+'</ul></details>'}).join(''))};
+SCREEN.atur=function(){app.innerHTML=card('Pengaturan','<label class="sw">Efek suara<input type="checkbox" id="su"'+(S.suara?' checked':'')+'></label><label class="sw">Narasi suara<input type="checkbox" id="na"'+(S.narasi?' checked':'')+'></label><button class="btn nope" id="rs">Hapus poin dan lencana</button>');
+ $('#su').onchange=function(){S.suara=this.checked;save()};$('#na').onchange=function(){S.narasi=this.checked;save();if(S.narasi)say('Narasi aktif')};
+ $('#rs').onclick=function(){if(confirm('Hapus semua poin dan lencana?')){S.poin=0;S.done={};save();go('home')}}};
+
+function load(n){var i=new Image();i.src=IMG+n+'.png';return i}
+var SP={semar:load('semar'),virus:load('virus'),rian:load('rian')};
+function draw(x,img,cx,cy,h){if(!img.naturalWidth)return;var w=h*img.naturalWidth/img.naturalHeight;x.drawImage(img,cx-w/2,cy-h/2,w,h)}
+
+/* Level 1: hindari virus, kumpulkan perisai */
+SCREEN.l1=function(){
+ app.innerHTML=card('Level 1 · Kenali Cacar Air!','<div class="hud"><span class="hearts" id="hp"></span><span>🛡️ <span id="got">0</span>/6</span><button class="back" id="pause">⏸</button></div><canvas id="cv" width="600" height="520" aria-label="Arena Level 1"></canvas><p class="say" id="msg">Kumpulkan 6 perisai sehat. Jangan sampai tersentuh virus!</p><div class="pad"><button class="round" id="bl" aria-label="Ke kiri">←</button><button class="round" id="br" aria-label="Ke kanan">→</button><button class="round" id="bs" aria-label="Pakai perisai">🛡️<small id="ns">1</small></button><button class="round" id="bh" aria-label="Cuci tangan">🖐️<small id="nh">2</small></button></div>','pilih');
+ say('Kumpulkan perisai sehat. Jangan sampai tersentuh virus.');
+ var x=$('#cv').getContext('2d'),me=300,dir=0,hp=3,got=0,shield=1,wash=2,guard=0,items=[],next=0,last=0,paused=false,safe=0;
+ var FACT=['Cacar air menular lewat batuk dan bersin.','Cairan lenting juga bisa menularkan.','Istirahat di rumah supaya teman tidak tertular.','Cuci tangan pakai sabun ya!','Jangan berbagi handuk.','Vaksin membantu mencegah cacar air.'];
+ function ui(){$('#hp').innerHTML=hearts(hp);$('#got').textContent=got;$('#ns').textContent=shield;$('#nh').textContent=wash}
+ function useShield(){if(shield&&guard<=0){shield--;guard=5;beep(true);ui()}}
+ function useWash(){if(wash){wash--;items=items.filter(function(i){return i.s});beep(true);$('#msg').textContent='Tangan bersih! Virus hilang.';ui()}}
+ function hold(id,d){var b=$(id);b.onpointerdown=function(e){e.preventDefault();dir=d;me+=d*30};b.onpointerup=b.onpointerleave=b.onpointercancel=function(){dir=0};b.onclick=function(e){if(!e.detail)me+=d*60}}
+ hold('#bl',-1);hold('#br',1);$('#bs').onclick=useShield;$('#bh').onclick=useWash;
+ $('#pause').onclick=function(){paused=!paused;this.textContent=paused?'▶':'⏸'};
+ keyHandler=function(e,down){var k=e.key;if(k==='ArrowLeft'||k==='ArrowRight'){e.preventDefault();dir=down?(k==='ArrowLeft'?-1:1):0}if(down&&k==='ArrowUp')useShield();if(down&&k==='ArrowDown')useWash()};
+ function bg(){var g=x.createLinearGradient(0,0,0,520);g.addColorStop(0,'#cfeaff');g.addColorStop(1,'#eaf6ff');x.fillStyle=g;x.fillRect(0,0,600,520);
+  x.fillStyle='#b7d9f5';x.fillRect(0,0,120,330);x.fillRect(480,0,120,330);x.fillStyle='#7fb6e8';x.fillRect(20,90,80,240);x.fillRect(500,90,80,240);
+  x.fillStyle='#fff';x.fillRect(215,70,170,210);x.fillStyle='#9fd0ff';x.fillRect(232,95,62,120);x.fillRect(306,95,62,120);
+  x.fillStyle='#1266d6';x.fillRect(420,110,130,40);x.fillStyle='#fff';x.font="800 24px 'Baloo 2',sans-serif";x.textAlign='center';x.fillText('KELAS 5A',485,138);
+  x.fillStyle='#dcecf8';x.beginPath();x.moveTo(120,330);x.lineTo(480,330);x.lineTo(600,520);x.lineTo(0,520);x.fill();
+  x.strokeStyle='#b9d5ea';x.lineWidth=2;for(var i=0;i<=6;i++){x.beginPath();x.moveTo(120+i*60,330);x.lineTo(i*100,520);x.stroke()}
+  draw(x,SP.rian,70,390,120)}
+ function frame(t){raf=requestAnimationFrame(frame);var dt=Math.min(.05,(t-(last||t))/1000);last=t;if(paused)return;
+  me=Math.max(55,Math.min(545,me+dir*360*dt));guard-=dt;safe-=dt;next-=dt;
+  if(next<=0){var s=Math.random()<.3;items.push({x:60+Math.random()*480,y:-40,v:150+Math.random()*90+got*8,s:s});next=.65}
+  items.forEach(function(i){i.y+=i.v*dt;if(Math.abs(i.x-me)<55&&Math.abs(i.y-430)<60){if(i.s){got++;i.dead=1;beep(true);$('#msg').textContent=FACT[(got-1)%6];say(FACT[(got-1)%6])}else if(guard>0){i.dead=1}else if(safe<=0){hp--;safe=1;i.dead=1;beep(false)}ui()}});
+  items=items.filter(function(i){return!i.dead&&i.y<560});
+  bg();items.forEach(function(i){if(i.s){x.font='48px sans-serif';x.textAlign='center';x.fillText('🛡️',i.x,i.y+16)}else draw(x,SP.virus,i.x,i.y,66)});
+  if(guard>0){x.fillStyle='#3aa0ff44';x.strokeStyle='#1e8bff';x.lineWidth=4;x.beginPath();x.arc(me,430,80,0,7);x.fill();x.stroke()}
+  x.globalAlpha=safe>0&&(t/90|0)%2?.35:1;draw(x,SP.semar,me,430,130);x.globalAlpha=1;
+  if(got>=6)finish('l1','Level 1 Selesai!',['l2','Lanjut Level 2']);else if(hp<=0)fail('Virusnya terlalu dekat. Pakai perisai atau cuci tangan, lalu coba lagi.','l1')}
+ ui();raf=requestAnimationFrame(frame)};
+
+/* Level 2: rawat Rian */
+SCREEN.l2=function(){
+ var Q=shuffle([['Rian lapar. Pilih makanan yang hangat dan lembut.',['sup']],['Rian haus. Beri yang mana?',['air']],['Rian perlu vitamin.',['apel','pisang']],['Rian demam. Beri obat sesuai anjuran dokter.',['obat']],['Bentolnya gatal dan Rian ingin menggaruk. Katakan TIDAK!',['tolak']],['Badan Rian masih panas. Supaya tidak kekurangan cairan?',['air']]]),i=0,hp=3;
+ var H=[['sup','Sup hangat',6,75,18,21],['apel','Apel',25.5,75,13,21],['pisang','Pisang',39,75,16,21],['air','Air putih',57.5,75,13,21],['obat','Obat',72,75,12,21],['tolak','Tidak, jangan digaruk',85,75,12,21],['garuk','Garuk',70,17,29,31]];
+ app.innerHTML=card('Level 2 · Jangan Disebarkan!','<div class="hud"><span class="hearts" id="hp"></span><span>Langkah <span id="st">1</span>/6</span></div><p class="say" id="msg"></p><div class="hot" style="border-radius:12px;overflow:hidden"><img src="'+IMG+'rawat.jpg" alt="Rian sakit di tempat tidur ditemani Jago Semar">'+H.map(function(h){return'<button data-a="'+h[0]+'" aria-label="'+h[1]+'" title="'+h[1]+'" style="left:'+h[2]+'%;top:'+h[3]+'%;width:'+h[4]+'%;height:'+h[5]+'%;border-radius:12px"></button>'}).join('')+'</div><p class="center" style="font-size:13px">Ketuk benda di gambar untuk merawat Rian.</p>','pilih');
+ function ask(){$('#hp').innerHTML=hearts(hp);$('#st').textContent=i+1;$('#msg').textContent=Q[i][0];say(Q[i][0])}
+ all('[data-a]').forEach(function(b){b.onclick=function(){var a=b.dataset.a;if(Q[i][1].indexOf(a)>-1){beep(true);i++;if(i>=Q.length)return finish('l2','Level 2 Selesai!',['l3','Lanjut Level 3']);ask()}else{beep(false);hp--;$('#hp').innerHTML=hearts(hp);var m=a==='garuk'?'Jangan digaruk! Bisa luka dan meninggalkan bekas.':'Belum tepat, coba pilih yang lain.';$('#msg').textContent=m;say(m);if(hp<=0)fail('Rian belum pulih. Ingat: jangan menggaruk, banyak minum, dan istirahat.','l2')}}});
+ ask()};
+
+/* Level 3: labirin menuju vaksin */
+var MAP=['###########','#.....#..V#','###.#.#.#.#','#...#...#.#','#.#####.#.#','#.#..V..#.#','#.#.###.#.#','#...#.....#','###.#.###.#','#S....#V..#','###########'];
+SCREEN.l3=function(){
+ app.innerHTML=card('Level 3 · Bentengi Diri!','<div class="hud"><span class="hearts" id="hp"></span><span>Cari suntikan vaksin 💉</span></div><canvas id="cv" width="550" height="550" aria-label="Labirin Level 3"></canvas><div class="pad"><button class="round" data-d="-1,0" aria-label="Kiri">←</button><button class="round" data-d="0,-1" aria-label="Atas">↑</button><button class="round" data-d="0,1" aria-label="Bawah">↓</button><button class="round" data-d="1,0" aria-label="Kanan">→</button></div>','pilih');
+ say('Lewati labirin dan ambil vaksin. Hindari virus.');
+ var x=$('#cv').getContext('2d'),C=50,me={x:1,y:9},goal={x:9,y:1},hp=3,vir=[],tick=0;
+ MAP.forEach(function(r,y){r.split('').forEach(function(c,xx){if(c==='V')vir.push({x:xx,y:y,d:[1,0]})})});
+ /* virus di tujuan dipindah supaya vaksin bisa diambil */
+ vir[0].x=7;vir[0].y=3;
+ var open=function(a,b){return MAP[b]&&MAP[b][a]&&MAP[b][a]!=='#'};
+ function hit(){vir.forEach(function(v){if(v.x===me.x&&v.y===me.y){hp--;beep(false);me={x:1,y:9}}});$('#hp').innerHTML=hearts(hp);if(hp<=0)fail('Virus menghalangi jalan. Tunggu virusnya lewat, lalu maju.','l3')}
+ function move(dx,dy){if(hp<=0||!open(me.x+dx,me.y+dy))return;me.x+=dx;me.y+=dy;if(me.x===goal.x&&me.y===goal.y)return finish('l3','Level 3 Selesai!',['kuis','Lanjut ke Kuis']);hit();paint()}
+ function step(){vir.forEach(function(v){var D=[[1,0],[-1,0],[0,1],[0,-1]].filter(function(d){return open(v.x+d[0],v.y+d[1])});var back=function(d){return d[0]===-v.d[0]&&d[1]===-v.d[1]};var f=D.filter(function(d){return!back(d)});var d=(f.length?f:D)[Math.random()*(f.length?f:D).length|0];v.d=d;v.x+=d[0];v.y+=d[1]});hit();if(hp>0){paint();later(step,850)}}
+ function paint(){MAP.forEach(function(r,y){r.split('').forEach(function(c,a){x.fillStyle=c==='#'?'#63b94a':'#dfe6ea';x.fillRect(a*C,y*C,C,C);if(c==='#'){x.fillStyle='#2f8f3a';x.beginPath();x.arc(a*C+25,y*C+25,19,0,7);x.fill();x.fillStyle='#4fae4a';x.beginPath();x.arc(a*C+19,y*C+19,10,0,7);x.fill()}})});
+  x.fillStyle='#fff3a6';x.beginPath();x.arc(goal.x*C+25,goal.y*C+25,27,0,7);x.fill();x.font='36px sans-serif';x.textAlign='center';x.fillText('💉',goal.x*C+25,goal.y*C+38);
+  vir.forEach(function(v){draw(x,SP.virus,v.x*C+25,v.y*C+25,44)});draw(x,SP.semar,me.x*C+25,me.y*C+24,64)}
+ all('[data-d]').forEach(function(b){b.onclick=function(){var d=b.dataset.d.split(',');move(+d[0],+d[1])}});
+ var K={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};keyHandler=function(e,down){if(down&&K[e.key]){e.preventDefault();move(K[e.key][0],K[e.key][1])}};
+ var from;$('#cv').onpointerdown=function(e){from=[e.clientX,e.clientY]};$('#cv').onpointerup=function(e){if(!from)return;var dx=e.clientX-from[0],dy=e.clientY-from[1];if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;Math.abs(dx)>Math.abs(dy)?move(Math.sign(dx),0):move(0,Math.sign(dy))};
+ $('#hp').innerHTML=hearts(hp);SP.semar.complete?paint():SP.semar.addEventListener('load',paint);later(paint,300);later(step,1200)};
+
+SCREEN.makan=function(){
+ var F=shuffle([['sup','Sup sayur',1],['pisang','Pisang',1],['apel','Apel',1],['daun','Sayuran hijau',1],['kentang','Kentang goreng',0],['burger','Burger',0],['minum','Minuman bersoda',0],['nugget','Gorengan',0]]),i=0,score=0;
+ app.innerHTML=card('Mini Game – Makan Sehat','<div class="bubble"><img src="'+IMG+'semar.png" alt=""><p class="say">Pilih makanan yang baik untuk daya tahan tubuhmu!</p></div><div class="hud"><span>Makanan <span id="no">1</span>/8</span><span>Benar: <span id="sc">0</span></span></div><img class="food" id="food" alt=""><h1 class="center" id="nm"></h1><p class="say" id="msg">Sehat atau tidak sehat?</p><div class="two"><button class="btn yes" data-v="1">✔ Sehat</button><button class="btn nope" data-v="0">✖ Tidak Sehat</button></div>');
+ function show(){$('#no').textContent=i+1;$('#food').src=IMG+F[i][0]+'.png';$('#food').alt=$('#nm').textContent=F[i][1]}
+ all('[data-v]').forEach(function(b){b.onclick=function(){var ok=+b.dataset.v===F[i][2];beep(ok);if(ok)score++;$('#sc').textContent=score;$('#msg').textContent=(ok?'Benar! ':'Kurang tepat. ')+F[i][1]+(F[i][2]?' termasuk makanan sehat.':' sebaiknya dibatasi.');i++;
+  if(i<F.length)return show();if(score>=6)return finish('makan','Kamu pintar memilih makanan!');fail('Benar '+score+' dari 8. Coba lagi ya!','makan')}});
+ show();say('Pilih makanan yang sehat')};
+
+SCREEN.kuis=function(){
+ var Q=[['Apa yang menjadi cara terbaik untuk mencegah cacar air?',['Menggaruk bentol','Vaksinasi cacar air','Menjaga jarak dari teman','Minum obat penurun panas'],1],
+ ['Cacar air disebabkan oleh…',['Bakteri','Jamur','Virus Varicella','Alergi makanan'],2],
+ ['Kalau bentol cacar terasa gatal, kita sebaiknya…',['Menggaruknya kuat-kuat','Tidak menggaruk dan menjaga kuku pendek','Memecahkan lentingnya','Memberi bedak sampai tebal sekali'],1],
+ ['Saat terkena cacar air, sebaiknya kita…',['Istirahat di rumah','Tetap sekolah seperti biasa','Bermain bersama banyak teman','Berbagi handuk'],0],
+ ['Cacar air bisa menular lewat…',['Menonton televisi','Batuk, bersin, dan cairan lenting','Tidur cukup','Makan buah'],1]],i=0,score=0;
+ app.innerHTML=card('Quiz Edukasi','<p class="center"><span class="hud" style="display:inline-block" id="no"></span></p><h2 class="center" id="q" style="font-size:19px"></h2><div id="o" style="display:grid;gap:8px"></div><div class="bubble"><img src="'+IMG+'semar.png" alt=""><p class="say" id="msg">Pilih satu jawaban.</p></div>');
+ function show(){var q=Q[i];$('#no').textContent=(i+1)+'/5';$('#q').textContent=q[0];$('#msg').textContent='Pilih satu jawaban.';$('#o').innerHTML=q[1].map(function(t,k){return'<button class="opt" data-k="'+k+'">'+'ABCD'[k]+'. &nbsp;'+t+'</button>'}).join('');say(q[0]);
+  all('[data-k]').forEach(function(b){b.onclick=function(){var ok=+b.dataset.k===q[2];all('[data-k]').forEach(function(z){z.onclick=null;if(+z.dataset.k===q[2])z.classList.add('ok')});if(!ok)b.classList.add('no');else score++;beep(ok);var m=ok?'⭐ Hebat! Kamu sudah benar!':'Belum tepat. Jawaban benar yang hijau.';$('#msg').textContent=m;say(m.replace('⭐ ',''));
+   later(function(){i++;if(i<5)return show();if(score>=4)return finish('kuis','Kuis Selesai! '+score+'/5');fail('Nilaimu '+score+' dari 5. Baca Materi Edukasi, lalu coba lagi.','kuis')},1800)}})}
+ show()};
+
+go(location.hash.slice(1)||'home');
+</script>
+</body>
+</html>
