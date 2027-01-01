@@ -14,7 +14,7 @@ tabs.forEach(function(t,i){t.onclick=function(){pick(t)};t.onkeydown=function(e)
 /* filter + susunan grid: 7/5, 4/4/4, 5/7, 4/4/4 */
 var RH=['l','s','','','','s','l','','',''],works=$$('.work'),chips=$('#chips'),q=$('#q'),cur='Semua';
 var has=function(w,c){return c==='Semua'||w.dataset.cats.split('|').indexOf(c)>-1};
-['Semua','Bisnis','Edukasi','Kesehatan','Komunitas','Web Company'].forEach(function(n){var b=document.createElement('button');b.type='button';b.dataset.c=n;b.innerHTML=n+'<small>'+works.filter(function(w){return has(w,n)}).length+'</small>';b.onclick=function(){cur=n;apply()};chips.appendChild(b)});
+['Semua','F&B','Bisnis','Edukasi','Kesehatan','Komunitas','Web Company'].forEach(function(n){var b=document.createElement('button');b.type='button';b.dataset.c=n;b.innerHTML=n+'<small>'+works.filter(function(w){return has(w,n)}).length+'</small>';b.onclick=function(){cur=n;apply()};chips.appendChild(b)});
 function apply(){
   var s=q.value.trim().toLowerCase(),vis=works.filter(function(w){var ok=has(w,cur)&&(!s||w.dataset.text.indexOf(s)>-1);w.hidden=!ok;w.classList.remove('l','s');return ok});
   vis.forEach(function(w,i){var k=RH[i%10],a=i%10,mate=(a===0||a===5)?vis[i+1]:true;if(k&&mate)w.classList.add(k)});
