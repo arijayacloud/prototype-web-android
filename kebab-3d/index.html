@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BARA Kebab — Langsung dari Panggangan</title>
+<meta name="description" content="Contoh website kebab dengan animasi 3D: lapisan terurai lalu tergulung saat halaman di-scroll.">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mr:#4A0F1B;--cr:#F5E9CF;--gold:#F2B33D;--ink:#2A0A10;--night:#1C0C07}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:400 16px/1.6 Figtree,system-ui,sans-serif;background:var(--cr);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Oswald,Impact,sans-serif;font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:.005em}
+nav{position:fixed;inset:0 0 auto;z-index:10;color:var(--cr);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px clamp(16px,4vw,48px);background:linear-gradient(#1c0c07aa,transparent)}
+nav.solid{background:var(--mr)}
+.logo{font:700 24px/1 Oswald,sans-serif;letter-spacing:.08em}
+.links{display:flex;gap:28px;align-items:center;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:99px;background:var(--cr);color:var(--ink);font-weight:700;white-space:nowrap;transition:background .2s}
+.btn:hover{background:var(--gold)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#story{height:420vh;position:relative}
+#pin{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--mr);color:var(--cr)}
+#band{position:absolute;inset:0 0 0 68%;background:var(--cr);transform-origin:right}
+#glow{position:absolute;inset:0;opacity:0;background:radial-gradient(90% 70% at 60% 55%,#6b2c10,var(--night) 70%)}
+canvas{position:absolute;inset:0;display:block}
+.cap{position:absolute;left:clamp(16px,6vw,96px);top:50%;transform:translateY(-50%);max-width:min(44vw,560px);opacity:0;pointer-events:none;z-index:2}
+.cap.on{pointer-events:auto}
+.cap small{display:block;font-weight:600;color:var(--gold);margin-bottom:10px}
+.cap h1,.cap h2{font-size:clamp(46px,7vw,112px)}
+.cap p{margin:18px 0 26px;max-width:34ch;font-size:18px}
+.tag{position:absolute;z-index:2;background:var(--cr);color:var(--ink);border-radius:99px;padding:5px 14px;font-weight:700;font-size:14px;white-space:nowrap;opacity:0;transform:translate(0,-50%)}
+.tag::before{content:"";position:absolute;right:100%;top:50%;width:34px;border-top:2px solid var(--cr)}
+.dots{position:absolute;right:18px;top:50%;transform:translateY(-50%);display:grid;gap:10px;z-index:3}
+.dots i{width:9px;height:9px;border-radius:50%;background:#8b6a6a}.dots i.on{background:var(--gold)}
+.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);font-weight:600;font-size:14px;z-index:3}
+section.pad{padding:clamp(72px,10vw,128px) clamp(16px,6vw,96px)}
+h2.big{font-size:clamp(42px,6vw,88px)}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.item{background:#fff8e8;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.item img{width:100%;height:240px;object-fit:contain}
+.item h3{font-size:28px}
+.item .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.item b{font:700 24px Oswald,sans-serif}
+.item .btn{background:var(--mr);color:var(--cr)}.item .btn:hover{background:var(--ink)}
+footer{background:var(--night);color:var(--cr);display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+.still{position:absolute;inset:0;display:grid;place-items:center;font-size:140px}
+@media(max-width:860px){.menu{grid-template-columns:1fr}.links a:not(.btn){display:none}
+#band{display:none}nav.solid{background:var(--mr)}
+.cap{top:auto;bottom:56px;transform:none;max-width:none;right:16px;text-align:center}.cap p{margin:12px auto 16px;font-size:16px}
+.cap h1,.cap h2{font-size:clamp(38px,11vw,62px)}.tag{font-size:12px;padding:3px 10px}.tag::before{width:14px}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><a class="logo" href="#story">BARA KEBAB</a><div class="links"><a href="#story">Cerita</a><a href="#menu">Menu</a><a href="#kontak">Kontak</a><a class="btn" href="#menu">Pesan</a></div></nav>
+
+<div id="story">
+  <div id="pin">
+    <div id="band"></div><div id="glow"></div>
+    <div class="cap on"><small>BARA Kebab · rasa jalanan</small><h1>Langsung<br>dari<br>panggangan.</h1><p>Rasa besar, diiris segar, dibungkus cara lama.</p><a class="btn" href="#menu">Pesan kebabmu</a></div>
+    <div class="cap"><small>Isinya apa saja</small><h2>Rasa yang<br>dibongkar.</h2><p>Scroll pelan. Setiap lapisan punya tugasnya sendiri.</p></div>
+    <div class="cap"><small>Sentuhan terakhir</small><h2>Digulung<br>dengan<br>tradisi.</h2><p>Tortilla hangat, daging panggang, sayur renyah, saus yang pas.</p><a class="btn" href="#menu">Mau yang ini</a></div>
+    <div id="tags"></div>
+    <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="hint">Scroll untuk membongkar ↓</div>
+  </div>
+</div>
+
+<section class="pad" id="menu">
+  <h2 class="big">Pilih kebabmu</h2>
+  <div class="menu">
+    <article class="item"><img data-shot="bun" alt="Roti kebab isi daging"><h3>Roti Bara</h3><p>Roti bakar wijen, daging panggang, selada, tomat, bawang merah.</p><div class="row"><b>Rp28.000</b><a class="btn" data-wa="Roti Bara">Pesan</a></div></article>
+    <article class="item"><img data-shot="wrap" alt="Kebab gulung"><h3>Gulung Klasik</h3><p>Tortilla hangat digulung rapat dengan saus bawang.</p><div class="row"><b>Rp25.000</b><a class="btn" data-wa="Gulung Klasik">Pesan</a></div></article>
+    <article class="item"><img data-shot="open" alt="Lapisan kebab terpisah"><h3>Racik Sendiri</h3><p>Pilih sendiri lapisannya: dobel daging, tanpa bawang, atau ekstra pedas.</p><div class="row"><b>Rp32.000</b><a class="btn" data-wa="Racik Sendiri">Pesan</a></div></article>
+  </div>
+</section>
+<footer class="pad" id="kontak"><div><h2 class="big">Lapar?</h2><p>Contoh desain website. Merek, menu, dan harga bersifat fiktif.</p></div><a class="btn" data-wa="">Chat WhatsApp</a></footer>
+
+<script>
+addEventListener('scroll',function(){var s=document.getElementById('story');document.querySelector('nav').classList.toggle('solid',s.getBoundingClientRect().bottom<70)},{passive:true});
+[].forEach.call(document.querySelectorAll('[data-wa]'),function(a){var m=a.dataset.wa;a.href='https://wa.me/6281515829443?text='+encodeURIComponent(m?'Halo, saya mau pesan '+m+' di BARA Kebab.':'Halo BARA Kebab, saya mau tanya.');a.target='_blank';a.rel='noopener'});
+</script>
+
+<script type="module">
+const pin=document.getElementById('pin'),story=document.getElementById('story');
+try{
+const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+const {RoomEnvironment}=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js/+esm');
+const R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+R.toneMapping=THREE.ACESFilmicToneMapping;pin.insertBefore(R.domElement,pin.querySelector('.cap'));
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(R).fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,2.6,12);cam.lookAt(0,0,0);
+const key=new THREE.DirectionalLight(0xffe2b8,2.4);key.position.set(-3,5,4);scene.add(key);
+const rim=new THREE.DirectionalLight(0xff8a3c,1.6);rim.position.set(4,1,-4);scene.add(rim);
+
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+/* tekstur makanan digambar di canvas */
+function tex(base,spots,n,min,max,alpha=.5){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,512,512);
+ for(let i=0;i<n;i++){const px=rnd()*512,py=rnd()*512,r=min+rnd()*(max-min),col=spots[(rnd()*spots.length)|0],g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col);g.addColorStop(1,col+'00');x.globalAlpha=alpha+rnd()*.4;x.fillStyle=g;x.fillRect(px-r,py-r,r*2,r*2)}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+const mat=(map,rough,extra={})=>new THREE.MeshStandardMaterial({map,roughness:rough,bumpMap:map,bumpScale:2.5,...extra});
+const bread=mat(tex('#C9812F',['#7A3B0E','#F0BC62','#A55A18'],520,6,46),.62);
+const crumb=mat(tex('#EBC98A',['#C99A52','#FBE6B8'],700,3,18),.85);
+const meat=mat(tex('#6E2E17',['#2A0E06','#B4602C','#451606'],650,5,34,.65),.42);
+const leaf=mat(tex('#5E9B22',['#8FC63F','#3C6E12','#B6DA6A'],500,6,40),.55,{side:THREE.DoubleSide});
+const tomato=mat(tex('#C9261A',['#E8563A','#8F1208','#F08A5A'],260,6,40),.3);
+const pulp=mat(tex('#E2483A',['#F6B27A','#A81710'],200,8,34),.3);
+const onion=mat(tex('#8A2A68',['#E9D3E4','#5C1446'],300,3,22),.35);
+const sauce=new THREE.MeshPhysicalMaterial({color:0xB5180E,roughness:.18,clearcoat:1});
+const garlic=new THREE.MeshPhysicalMaterial({color:0xF4E9CC,roughness:.25,clearcoat:.8});
+
+/* bentuk: geser titik supaya tidak terlalu mulus */
+function rough(g,amt,f=3){const p=g.attributes.position,v=new THREE.Vector3();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const k=1+amt*(Math.sin(v.x*f*2.1+v.z*f)+Math.sin(v.z*f*3.3-v.y*f*2.7)+Math.sin(v.y*f*4+v.x*f*1.7))/3;v.multiplyScalar(k);p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
+const mesh=(g,m)=>new THREE.Mesh(g,m);
+function bunTop(){const G=new THREE.Group();const s=mesh(new THREE.SphereGeometry(1.75,64,32,0,6.283,0,Math.PI/2),bread);s.scale.y=.52;G.add(s);const u=mesh(new THREE.CircleGeometry(1.75,64),crumb);u.rotation.x=Math.PI/2;G.add(u);
+ const seeds=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,8),new THREE.MeshStandardMaterial({color:0xF7E3B0,roughness:.5}),110),o=new THREE.Object3D(),up=new THREE.Vector3(0,1,0);
+ for(let i=0;i<110;i++){const a=rnd()*6.283,b=Math.acos(1-rnd()*.8),n=new THREE.Vector3(Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a));o.position.set(n.x*1.755,n.y*.915,n.z*1.755);o.quaternion.setFromUnitVectors(up,n);o.rotateY(rnd()*3);o.scale.set(.035,.018,.075);o.updateMatrix();seeds.setMatrixAt(i,o.matrix)}
+ G.add(seeds);return G}
+function bunBottom(){const pts=[[0,-.28],[1.45,-.28],[1.7,-.16],[1.74,.05],[1.6,.18],[0,.18]].map(a=>new THREE.Vector2(...a));const G=new THREE.Group();G.add(mesh(new THREE.LatheGeometry(pts,64),bread));const t=mesh(new THREE.CircleGeometry(1.58,64),crumb);t.rotation.x=-Math.PI/2;t.position.y=.185;G.add(t);return G}
+function lettuce(){const g=new THREE.RingGeometry(.01,1.9,96,14),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),r=Math.hypot(x,y)/1.9,a=Math.atan2(y,x);const k=1+.08*Math.sin(a*11)*r;p.setXYZ(i,x*k,(Math.sin(a*9)*.17+Math.sin(a*17+r*6)*.07)*r*r+Math.sin(x*5)*Math.cos(y*4)*.05,y*k)}g.computeVertexNormals();return mesh(g,leaf)}
+function slices(n,rad,make){const G=new THREE.Group();for(let i=0;i<n;i++){const s=make(),a=i/n*6.283+rnd()*.5;s.position.set(Math.cos(a)*rad,rnd()*.08,Math.sin(a)*rad);s.rotation.x+=(rnd()-.5)*.25;s.rotation.y=rnd()*6;G.add(s)}return G}
+const tomatoes=()=>slices(4,.9,()=>mesh(new THREE.CylinderGeometry(.68,.68,.16,40),[tomato,pulp,pulp]));
+const onions=()=>slices(7,.95,()=>{const r=mesh(new THREE.TorusGeometry(.42+rnd()*.14,.055,10,48),onion);r.rotation.x=Math.PI/2;return r});
+const meats=()=>slices(9,.85,()=>{const s=mesh(rough(new THREE.SphereGeometry(.62,28,18),.3,4),meat);s.scale.set(1.15,.24,.72);return s});
+function drizzle(m,off){const pts=[];for(let i=0;i<=14;i++){const x=-1.4+i*.2;pts.push(new THREE.Vector3(x,Math.sin(i*1.9)*.04,Math.sin(i*1.55+off)*(1-Math.abs(x)/2.2)))}return mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),120,.07,10),m)}
+const sauces=()=>{const G=new THREE.Group();G.add(drizzle(sauce,0),drizzle(garlic,2.4));return G};
+
+/* roti isi: [objek, tinggi rapat, tinggi terurai, label] */
+const bun=new THREE.Group();
+const L=[[bunBottom(),-.95,-2.7,'Roti bakar'],[lettuce(),-.62,-1.85,'Selada renyah'],[meats(),-.36,-1.02,'Daging panggang'],[tomatoes(),-.08,-.1,'Tomat segar'],[onions(),.1,.7,'Bawang merah'],[sauces(),.25,1.4,'Saus pedas & bawang'],[bunTop(),.34,2.25,'Roti wijen']];
+L.forEach(l=>bun.add(l[0]));scene.add(bun);
+const tags=L.map(l=>{const s=document.createElement('span');s.className='tag';s.textContent=l[3];document.getElementById('tags').appendChild(s);return s});
+
+/* kebab gulung: bidang bundar yang digulung menjadi kerucut */
+const wrap=new THREE.Group(),SX=60,SY=40,flatG=new THREE.PlaneGeometry(1,1,SX,SY),uv=flatG.attributes.uv;
+const tortilla=mat(tex('#E9C586',['#9C5A1E','#C98A3C','#F7E0B0'],230,5,36,.55),.75,{side:THREE.DoubleSide,bumpScale:1.5});
+wrap.add(mesh(flatG,tortilla));
+function roll(t){const p=flatG.attributes.position;for(let i=0;i<p.count;i++){const u=uv.getX(i)*2-1,v=uv.getY(i)*2-1,fx=u*2.3*Math.sqrt(Math.max(0,1-v*v*.93)),fy=v*2.1;
+ const rad=.5+.42*(v+1)/2+ (u+1)*.035,a=u*3.6,rx=Math.sin(a)*rad,rz=Math.cos(a)*rad;
+ p.setXYZ(i,fx+(rx-fx)*t,fy,-.35+(rz+.35)*t+Math.sin(u*9+v*7)*.025)}p.needsUpdate=true;flatG.computeVertexNormals()}
+const fill=new THREE.Group();
+const add=(o,x,y,z,s,rx=0,rz=0)=>{o.position.set(x,y,z);o.scale.setScalar(s);o.rotation.set(rx,0,rz);fill.add(o)};
+add(lettuce(),0,1.75,0,.5,.15);add(meats(),0,2,0,.48);add(meats(),.1,2.25,0,.36,.2);add(tomatoes(),0,2.3,0,.4,-.2);add(onions(),0,2.5,0,.45,.15);add(sauces(),0,2.62,.05,.42,0,.1);
+fill.position.y=.06;wrap.add(fill);scene.add(wrap);
+
+/* remah wijen, daun beterbangan, dan bara */
+function cloud(geo,m,n,s0,s1){const I=new THREE.InstancedMesh(geo,m,n),d=[...Array(n)].map(()=>({x:rnd()*13-6.5,y:rnd()*9-4.5,z:rnd()*6-4,s:s0+rnd()*(s1-s0),v:.15+rnd()*.5,r:rnd()*6}));I.userData=d;scene.add(I);return I}
+const crumbs=cloud(new THREE.SphereGeometry(1,6,6),new THREE.MeshStandardMaterial({color:0xF1D596}),130,.012,.045);
+const ember=cloud(new THREE.SphereGeometry(1,8,8),new THREE.MeshBasicMaterial({color:0xFF8A1F,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}),90,.01,.05);
+const o=new THREE.Object3D();
+function drift(I,now,dt,rise){I.userData.forEach((p,i)=>{p.y+=p.v*dt*rise;if(p.y>4.5)p.y=-4.5;o.position.set(p.x+Math.sin(now/1500+p.r)*.15,p.y+Math.sin(now/900+p.r)*.08,p.z);o.rotation.set(p.r,p.r+now/3000,0);o.scale.setScalar(p.s);o.updateMatrix();I.setMatrixAt(i,o.matrix)});I.instanceMatrix.needsUpdate=true}
+
+const clamp=x=>Math.max(0,Math.min(1,x)),ease=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t;
+
+/* gambar menu dirender dari model yang sama */
+function shots(){R.setPixelRatio(1);R.setSize(560,420);cam.aspect=4/3;cam.updateProjectionMatrix();crumbs.visible=ember.visible=false;
+ const set=(k,open,t)=>{bun.visible=k!=='wrap';wrap.visible=k==='wrap';L.forEach(l=>l[0].position.y=mix(l[1],l[2]*.72,open));bun.position.set(0,0,0);bun.rotation.set(.1,-.5,0);bun.scale.setScalar(k==='open'?.82:1.35);
+  roll(1);fill.scale.setScalar(1);wrap.position.set(0,-.35,0);wrap.rotation.set(.1,.4,-.45);wrap.scale.setScalar(.95);R.render(scene,cam);document.querySelector('[data-shot='+k+']').src=R.domElement.toDataURL()};
+ set('bun',0);set('wrap',0);set('open',1);crumbs.visible=ember.visible=true}
+shots();
+
+let W,H;function size(){W=pin.clientWidth;H=pin.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(W,H);cam.aspect=W/H;cam.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+const caps=[...document.querySelectorAll('.cap')],dots=[...document.querySelectorAll('.dots i')],band=document.getElementById('band'),glow=document.getElementById('glow'),hint=document.querySelector('.hint');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let mouse=0;addEventListener('pointermove',e=>mouse=e.clientX/innerWidth-.5);
+let last=performance.now(),cur=0;const v=new THREE.Vector3();
+R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+ const box=story.getBoundingClientRect();if(box.bottom<0)return;
+ const goal=clamp(-box.top/(box.height-H));cur=calm?goal:cur+(goal-cur)*Math.min(1,dt*9);const p=cur,m=W<860;
+ const open=ease(.12,.4,p)*(1-ease(.56,.66,p)),toWrap=ease(.6,.72,p),rolled=ease(.7,.92,p);
+ const half=Math.tan(15*Math.PI/180)*12,wide=half*cam.aspect;
+ /* posisi: di desktop model di kanan, di HP di atas */
+ const cx=m?0:wide*mix(.46,.28,open),cy=m?1.15:0,base=m?Math.min(.8,wide/2.3):1.0;
+ L.forEach((l,i)=>{l[0].position.y=mix(l[1],l[2],open);l[0].rotation.y=open*Math.sin(now/1600+i)*.25});
+ bun.visible=toWrap<.98;bun.position.set(cx,cy+(calm?0:Math.sin(now/900)*.07)+toWrap*8,0);
+ bun.scale.setScalar(base*mix(1,m?.62:.78,open));bun.rotation.set(.12,-.5+p*2.2+mouse*.35,mix(-.12,0,open));
+ wrap.visible=toWrap>.02;roll(rolled);fill.scale.setScalar(Math.max(.001,ease(.82,.95,p)));
+ wrap.position.set(cx-(m?0:.4),cy-.35-(1-toWrap)*8,0);wrap.scale.setScalar(base*.9);wrap.rotation.set(.1,mix(0,.5,rolled)+mouse*.35,mix(0,-.42,rolled));
+ drift(crumbs,now,calm?0:dt,.4);drift(ember,now,calm?0:dt,2.2);ember.material.opacity=toWrap;ember.visible=toWrap>.01;crumbs.visible=toWrap<.5;
+ glow.style.opacity=toWrap;band.style.transform=m?'translateY('+open*101+'%)':'scaleX('+(1-open)+')';
+ const a=[1-ease(.08,.18,p),ease(.2,.3,p)*(1-ease(.52,.62,p)),ease(.74,.84,p)];
+ caps.forEach((c,i)=>{c.style.opacity=a[i];c.classList.toggle('on',a[i]>.5);c.style.visibility=a[i]<.02?'hidden':'visible'});
+ dots.forEach((d,i)=>d.classList.toggle('on',i===(p<.2?0:p<.65?1:2)));hint.style.opacity=1-ease(0,.05,p);
+ const show=ease(.28,.4,p)*(1-ease(.52,.58,p));
+ tags.forEach((t,i)=>{t.style.opacity=show;if(!show)return;v.set(cx+(m?1.9:2)*bun.scale.x,cy+L[i][0].position.y*bun.scale.y,0).project(cam);t.style.left=Math.min(W-t.offsetWidth-6,(v.x+1)/2*W)+'px';t.style.top=(1-v.y)/2*H+'px'});
+ R.render(scene,cam)});
+document.body.dataset.ready='3d';
+}catch(e){console.error(e);const d=document.createElement('div');d.className='still';d.textContent='🥙';pin.insertBefore(d,pin.querySelector('.cap'));document.querySelector('.cap').style.opacity=1}
+</script>
+</body>
+</html>
