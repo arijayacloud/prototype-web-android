@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digital Creative Portfolio | Prototype Web & Android</title>
-<meta name="description" content="44 prototype aplikasi dan website yang bisa langsung dicoba di browser, dari kasir dan laundry sampai edukasi dan kesehatan.">
+<meta name="description" content="45 prototype aplikasi dan website yang bisa langsung dicoba di browser, dari kasir dan laundry sampai edukasi dan kesehatan.">
 <meta property="og:title" content="Digital Creative Portfolio">
 <meta property="og:description" content="Lihat karya terpilih Digital Creative Portfolio. Coba live preview langsung di browser.">
 <meta property="og:image" content="https://arijayacloud.github.io/prototype-web-android/assets/og.png">
@@ -30,7 +30,7 @@
 <header class="hero in">
   <h1>Coba dulu aplikasinya. <span>Baru putuskan.</span></h1>
   <div class="intro">
-    <p>44 prototype untuk usaha, sekolah, klinik, dan komunitas. Semuanya jalan di browser, tanpa instal.</p>
+    <p>45 prototype untuk usaha, sekolah, klinik, dan komunitas. Semuanya jalan di browser, tanpa instal.</p>
     <div class="acts"><a class="btn" href="#showcase">Lihat semua prototype</a><a class="btn alt" href="web-company/index.html">Pilih template website</a></div>
   </div>
 </header>
@@ -75,6 +75,10 @@
   <!-- Menambah project: salin satu <article class="work">, ganti data-project, link, gambar (assets/shots/ID.jpg, 960x600),
        lalu tambahkan data detailnya di PROJECTS dengan kunci yang sama. -->
   <div class="grid" id="cardGrid">
+    <article class="work" data-project="kas-jurnal" data-cats="Bisnis" data-text="kasrapi kas masuk kas keluar jurnal umum laba rugi neraca arus kas akuntansi keuangan lampiran bukti ekspor pdf excel">
+      <a class="shot" href="kas-jurnal/index.html" target="_blank" rel="noopener" data-preview data-title="KasRapi" aria-label="Coba demo KasRapi"><img src="assets/shots/kas-jurnal.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Tampilan ringkasan KasRapi"><span class="try" aria-hidden="true">Coba demo</span></a>
+      <div class="cap"><h3>KasRapi</h3><button type="button" data-detail="kas-jurnal" aria-label="Detail KasRapi">Detail</button><p>Kas masuk, keluar, dan laporan keuangan</p></div>
+    </article>
     <article class="work" data-project="boba-3d" data-cats="F&amp;B" data-text="gembul boba boba minuman teh susu f&amp;b website 3d makanan minuman landing page">
       <a class="shot" href="boba-3d/index.html" target="_blank" rel="noopener" data-preview data-title="Gembul Boba" aria-label="Coba demo Gembul Boba"><img src="assets/shots/boba-3d.jpg" width="960" height="600" loading="lazy" decoding="async" alt="Tampilan website Gembul Boba dengan model 3D"><span class="try" aria-hidden="true">Coba demo</span></a>
       <div class="cap"><h3>Gembul Boba</h3><button type="button" data-detail="boba-3d" aria-label="Detail Gembul Boba">Detail</button><p>Website 3D: gelas boba terisi saat di-scroll</p></div>
@@ -283,6 +287,7 @@
 
 <script>
 const PROJECTS = {
+  'kas-jurnal': {title:'KasRapi — Kas dan Laporan Keuangan',url:'kas-jurnal/index.html',thumbnail:'assets/shots/kas-jurnal.jpg',background:'Demo pencatatan kas masuk dan keluar yang langsung menjadi laporan keuangan.',features:['Form kas masuk dan keluar dengan lampiran bukti','Jurnal Umum otomatis','Laba Rugi, Neraca, dan Arus Kas','Ekspor PDF dan Excel'],stack:['HTML','CSS','JavaScript','jsPDF','SheetJS']},
   'boba-3d': {title:'Gembul Boba — Website 3D',url:'boba-3d/index.html',thumbnail:'assets/shots/boba-3d.jpg',background:'Contoh website minuman boba: gelas terisi mutiara, teh, dan es saat halaman di-scroll. Merek dan harga bersifat fiktif.',features:['Mutiara boba berjatuhan ke gelas', 'Teh terisi lalu ditutup dan disedot', 'Tiga pilihan rasa', 'Pesan lewat WhatsApp'],stack:['HTML','CSS','JavaScript','Three.js']},
   'donat-3d': {title:'Bulet Donat — Website 3D',url:'donat-3d/index.html',thumbnail:'assets/shots/donat-3d.jpg',background:'Contoh website toko donat: glasir dan meses turun saat halaman di-scroll. Merek dan harga bersifat fiktif.',features:['Glasir menutupi donat saat di-scroll', 'Hujan meses warna-warni', 'Enam donat berputar', 'Pesan lewat WhatsApp'],stack:['HTML','CSS','JavaScript','Three.js']},
   'ramen-3d': {title:'Kuah Ramen — Website 3D',url:'ramen-3d/index.html',thumbnail:'assets/shots/ramen-3d.jpg',background:'Contoh website kedai ramen: kuah, mi, dan topping masuk ke mangkuk saat halaman di-scroll. Merek dan harga bersifat fiktif.',features:['Mangkuk diracik bertahap', 'Topping jatuh satu per satu', 'Uap panas', 'Tiga pilihan kuah', 'Pesan lewat WhatsApp'],stack:['HTML','CSS','JavaScript','Three.js']},
