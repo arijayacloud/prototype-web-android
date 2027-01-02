@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siaga Bencana — Edukasi Kesiapsiagaan</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--o:#d94f12;--o2:#f57c1f;--navy:#14304f;--bg:#fff6ef;--mut:#6a7480}
+*{box-sizing:border-box;margin:0}
+body{font:500 15px/1.55 Nunito,system-ui,sans-serif;background:#e9e2dc;color:var(--navy)}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:76px}
+header{background:linear-gradient(135deg,var(--o),var(--o2));color:#fff;padding:14px 16px;display:flex;gap:10px;align-items:center;position:sticky;top:0;z-index:3}
+header h1{font-size:19px;font-weight:900;flex:1}
+button,a.btn{font:inherit;cursor:pointer}
+button{color:inherit;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1565c0;outline-offset:2px}
+#back{color:#fff;font-size:24px;min-width:32px}
+main{padding:14px;display:grid;gap:12px}
+.card{background:#fff;border-radius:16px;box-shadow:0 3px 12px #7a3b0d14;overflow:hidden}
+.pad{padding:12px 14px}
+h2{font-size:17px;font-weight:900;margin-top:4px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{text-align:left;width:100%}.tile b{display:block;padding:8px 12px 10px;font-weight:900}
+.scene{display:block;width:100%;aspect-ratio:16/9}
+.hero{background:var(--navy);color:#fff;border-radius:18px;padding:16px}.hero b{font-size:21px;display:block;font-weight:900}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tabs button{background:#fff;border-radius:99px;min-height:40px;font-weight:900;box-shadow:0 2px 6px #0001}
+.tabs [aria-pressed=true]{background:var(--o);color:#fff}
+ol{padding-left:20px;display:grid;gap:6px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--o);color:#fff;font-weight:900;border-radius:12px;min-height:46px;padding:11px 14px;width:100%}
+.btn.alt{background:#ffe7d5;color:#9a3608}
+.cap{min-height:74px;display:grid;place-items:center;text-align:center;font-weight:700;padding:10px 14px}
+.prog{height:5px;background:#f1e3d8}.prog i{display:block;height:100%;background:var(--o);width:0}
+.ctrl{display:flex;gap:8px;padding:10px 12px}
+label.chk{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid #f3e7dd}label.chk input{width:22px;height:22px;accent-color:var(--o)}
+.tel{display:flex;justify-content:space-between;align-items:center;gap:10px}.tel a{background:#1a8f4c;color:#fff;border-radius:99px;padding:8px 18px;font-weight:900;text-decoration:none}
+small{color:var(--mut)}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:64px;background:#fff;border-top:1px solid #eee0d4;display:grid;grid-template-columns:repeat(4,1fr);z-index:4}
+nav button{font-size:12.5px;font-weight:900;color:var(--mut)}nav i{display:block;font-style:normal;font-size:20px}nav [aria-current=true]{color:var(--o)}
+dialog{border:0;border-radius:16px;padding:0;width:min(520px,94vw);overflow:hidden}dialog::backdrop{background:#000b}
+/* animasi adegan */
+.shake{animation:shake .35s linear infinite}@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.wave{animation:wave 2.4s ease-in-out infinite}@keyframes wave{50%{transform:translateX(-26px)}}
+.fall{animation:fall 1s linear infinite}@keyframes fall{to{transform:translate(-8px,24px)}}
+.flick{animation:flick .5s ease-in-out infinite alternate;transform-origin:50% 100%;transform-box:fill-box}@keyframes flick{to{transform:scaleY(1.18)}}
+.rise{animation:rise 3s ease-out infinite}@keyframes rise{from{opacity:.9}to{transform:translateY(-28px);opacity:0}}
+.slide{animation:slide 2.6s ease-in infinite}@keyframes slide{to{transform:translate(38px,30px)}}
+.spin{animation:spin 1.1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}@keyframes spin{from{transform:skewX(-7deg)}to{transform:skewX(7deg)}}
+.still .scene *{animation:none!important}
+@media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><header><button id="back" aria-label="Kembali">‹</button><h1 id="title"></h1></header><main id="view"></main></div>
+<nav id="nav"></nav>
+<dialog id="dlg"><div id="dlgB"></div><div class="pad"><button class="btn" onclick="this.closest('dialog').close()">Tutup</button></div></dialog>
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
+var svg=function(sky,body){return'<svg class="scene" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true"><rect width="320" height="180" fill="'+sky+'"/>'+body+'</svg>'};
+var house=function(x,y,s){return'<g transform="translate('+x+' '+y+') scale('+(s||1)+')"><rect x="0" y="24" width="56" height="40" fill="#fff3d6"/><path d="M-6 26 28 0 62 26Z" fill="#c0392b"/><rect x="22" y="40" width="13" height="24" fill="#8a5a33"/><rect x="6" y="34" width="11" height="11" fill="#5aa9e6"/><rect x="40" y="34" width="11" height="11" fill="#5aa9e6"/></g>'};
+var drops=function(){var s='<g class="fall" stroke="#6fa8dc" stroke-width="3">';for(var i=0;i<28;i++)s+='<path d="M'+(i*37%330)+' '+(i*23%130-10)+'l-4 12"/>';return s+'</g>'};
+var D=[
+{id:'gempa',n:'Gempa Bumi',tone:'Guncangan tanah akibat pergerakan lempeng bumi atau patahan. Datang tiba-tiba dan belum bisa diprediksi.',
+ art:svg('#ffd9a8','<path d="M0 130h320v50H0z" fill="#a9744f"/><path d="M150 130l14 16-10 10 16 24h-14l-10-22 10-11-14-17z" fill="#4e3222"/><g class="shake">'+house(40,66)+house(210,66)+'</g>'),
+ foto:svg('#cfe8ff','<path d="M0 140h320v40H0z" fill="#b08968"/><rect x="70" y="60" width="180" height="16" rx="6" fill="#8a5a33"/><rect x="82" y="76" width="12" height="66" fill="#8a5a33"/><rect x="226" y="76" width="12" height="66" fill="#8a5a33"/><circle cx="160" cy="104" r="17" fill="#f2c29b"/><rect x="136" y="118" width="58" height="30" rx="14" fill="#d94f12"/><path d="M142 98q18-26 38 0" fill="none" stroke="#f2c29b" stroke-width="9" stroke-linecap="round"/>'),
+ fc:'Berlindung di bawah meja yang kuat sambil melindungi kepala.',
+ sebelum:['Kenali tempat aman di rumah, sekolah, dan tempat kerja.','Kuatkan lemari dan benda berat ke dinding.','Siapkan tas siaga dan sepakati titik kumpul keluarga.'],
+ saat:['Merunduk, lindungi kepala, dan berpegangan di bawah meja yang kuat.','Jauhi kaca, lemari, dan benda yang bisa jatuh.','Jika di luar, jauhi gedung, tiang listrik, dan pohon. Jangan pakai lift.'],
+ sesudah:['Keluar dengan tertib setelah guncangan berhenti.','Waspadai gempa susulan dan bangunan yang retak.','Di pantai, segera menuju tempat tinggi. Ikuti informasi BMKG.']},
+{id:'tsunami',n:'Tsunami',tone:'Gelombang laut besar, umumnya setelah gempa kuat di dasar laut. Tanda alaminya: gempa kuat atau lama, air laut surut tiba-tiba, dan suara gemuruh.',
+ art:svg('#bfe6ff','<path d="M200 180l30-70 90-20v90z" fill="#7cae4f"/>'+house(250,40,.8)+'<g class="wave"><path d="M-40 180V90q50-60 110-30 28 16 10 38-2-24-24-18 10 40 70 44t120 20v36z" fill="#1c74c4"/><path d="M30 60q30-18 54 2" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/></g>'),
+ foto:svg('#ffe9c7','<path d="M0 180l120-60 80-60h120v120z" fill="#7cae4f"/><path d="M0 150h90l-40 30H0z" fill="#1c74c4"/><rect x="214" y="22" width="86" height="40" rx="5" fill="#1a8f4c"/><text x="257" y="39" font-size="12" font-weight="900" text-anchor="middle" fill="#fff">JALUR</text><text x="257" y="54" font-size="12" font-weight="900" text-anchor="middle" fill="#fff">EVAKUASI ↗</text><g fill="#14304f"><circle cx="128" cy="98" r="8"/><rect x="122" y="106" width="12" height="22"/><circle cx="160" cy="76" r="8"/><rect x="154" y="84" width="12" height="22"/></g>'),
+ fc:'Ikuti jalur evakuasi menuju tempat tinggi.',
+ sebelum:['Ketahui jalur evakuasi dan tempat tinggi terdekat.','Latih keluarga berjalan kaki menuju tempat aman.','Simpan tas siaga di tempat yang mudah diambil.'],
+ saat:['Jika gempa kuat atau lama di pantai, segera evakuasi tanpa menunggu sirene.','Menuju tempat tinggi atau menjauh dari pantai dan sungai.','Jangan mendekati pantai untuk melihat air surut.'],
+ sesudah:['Tetap di tempat aman. Gelombang bisa datang beberapa kali.','Kembali hanya setelah ada pernyataan aman dari petugas.','Hindari puing dan kabel listrik.']},
+{id:'banjir',n:'Banjir',tone:'Air meluap dan menggenangi daratan akibat hujan lebat, sungai meluap, atau saluran tersumbat.',
+ art:svg('#9fb4c7',house(50,70)+house(190,60,1.15)+'<g class="wave"><path d="M-10 128q25-10 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0v60H-10z" fill="#4f87b8" opacity=".92"/></g>'+drops()),
+ foto:svg('#cfe8ff','<path d="M0 130h320v50H0z" fill="#4f87b8"/><rect x="120" y="36" width="80" height="106" rx="6" fill="#e8ecef" stroke="#14304f" stroke-width="3"/><rect x="138" y="52" width="44" height="26" fill="#14304f"/><path d="M164 55l-10 12h7l-5 9 13-13h-7z" fill="#ffc928"/><rect x="150" y="90" width="20" height="34" rx="4" fill="#c0392b"/><text x="160" y="169" font-size="13" font-weight="900" text-anchor="middle" fill="#fff">MATIKAN LISTRIK</text>'),
+ fc:'Matikan aliran listrik sebelum air naik.',
+ sebelum:['Bersihkan selokan dan jangan buang sampah ke sungai.','Simpan dokumen penting dalam wadah kedap air.','Pantau peringatan cuaca dan tinggi air.'],
+ saat:['Matikan listrik dan gas.','Pindah ke tempat lebih tinggi.','Jangan berjalan atau berkendara menerobos arus.'],
+ sesudah:['Pastikan listrik aman sebelum dinyalakan.','Bersihkan lumpur dan pakai alas kaki.','Minum air bersih atau yang sudah dimasak.']},
+{id:'longsor',n:'Tanah Longsor',tone:'Tanah atau batuan bergerak menuruni lereng, sering terjadi setelah hujan lama.',
+ art:svg('#aebfcc','<path d="M0 30 190 180H0z" fill="#6d9a46"/><path d="M0 30 190 180h-60L0 80z" fill="#8a5a33"/><g class="slide" fill="#5d3b22"><circle cx="40" cy="70" r="13"/><circle cx="66" cy="92" r="9"/><circle cx="24" cy="48" r="7"/></g><path d="M0 172h320v8H0z" fill="#5d3b22"/>'+house(220,108)+drops()),
+ foto:svg('#ffe9c7','<path d="M0 60 200 180H0z" fill="#6d9a46"/><g stroke="#5d3b22" stroke-width="4" fill="none"><path d="M46 96l10 16-6 12 12 18"/><path d="M92 118l8 12-4 12 10 14"/></g><g transform="rotate(-16 150 100)"><rect x="146" y="70" width="8" height="66" fill="#8a5a33"/><circle cx="150" cy="66" r="20" fill="#3f7d34"/></g><path d="M250 50l40 70h-80z" fill="#ffc928" stroke="#14304f" stroke-width="4"/><text x="250" y="108" font-size="40" font-weight="900" text-anchor="middle" fill="#14304f">!</text>'),
+ fc:'Retakan tanah dan pohon miring adalah tanda bahaya.',
+ sebelum:['Jangan membangun rumah di bawah atau tepi lereng curam.','Tanam pohon berakar kuat di lereng.','Perhatikan retakan tanah, pohon miring, dan mata air keruh.'],
+ saat:['Segera menjauh ke samping dari arah longsoran.','Hindari lembah dan aliran sungai.','Jika tidak sempat lari, lindungi kepala.'],
+ sesudah:['Jauhi lokasi longsor karena bisa terjadi lagi.','Laporkan korban atau jalan tertutup ke petugas.','Waspadai hujan lanjutan.']},
+{id:'gunung',n:'Gunung Meletus',tone:'Keluarnya magma, gas, dan abu dari gunung api. Bahayanya meliputi awan panas, lahar, dan hujan abu.',
+ art:svg('#5d5470','<g class="rise" fill="#b9b3c4"><circle cx="150" cy="44" r="20"/><circle cx="178" cy="34" r="26"/><circle cx="132" cy="24" r="16"/></g><path d="M50 180 132 68h48l90 112z" fill="#6b4a36"/><path d="M132 68h48l8 12-14 26-10-18-12 30-8-34-18 8z" fill="#ff7a1a"/><g class="flick" fill="#ffc928"><path d="M140 68q8-30 14-10 8-26 18 10z"/></g>'),
+ foto:svg('#d7d3dc','<circle cx="160" cy="92" r="50" fill="#f2c29b"/><path d="M110 78q50-50 100 0-6-46-50-46t-50 46z" fill="#3a2a20"/><circle cx="142" cy="84" r="5" fill="#14304f"/><circle cx="178" cy="84" r="5" fill="#14304f"/><path d="M126 100q34-14 68 0v26q-34 20-68 0z" fill="#fff" stroke="#5aa9e6" stroke-width="3"/><g fill="#8b8794"><circle cx="40" cy="40" r="4"/><circle cx="70" cy="110" r="3"/><circle cx="260" cy="50" r="4"/><circle cx="285" cy="120" r="3"/><circle cx="240" cy="150" r="4"/></g>'),
+ fc:'Pakai masker saat hujan abu.',
+ sebelum:['Ketahui status gunung dari PVMBG.','Siapkan masker, kacamata, dan tas siaga.','Kenali jalur evakuasi dan barak pengungsian.'],
+ saat:['Ikuti perintah evakuasi dan jauhi radius bahaya.','Hindari lembah dan sungai yang bisa dialiri lahar.','Pakai masker dan pelindung mata dari abu.'],
+ sesudah:['Tetap di luar zona bahaya sampai dinyatakan aman.','Bersihkan abu tebal di atap.','Tutup sumber air agar tidak tercemar.']},
+{id:'kebakaran',n:'Kebakaran',tone:'Api yang tidak terkendali di rumah, gedung, atau lahan. Asap sering lebih berbahaya daripada apinya.',
+ art:svg('#3c3347',house(110,50,1.8)+'<g class="flick"><path d="M110 170q-14-44 16-66 0 26 14 28-4-50 30-70-6 34 20 50 6-16 16-22 22 44-2 80z" fill="#ff6a13"/><path d="M134 170q-6-28 16-40 2 16 12 14 0-26 18-36-2 26 16 42 8 10 0 20z" fill="#ffc928"/></g><g class="rise" fill="#9b93a8"><circle cx="190" cy="40" r="18"/><circle cx="214" cy="26" r="14"/></g>'),
+ foto:svg('#ffe9c7','<rect x="130" y="56" width="56" height="106" rx="16" fill="#c0392b"/><rect x="146" y="38" width="24" height="20" fill="#14304f"/><path d="M146 44h-26q-16 6-14 36" fill="none" stroke="#14304f" stroke-width="8" stroke-linecap="round"/><rect x="140" y="92" width="36" height="34" rx="4" fill="#fff"/><text x="158" y="115" font-size="13" font-weight="900" text-anchor="middle" fill="#c0392b">APAR</text>'),
+ fc:'APAR dipakai untuk api yang masih kecil.',
+ sebelum:['Periksa kabel, colokan, dan regulator gas.','Sediakan APAR atau kain basah tebal.','Tentukan dua jalan keluar dari rumah.'],
+ saat:['Teriak beri tahu penghuni dan hubungi 113 atau 112.','Merunduk di bawah asap sambil menutup hidung.','Jangan kembali masuk untuk mengambil barang.'],
+ sesudah:['Tunggu petugas menyatakan aman.','Obati luka bakar dengan air mengalir, lalu ke tenaga medis.','Periksa instalasi listrik sebelum dipakai.']},
+{id:'angin',n:'Puting Beliung',tone:'Angin berputar kencang berdurasi singkat, biasanya dari awan hitam yang tinggi.',
+ art:svg('#8fa1b3','<path d="M20 20h280q-30 26-90 24H110Q40 44 20 20z" fill="#4a5a6b"/><g class="spin" fill="none" stroke="#e8edf2" stroke-width="9" stroke-linecap="round"><path d="M110 52h104M122 70h84M136 88h60M146 106h42M152 124h28M156 142h18M160 158h8"/></g><path d="M0 164h320v16H0z" fill="#7a9a52"/>'+house(236,100)),
+ foto:svg('#cfe8ff','<path d="M0 150h320v30H0z" fill="#7a9a52"/>'+house(124,80,1.3)+'<g fill="#3f7d34"><circle cx="54" cy="96" r="24"/></g><rect x="50" y="112" width="8" height="40" fill="#8a5a33"/><path d="M230 60q30-16 60 0M240 84q24-12 46 0" stroke="#5aa9e6" stroke-width="6" fill="none" stroke-linecap="round"/>'),
+ fc:'Pangkas dahan rapuh di sekitar rumah.',
+ sebelum:['Perkuat atap dan pangkas dahan rapuh.','Pantau awan gelap dan peringatan cuaca.','Simpan barang yang mudah terbang.'],
+ saat:['Masuk ke bangunan yang kokoh.','Jauhi jendela, pohon, baliho, dan tiang.','Jika di lapangan terbuka, cari tempat rendah dan lindungi kepala.'],
+ sesudah:['Periksa keluarga yang terluka.','Jauhi kabel putus.','Laporkan kerusakan ke perangkat desa atau BPBD.']}];
+
+var KEY='siaga-v1',cek={};try{cek=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var TAS=['Air minum untuk 3 hari','Makanan tahan lama','Obat-obatan dan P3K','Senter dan baterai cadangan','Peluit','Salinan dokumen penting','Pakaian ganti dan selimut','Masker','Power bank','Uang tunai secukupnya'];
+var page='beranda',cur=null,tab='sebelum',timer=0,step=0,playing=false;
+var by=function(id){return D.filter(function(d){return d.id===id})[0]};
+var NAV=[['beranda','🏠','Beranda'],['galeri','🖼️','Galeri'],['tas','🎒','Tas Siaga'],['darurat','📞','Darurat']];
+$('#nav').innerHTML=NAV.map(function(n){return'<button data-go="'+n[0]+'"><i>'+n[1]+'</i>'+n[2]+'</button>'}).join('');
+document.addEventListener('click',function(e){var b=e.target.closest('[data-go]');if(b){page=b.dataset.go;if(b.dataset.id){cur=by(b.dataset.id);tab='sebelum'}render();scrollTo(0,0)}});
+$('#back').onclick=function(){page=page==='video'?'detail':'beranda';render()};
+function stop(){clearTimeout(timer);playing=false;if(window.speechSynthesis)speechSynthesis.cancel()}
+function slides(){return[cur.n+'. '+cur.tone].concat(['sebelum','saat','sesudah'].reduce(function(a,k){return a.concat(cur[k].map(function(t){return k.charAt(0).toUpperCase()+k.slice(1)+' kejadian: '+t}))},[]))}
+function frame(){var s=slides();$('#cap').textContent=s[step];$('#pg').style.width=(step+1)/s.length*100+'%';$('#play').textContent=playing?'⏸ Jeda':'▶ Putar';$('#screen').classList.toggle('still',!playing)}
+function next(){var s=slides(),t=s[step];var go=function(){if(!playing)return;if(step<s.length-1){step++;frame();next()}else{playing=false;frame()}};
+ var started=Date.now(),min=Math.max(3500,t.length*65);
+ if($('#suara').checked&&window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='id-ID';speechSynthesis.speak(u)}
+ var wait=function(){if(!playing)return;if(Date.now()-started<min||(window.speechSynthesis&&speechSynthesis.speaking&&Date.now()-started<min*3))timer=setTimeout(wait,300);else go()};timer=setTimeout(wait,300)}
+
+function render(){stop();var v=$('#view');
+ $('#title').textContent={beranda:'Siaga Bencana',detail:cur&&cur.n,video:cur&&'Video: '+cur.n,galeri:'Galeri Edukasi',tas:'Tas Siaga',darurat:'Nomor Darurat'}[page];
+ $('#back').style.display=page==='beranda'?'none':'';
+ $$('#nav button').forEach(function(b){b.setAttribute('aria-current',b.dataset.go===page)});
+ if(page==='beranda')v.innerHTML='<div class="hero"><b>Siap sebelum bencana datang</b>Kenali jenis bencana dan apa yang harus dilakukan sebelum, saat, dan sesudahnya.</div><h2>Jenis Bencana</h2><div class="grid">'+D.map(function(d){return'<button class="card tile still" data-go="detail" data-id="'+d.id+'">'+d.art+'<b>'+d.n+'</b></button>'}).join('')+'</div>';
+ else if(page==='detail'){v.innerHTML='<div class="card">'+cur.art+'<div class="pad">'+cur.tone+'</div></div><button class="btn" data-go="video">▶ Tonton video penjelasan</button><div class="tabs">'+['sebelum','saat','sesudah'].map(function(k){return'<button data-t="'+k+'" aria-pressed="'+(k===tab)+'">'+k.charAt(0).toUpperCase()+k.slice(1)+'</button>'}).join('')+'</div><div class="card pad"><ol>'+cur[tab].map(function(t){return'<li>'+t+'</li>'}).join('')+'</ol></div><div class="card">'+cur.foto+'<div class="pad"><b>'+cur.fc+'</b></div></div><a class="btn alt" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query='+encodeURIComponent('BNPB kesiapsiagaan '+cur.n)+'">Cari video resmi di YouTube</a>';
+  $$('[data-t]').forEach(function(b){b.onclick=function(){tab=b.dataset.t;var y=scrollY;render();scrollTo(0,y)}})}
+ else if(page==='video'){step=0;v.innerHTML='<div class="card" id="screen">'+cur.art+'<div class="prog"><i id="pg"></i></div><p class="cap" id="cap" aria-live="polite"></p><div class="ctrl"><button class="btn" id="play"></button><button class="btn alt" id="ulang">↺ Ulang</button></div><label class="chk"><input type="checkbox" id="suara" checked>Bacakan dengan suara</label></div><small>Video animasi contoh. Video asli bisa dipasang di sini.</small>';
+  $('#play').onclick=function(){if(playing){stop();frame()}else{if(step===slides().length-1)step=0;playing=true;frame();next()}};
+  $('#ulang').onclick=function(){stop();step=0;playing=true;frame();next()};
+  $('#suara').onchange=function(){if(!this.checked&&window.speechSynthesis)speechSynthesis.cancel()};frame()}
+ else if(page==='galeri'){v.innerHTML='<h2>Foto</h2><div class="grid">'+D.map(function(d){return'<button class="card tile" data-foto="'+d.id+'">'+d.foto+'<b>'+d.n+'</b></button>'}).join('')+'</div><h2>Video</h2><div class="grid">'+D.map(function(d){return'<button class="card tile still" data-go="video" data-id="'+d.id+'">'+d.art+'<b>▶ '+d.n+'</b></button>'}).join('')+'</div><small>Gambar di galeri ini ilustrasi contoh.</small>';
+  $$('[data-foto]').forEach(function(b){b.onclick=function(){var d=by(b.dataset.foto);$('#dlgB').innerHTML=d.foto+'<div class="pad"><b>'+d.n+'</b><p>'+d.fc+'</p></div>';$('#dlg').showModal()}})}
+ else if(page==='tas'){var n=TAS.filter(function(t){return cek[t]}).length;v.innerHTML='<div class="hero"><b id="jml">'+n+' dari '+TAS.length+' siap</b>Centang barang yang sudah ada di tas siagamu.</div><div class="card">'+TAS.map(function(t){return'<label class="chk"><input type="checkbox" value="'+t+'"'+(cek[t]?' checked':'')+'>'+t+'</label>'}).join('')+'</div>';
+  $$('.chk input').forEach(function(i){i.onchange=function(){cek[i.value]=i.checked;try{localStorage.setItem(KEY,JSON.stringify(cek))}catch(e){}$('#jml').textContent=TAS.filter(function(t){return cek[t]}).length+' dari '+TAS.length+' siap'}})}
+ else v.innerHTML=[['112','Panggilan darurat'],['117','Posko bencana (BNPB/BPBD)'],['115','Basarnas (pencarian dan pertolongan)'],['113','Pemadam kebakaran'],['119','Ambulans'],['110','Polisi']].map(function(t){return'<div class="card pad tel"><div><b>'+t[1]+'</b><br><small>'+t[0]+'</small></div><a href="tel:'+t[0]+'">Telepon</a></div>'}).join('')+'<small>Ketersediaan layanan bisa berbeda di tiap daerah.</small>'}
+render();
+</script>
+</body>
+</html>
